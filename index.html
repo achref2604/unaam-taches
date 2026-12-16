@@ -322,6 +322,23 @@ button:disabled{cursor:default;opacity:.55}
 .who-can tbody th{text-align:left;font-weight:600}
 .who-can thead th{font:600 13.5px Figtree,sans-serif;color:var(--muted)}
 .yes{color:#2e7d55;font-weight:700}.no{color:var(--muted)}
+
+/* Espace des pièces jointes */
+.quota{margin:0 clamp(16px,3vw,40px) 6px;background:color-mix(in srgb,var(--orange) 16%,var(--surface));border:1px solid color-mix(in srgb,var(--orange) 45%,transparent);border-radius:12px;padding:10px 14px;font-size:14.5px;font-weight:600}
+.storage{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:18px 20px;display:grid;gap:12px;max-width:720px}
+.gauge-row{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.gauge-row b{font:700 24px Sora,sans-serif;letter-spacing:-.02em}
+.gauge-row span{color:var(--muted)}
+.gauge{height:12px;border-radius:12px;background:color-mix(in srgb,var(--ink) 8%,transparent);overflow:hidden}
+.gauge span{display:block;height:100%;background:var(--plum);border-radius:12px}
+.gauge.warn span{background:var(--orange)}
+.big{list-style:none;margin:0;padding:0}
+.big li{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
+.big .ext{width:38px;height:38px;border-radius:10px;background:color-mix(in srgb,var(--plum) 12%,transparent);color:var(--plum-ink);display:grid;place-items:center;font-size:10px;font-weight:800;flex:none}
+.big .fname{flex:1}
+.big small{display:block;color:var(--muted);font-size:13px}
+.file .dl.del{margin-left:0;color:var(--late)}
+.purge{margin:-2px 0 12px;font-size:14px;background:color-mix(in srgb,var(--orange) 14%,transparent);border-radius:10px;padding:9px 12px}
 </style>
 </head>
 <body>
@@ -372,6 +389,7 @@ button:disabled{cursor:default;opacity:.55}
     </div>
   </div>
 </header>
+<p class="quota" id="quota" hidden></p>
 <section class="body" id="body"><p class="loading">Chargement des tâches…</p></section>
 </main>
 </div>
@@ -520,12 +538,12 @@ const shape=t=>({...t,assignees:(t.task_assignees||[]).map(a=>a.profile_id),acce
 async function loadRef(){
  const [p,q,ty]=await Promise.all([sb.from('profiles').select('*').order('nom'),sb.from('poles').select('*').order('ordre').order('nom'),sb.from('types_tache').select('*').order('ordre').order('nom')]);
  if(p.error)throw p.error;if(q.error)throw q.error;if(ty.error)throw ty.error;D.profiles=p.data;D.poles=q.data;D.types=ty.data;D.me=D.profiles.find(x=>x.id===D.me.id)||D.me;
- D.support={};if(canAdm()){const {data}=await sb.from('parametres').select('*');(data||[]).forEach(r=>D.support[r.cle]=r.valeur)}
+ D.support={};D.usage=null;if(canAdm()){const [{data},u]=await Promise.all([sb.from('parametres').select('*'),sb.rpc('storage_usage')]);(data||[]).forEach(r=>D.support[r.cle]=r.valeur);if(!u.error)D.usage=u.data}
 }
 async function loadTasks(){const {data,error}=await sb.from('tasks').select(TASK_SELECT).order('created_at',{ascending:false});if(error)throw error;D.tasks=data.map(shape)}
 async function loadThread(id){
  const [m,f]=await Promise.all([sb.from('messages').select('*').eq('task_id',id).order('created_at'),sb.from('attachments').select('*').eq('task_id',id).order('created_at')]);
- if(m.error)throw m.error;if(f.error)throw f.error;D.thread=m.data;D.files=f.data;
+ if(m.error)throw m.error;if(f.error)throw f.error;D.thread=m.data;D.files=f.data;D.loaded=true;
  const need=D.files.filter(x=>!D.urls[x.path]).map(x=>x.path);
  if(need.length){const {data}=await sb.storage.from(BUCKET).createSignedUrls(need,3600);(data||[]).forEach(r=>{if(r.signedUrl)D.urls[r.path]=r.signedUrl})}
 }
@@ -569,9 +587,27 @@ sb.auth.getSession().then(()=>{started=true;enter()});
    Actions (toutes vérifiées côté base par les règles d'accès)
 ===================================================================== */
 const safeName=n=>n.normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^\w.\-]+/g,'_').slice(-80);
+const MAX_MO=10,LIMITE=1073741824,DELAI=21;
+/* Photos : redimensionnées (2000 px max) et compressées avant l'envoi. Les autres fichiers ne sont jamais modifiés. */
+async function shrink(f){
+ if(!/^image\/(jpeg|png|webp)$/.test(f.type)||f.size<300*1024||!window.createImageBitmap)return f;
+ try{
+  const bmp=await createImageBitmap(f),sc=Math.min(1,2000/Math.max(bmp.width,bmp.height));
+  const w=Math.round(bmp.width*sc),h=Math.round(bmp.height*sc),c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');
+  let type='image/jpeg';
+  if(f.type!=='image/jpeg'){x.drawImage(bmp,0,0,w,h);const d=x.getImageData(0,0,w,h).data;for(let i=3;i<d.length;i+=16){if(d[i]<255){type=f.type;break}}
+   if(type==='image/jpeg')x.clearRect(0,0,w,h)}
+  if(type==='image/jpeg'){x.fillStyle='#fff';x.fillRect(0,0,w,h);x.drawImage(bmp,0,0,w,h)}
+  bmp.close?.();
+  const blob=await new Promise(r=>c.toBlob(r,type,.82));
+  if(!blob||blob.size>=f.size)return f;
+  return new File([blob],type==='image/jpeg'?f.name.replace(/\.(png|webp|jpe?g)$/i,'')+'.jpg':f.name,{type});
+ }catch(e){return f}
+}
 async function upload(taskId,files,messageId=null){
- for(const f of files){
-  if(f.size>20*1048576){toast(`« ${f.name} » dépasse 20 Mo, il n'a pas été envoyé.`,true);continue}
+ for(let f of files){
+  f=await shrink(f);
+  if(f.size>MAX_MO*1048576){toast(`« ${f.name} » dépasse ${MAX_MO} Mo, il n'a pas été envoyé.`,true);continue}
   const path=`${taskId}/${crypto.randomUUID()}-${safeName(f.name)}`;
   const up=await sb.storage.from(BUCKET).upload(path,f,{contentType:f.type||'application/octet-stream'});if(up.error)throw up.error;
   const {error}=await sb.from('attachments').insert({task_id:taskId,message_id:messageId,name:f.name,size:f.size,mime:f.type||'',path});if(error)throw error;
@@ -598,6 +634,9 @@ const api={
  async deleteMessage(m){const paths=D.files.filter(f=>f.message_id===m.id).map(f=>f.path);
   if(paths.length){const r=await sb.storage.from(BUCKET).remove(paths);if(r.error)throw r.error}
   const {error}=await sb.from('messages').delete().eq('id',m.id);if(error)throw error},
+ async removeFile(f){const r=await sb.storage.from(BUCKET).remove([f.path]);if(r.error)throw r.error;
+  const {data,error}=await sb.from('attachments').delete().eq('id',f.id).select('id');if(error)throw error;
+  if(!data?.length)throw new Error("Suppression refusée : seuls la personne qui l'a envoyé, le créateur de la tâche et le bureau restreint peuvent supprimer ce fichier.")},
  async download(path,name){const {data,error}=await sb.storage.from(BUCKET).createSignedUrl(path,120,{download:name});if(error)throw error;
   const a=document.createElement('a');a.href=data.signedUrl;a.rel='noopener';document.body.append(a);a.click();a.remove()},
  async remove(t){const paths=(await sb.from('attachments').select('path').eq('task_id',t.id)).data?.map(x=>x.path)||[];
@@ -640,6 +679,8 @@ function render(){
   ui.view==='toutes'?(isCore()?"Tu fais partie du bureau restreint : tu vois aussi les tâches à visibilité masquée.":"Les tâches à visibilité masquée dont tu ne fais pas partie n'apparaissent pas ici."):
   ui.view==='aide'?"Comment fonctionne l'outil de tâches de l'UNA'AM.":
   (canAdm()?"Ajoute et gère les membres, les pôles et les types de tâches.":"Qui fait partie de quel pôle.");
+ const pct=D.usage!=null?D.usage/LIMITE:0,qb=$('#quota');qb.hidden=!(canAdm()&&pct>=.8);
+ if(!qb.hidden)qb.innerHTML=`Espace des pièces jointes presque plein : ${size(D.usage)} sur 1 Go (${Math.round(pct*100)} %). <button class="link" type="button" id="quota-go">Libérer de la place</button>`;
  $('#c-mine').textContent=D.tasks.filter(t=>t.assignees.includes(D.me.id)&&!closed(t)).length;
  $('#c-all').textContent=D.tasks.filter(t=>!closed(t)).length;
  const B=$('#body');
@@ -694,8 +735,25 @@ function membersHTML(){
   ${canAdm()?`<section class="pole dashed"><h2>Nouveau pôle</h2><p>Ajoute un pôle pour y ranger des membres.</p>
    <form id="pole-form" style="display:grid;gap:10px"><div class="fld"><label for="pole-nom">Nom du pôle</label><input type="text" id="pole-nom" required maxlength="60"></div><button class="btn ghost" type="submit">Créer le pôle</button></form></section>`:''}</div>
   ${canAdm()?typesHTML():''}
+  ${storageHTML()}
   ${canAdm()&&admins.length?`<div class="group" style="margin-top:28px"><h2>Administration du site</h2><div class="poles"><section class="pole"><p>Gère les membres, les pôles et les types. Ne voit pas les tâches à visibilité masquée.</p><ul>${admins.map(memberLi).join('')}</ul></section></div></div>`:''}
   ${canAdm()&&off.length?`<div class="group" style="margin-top:28px"><h2>Comptes désactivés ou en attente · ${off.length}</h2><div class="poles"><section class="pole"><ul>${off.map(memberLi).join('')}</ul></section></div></div>`:''}`;
+}
+function storageHTML(){
+ if(!canAdm()||D.usage==null)return '';
+ const pct=Math.min(100,D.usage/LIMITE*100);
+ return `<div class="group" style="margin-top:28px" id="storage"><h2>Espace des pièces jointes</h2><div class="storage">
+  <div class="gauge-row"><b>${size(D.usage)}</b><span>utilisés sur 1 Go · ${pct<1?'moins de 1':Math.round(pct)} %</span></div>
+  <div class="gauge ${pct>=80?'warn':''}" role="meter" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(pct)}" aria-label="Espace utilisé"><span style="width:${Math.max(pct,.6)}%"></span></div>
+  <p class="note" style="margin:0">Les pièces jointes des tâches terminées ou annulées sont supprimées automatiquement ${DELAI/7} semaines après. ${MAX_MO} Mo maximum par fichier, photos compressées à l'envoi.</p>
+  <div><button class="btn ghost" type="button" id="big-files">Voir les plus gros fichiers</button></div>
+  <div id="big-list"></div></div></div>`;
+}
+async function showBigFiles(){
+ const {data,error}=await sb.from('attachments').select('id,name,size,path,created_at,task_id,uploaded_by,tasks(title,status,closed_at)').order('size',{ascending:false}).limit(30);
+ if(error)throw error;
+ $('#big-list').innerHTML=data.length?`<ul class="big">${data.map(f=>`<li><span class="ext">${esc(ext(f.name))}</span><span class="fname">${esc(f.name)}<small>${[size(f.size),esc(f.tasks?.title||''),when(f.created_at)].filter(Boolean).join(' · ')}</small></span>
+  <button class="link" type="button" data-open-task="${f.task_id}">Voir la tâche</button><button class="link danger-link" type="button" data-pj-del="${f.id}" data-path="${esc(f.path)}" data-name="${esc(f.name)}">Supprimer</button></li>`).join('')}</ul>`:'<p class="note">Aucune pièce jointe pour le moment.</p>';
 }
 function typesHTML(){
  return `<div class="group" style="margin-top:28px"><h2>Types de tâches</h2><div class="types">
@@ -715,7 +773,7 @@ function helpHTML(){
  <section><h2>Les priorités</h2><p>Le triangle du logo se remplit avec la priorité.</p><ul class="prios">${PRIO.map(p=>`<li>${tri(p.v,30)}<span><b>${p.name}</b>${p.v===4?' — un mail d\'alerte part automatiquement aux personnes assignées (une fois par personne).':''}</span></li>`).join('')}</ul></section>
  <section><h2>Les états</h2><ul class="states">${[['todo','personne n\'a encore commencé.'],['doing','quelqu\'un s\'en occupe.'],['info','il manque une information pour avancer : précise laquelle dans la discussion.'],['review','c\'est fait, il reste à le faire valider.'],['blocked','impossible d\'avancer pour l\'instant.'],['done','c\'est fini.'],['cancel','la tâche n\'a plus lieu d\'être.']].map(([s,t])=>`<li>${pill(s)}<span>${t}</span></li>`).join('')}</ul></section>
  <section><h2>La visibilité masquée</h2><p>Une tâche masquée n'apparaît que pour :</p><ul><li>le <b>bureau restreint</b>, qui y a toujours accès ;</li><li>la personne qui l'a créée et les personnes assignées ;</li><li>les pôles et les membres ajoutés dans « Qui peut voir cette tâche ? ».</li></ul><p>Pour tous les autres, elle n'existe pas : ni dans les listes, ni dans les recherches. Sa discussion et ses documents sont protégés de la même façon.</p></section>
- <section><h2>La discussion</h2><p>Tout ce qui est écrit dans une tâche est visible par ceux qui voient la tâche. Les changements (état, priorité, échéance…) s'y ajoutent automatiquement.</p><p>Le bouton <b>⋯</b> d'un message permet de <b>répondre</b> ou de <b>copier</b> le message. Sur tes propres messages, tu peux aussi les <b>modifier</b> ou les <b>supprimer</b>.</p><p>Les pièces jointes s'ouvrent d'un clic, et le bouton de téléchargement les enregistre directement (20 Mo maximum par fichier).</p></section>
+ <section><h2>La discussion</h2><p>Tout ce qui est écrit dans une tâche est visible par ceux qui voient la tâche. Les changements (état, priorité, échéance…) s'y ajoutent automatiquement.</p><p>Le bouton <b>⋯</b> d'un message permet de <b>répondre</b> ou de <b>copier</b> le message. Sur tes propres messages, tu peux aussi les <b>modifier</b> ou les <b>supprimer</b>.</p><p>Les pièces jointes s'ouvrent d'un clic, et le bouton de téléchargement les enregistre directement. ${MAX_MO} Mo maximum par fichier ; les photos sont compressées automatiquement à l'envoi.</p><p>Pour garder de la place, <b>les pièces jointes d'une tâche terminée ou annulée sont supprimées automatiquement 3 semaines après</b>. La tâche et sa discussion restent. Télécharge avant ce délai ce que tu veux garder.</p></section>
  <section class="wide"><h2>Qui peut faire quoi</h2><div class="scroll"><table class="who-can"><thead><tr><th></th><th>Tout membre</th><th>Personne assignée</th><th>Créateur</th><th>Bureau restreint</th></tr></thead><tbody>
   <tr><th>Voir les tâches normales et y écrire</th>${can(1,1,1,1)}</tr>
   <tr><th>Voir une tâche masquée</th>${can(0,1,1,1)}</tr>
@@ -735,7 +793,7 @@ function helpHTML(){
 let pending=[],lastFocus=null,replyTo=null,editing=null,editDraft='';
 async function openTask(id){
  const t=D.tasks.find(x=>x.id===id);if(!t)return;
- ui.open=id;pending=[];replyTo=null;editing=null;lastFocus=document.activeElement;D.thread=[];D.files=[];drawTask(true);
+ ui.open=id;pending=[];replyTo=null;editing=null;lastFocus=document.activeElement;D.thread=[];D.files=[];D.loaded=false;drawTask(true);
  try{await loadThread(id);if(ui.open===id)drawTask(false,true)}catch(e){fail(e)}
 }
 async function reloadOpen(){const t=D.tasks.find(x=>x.id===ui.open);if(!t){toast("Cette tâche n'est plus accessible.");return closeDrawer()}await loadThread(t.id);drawTask()}
@@ -765,12 +823,13 @@ function drawTask(focus,top){
   </dl>
   ${t.description?`<div class="desc">${esc(t.description)}</div>`:''}
   <h3>Pièces jointes <label class="addfile">${clip} Ajouter<input type="file" id="d-files" multiple></label></h3>
+  ${closed(t)&&t.closed_at&&D.files.length?`<p class="purge">Tâche ${t.status==='done'?'terminée':'annulée'} : les pièces jointes seront supprimées automatiquement le <b>${new Date(new Date(t.closed_at).getTime()+DELAI*864e5).toLocaleDateString('fr-FR',{day:'numeric',month:'long'})}</b>. Télécharge ce que tu veux garder.</p>`:''}
   <div class="files">${taskFiles.length?taskFiles.map(fileHTML).join(''):'<p class="note" style="margin:0">Aucun document pour le moment.</p>'}</div>
   ${mg?`<div class="danger-zone"><button class="btn danger" type="button" id="d-del">Supprimer la tâche</button></div>`:''}
  </div>
  <section class="dchat" aria-label="Discussion">
   <h3>Discussion</h3>
-  <div class="thread" id="d-thread">${D.thread.length?D.thread.map(msgHTML).join(''):'<p class="note" style="margin:0">Chargement…</p>'}</div>
+  <div class="thread" id="d-thread">${D.thread.length?D.thread.map(msgHTML).join(''):`<p class="note" style="margin:0">${D.loaded?'Aucun message pour le moment.':'Chargement…'}</p>`}</div>
   <form class="compose" id="d-form">${replyBar()}
    <label class="sr" for="d-msg">Message</label>
    <textarea id="d-msg" placeholder="Écrire un message, visible par tous ceux qui voient la tâche…"></textarea>
@@ -785,12 +844,15 @@ function drawTask(focus,top){
  if(top||focus||atBottom)th2.scrollTop=th2.scrollHeight;
  if(focus)setTimeout(()=>$('#d-close')?.focus(),60);
 }
+const TRASH='<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 7h15M9.5 7V4.5h5V7M6.5 7l1 12.5h9l1-12.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const canDelFile=f=>{const t=D.tasks.find(x=>x.id===f.task_id);return f.uploaded_by===D.me.id||(t&&canManage(t))};
 const DL='<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 19.5h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 function fileHTML(x){
  const url=D.urls[x.path];
  const inner=`<span class="ext">${esc(ext(x.name))}</span><span class="fname">${esc(x.name)}<small>${size(x.size)} · ${esc(first(x.uploaded_by))}, ${when(x.created_at)}</small></span>`;
  return `<div class="file">${url?`<a class="fopen" href="${esc(url)}" target="_blank" rel="noopener" title="Ouvrir">${inner}</a>`:`<span class="fopen">${inner}</span>`}
-  <button type="button" class="icon dl" data-dl="${esc(x.path)}" data-name="${esc(x.name)}" aria-label="Télécharger ${esc(x.name)}" title="Télécharger">${DL}</button></div>`;
+  <button type="button" class="icon dl" data-dl="${esc(x.path)}" data-name="${esc(x.name)}" aria-label="Télécharger ${esc(x.name)}" title="Télécharger">${DL}</button>
+  ${canDelFile(x)?`<button type="button" class="icon dl del" data-fdel="${x.id}" aria-label="Supprimer ${esc(x.name)}" title="Supprimer">${TRASH}</button>`:''}</div>`;
 }
 const DOTS='<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.9" fill="currentColor"/><circle cx="12" cy="12" r="1.9" fill="currentColor"/><circle cx="19" cy="12" r="1.9" fill="currentColor"/></svg>';
 function msgHTML(m){
@@ -863,7 +925,7 @@ function newTask(){
   <div class="fld"><label for="n-desc">Détails</label><textarea id="n-desc" name="desc" placeholder="Contexte, liens, ce qu'il faut rendre…"></textarea></div>
   <div class="fld"><span>Assigner à</span>${pickHTML('to')}</div>
   <div class="fld"><span>Priorité</span><div class="prio">${PRIO.map(p=>`<label><input type="radio" name="prio" value="${p.v}" ${p.v===2?'checked':''}>${tri(p.v,24)}${p.name}</label>`).join('')}</div><p class="hint" id="n-hint"></p></div>
-  <div class="fld"><label for="n-files">Documents (20 Mo maximum par fichier)</label><input type="file" id="n-files" multiple></div>
+  <div class="fld"><label for="n-files">Documents (${MAX_MO} Mo maximum par fichier, photos compressées)</label><input type="file" id="n-files" multiple></div>
   ${confHTML()}${acts('Créer la tâche')}`,
  async(fd,F)=>{
   const title=String(fd.get('title')).trim();if(!title)throw new Error('Donne un titre à la tâche.');
@@ -967,6 +1029,7 @@ const run=f=>async(...a)=>{try{await f(...a)}catch(e){fail(e)}};
 $('#logout').addEventListener('click',()=>sb.auth.signOut());
 $('#new').addEventListener('click',newTask);
 $('#invite').addEventListener('click',inviteMember);
+$('#quota').addEventListener('click',run(async e=>{if(!e.target.closest('#quota-go'))return;ui.view='membres';keepUi();await loadRef();render();$('#storage')?.scrollIntoView({behavior:'smooth'})}));
 document.querySelector('.nav').addEventListener('click',run(async e=>{const b=e.target.closest('[data-v]');if(!b)return;ui.view=b.dataset.v;keepUi();if(ui.open)closeDrawer(true);render();
  if(ui.view==='membres'||ui.view==='aide'){await loadRef();render()}}));
 $('#q').addEventListener('input',e=>{ui.q=e.target.value;render()});
@@ -974,6 +1037,10 @@ for(const [id,k] of [['#f-status','status'],['#f-prio','prio'],['#f-pole','pole'
 $('#mine-seg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;ui.mine=b.dataset.m;keepUi();render()});
 $('#layout-seg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;ui.layout=b.dataset.l;keepUi();render()});
 $('#body').addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(b)return openTask(b.dataset.open);const m=e.target.closest('[data-edit-member]');if(m)return editMember(m.dataset.editMember);
+ if(e.target.closest('#big-files'))return run(showBigFiles)();
+ const ot=e.target.closest('[data-open-task]');if(ot)return openTask(ot.dataset.openTask);
+ const pj=e.target.closest('[data-pj-del]');if(pj)return confirmBox('Supprimer ce fichier ?',`« ${esc(pj.dataset.name)} » sera supprimé définitivement de la tâche.`,'Supprimer le fichier',
+  async()=>{await api.removeFile({id:pj.dataset.pjDel,path:pj.dataset.path});toast('Fichier supprimé');await loadRef();render();await showBigFiles()});
  const pe=e.target.closest('[data-pole-edit]');if(pe)return editPole(pe.dataset.poleEdit);const pd=e.target.closest('[data-pole-del]');if(pd)return deletePole(pd.dataset.poleDel);
  const te=e.target.closest('[data-type-edit]');if(te)return renameType(te.dataset.typeEdit);const td=e.target.closest('[data-type-del]');if(td)return deleteType(td.dataset.typeDel)});
 $('#body').addEventListener('submit',run(async e=>{
@@ -1008,6 +1075,7 @@ Dr.addEventListener('click',run(async e=>{const t=D.tasks.find(x=>x.id===ui.open
   await api.editMessage(sv.dataset.editSave,txt);editing=null;toast('Message modifié');return reloadOpen()}
  const q=e.target.closest('[data-goto]');
  if(q){const el=$('#m-'+q.dataset.goto);if(el){el.scrollIntoView({block:'center',behavior:'smooth'});el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),1400)}return}
+ const fd=e.target.closest('[data-fdel]');if(fd){const f=D.files.find(x=>x.id===fd.dataset.fdel);if(f)confirmBox('Supprimer ce fichier ?',`« ${esc(f.name)} » sera supprimé définitivement.`,'Supprimer le fichier',async()=>{await api.removeFile(f);toast('Fichier supprimé');await loadTasks();render();await reloadOpen()});return}
  const dl=e.target.closest('[data-dl]');if(dl){dl.disabled=true;try{await api.download(dl.dataset.dl,dl.dataset.name)}finally{dl.disabled=false}return}
  if(e.target.closest('#d-noreply')){replyTo=null;return drawTask()}
  if(e.target.closest('#d-close'))closeDrawer();if(e.target.closest('#d-assign'))editAssign(t);if(e.target.closest('#d-conf'))editConf(t);
