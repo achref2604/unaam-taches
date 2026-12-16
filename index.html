@@ -127,13 +127,6 @@ button:disabled{cursor:default;opacity:.6}
 .card{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px;cursor:grab;display:grid;gap:8px;width:100%;text-align:left}
 .card .t{font-weight:500;display:flex;gap:8px;align-items:start}
 .card .meta{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--muted);gap:8px;flex-wrap:wrap}
-.mail{border:1px solid var(--line);border-radius:14px;margin-bottom:14px;overflow:hidden}
-.mail header{background:var(--panel);padding:12px 16px;display:grid;gap:2px;font-size:14px}
-.mail header b{font-size:16px;font-weight:500}
-.mail header span{color:var(--muted)}
-.mail p{margin:0;padding:14px 16px;white-space:pre-wrap;font-size:15px}
-.tag{display:inline-block;background:var(--orange);color:#2a1623;font-size:12px;font-weight:700;border-radius:6px;padding:1px 7px;margin-right:6px}
-.tag.bad{background:var(--late);color:#fff}
 .poles{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
 .pole{border:1px solid var(--line);border-radius:14px;padding:16px}
 .pole.core{background:var(--plum);color:#fff;border-color:var(--plum)}
@@ -154,7 +147,6 @@ button:disabled{cursor:default;opacity:.6}
   <nav class="nav" aria-label="Vues">
     <button type="button" data-v="mes-taches">Mes tâches <em id="c-mine">0</em></button>
     <button type="button" data-v="toutes">Toutes les tâches <em id="c-all">0</em></button>
-    <button type="button" data-v="mails">Mails envoyés</button>
     <button type="button" data-v="membres">Membres et pôles</button>
   </nav>
   <div class="who"><b id="me-name"></b><span id="me-role"></span><span class="live off" id="live">Connexion en direct…</span><button type="button" id="logout">Se déconnecter</button></div>
@@ -389,7 +381,6 @@ async function loadRef(){
  if(p.error)throw p.error;if(q.error)throw q.error;D.profiles=p.data;D.poles=q.data;D.me=D.profiles.find(x=>x.id===D.me.id)||D.me;
 }
 async function loadTasks(){const {data,error}=await sb.from('tasks').select(TASK_SELECT).order('created_at',{ascending:false});if(error)throw error;D.tasks=data.map(shape)}
-async function loadMails(){const {data,error}=await sb.from('mails').select('*').order('created_at',{ascending:false}).limit(200);if(error)throw error;D.mails=data}
 async function loadThread(id){
  const [m,f]=await Promise.all([sb.from('messages').select('*').eq('task_id',id).order('created_at'),sb.from('attachments').select('*').eq('task_id',id).order('created_at')]);
  if(m.error)throw m.error;if(f.error)throw f.error;D.thread=m.data;D.files=f.data;
@@ -398,7 +389,7 @@ async function loadThread(id){
 }
 let tRefresh=null;
 const refresh=(what=['tasks'])=>{clearTimeout(tRefresh);tRefresh=setTimeout(async()=>{try{
- if(what.includes('ref'))await loadRef();await loadTasks();if(ui.view==='mails')await loadMails();render();if(ui.open)await reloadOpen()}catch(e){fail(e)}},250)};
+ if(what.includes('ref'))await loadRef();await loadTasks();render();if(ui.open)await reloadOpen()}catch(e){fail(e)}},250)};
 
 let channel=null;
 function subscribe(){
@@ -421,7 +412,7 @@ async function enter(){
  $('#gate').hidden=true;$('#app').hidden=false;
  $('#me-name').textContent=D.me.nom;$('#me-role').textContent=[D.me.role,poleName(D.me.pole_id)].filter(Boolean).join(' · ')+(D.me.bureau&&D.me.pole_id!=='bureau'?' · bureau restreint':'');
  fillFilters();render();
- try{await loadTasks();if(ui.view==='mails')await loadMails();render()}catch(e){fail(e)}
+ try{await loadTasks();render()}catch(e){fail(e)}
  subscribe();
 }
 let started=false;
@@ -448,7 +439,7 @@ async function alertCritical(taskId,recipients){
  const {data,error}=await sb.functions.invoke('alerte-critique',{body:{task_id:taskId,recipients,site:SITE}});
  if(error){toast("La tâche est enregistrée, mais le mail d'alerte n'a pas pu partir.",true);return}
  if(data?.sent)toast(`Mail d'alerte envoyé à ${data.sent} personne${data.sent>1?'s':''}`);
- else if(data?.total)toast("Le mail d'alerte n'a pas pu partir (voir « Mails envoyés »).",true);
+ else if(data?.total)toast("Le mail d'alerte n'a pas pu partir : vérifie la configuration Gmail dans Supabase.",true);
 }
 const api={
  async create(d,files){
@@ -471,7 +462,8 @@ const api={
 /* =====================================================================
    Rendu des vues
 ===================================================================== */
-const VIEWS={'mes-taches':'Mes tâches','toutes':'Toutes les tâches','mails':'Mails envoyés','membres':'Membres et pôles'};
+const VIEWS={'mes-taches':'Mes tâches','toutes':'Toutes les tâches','membres':'Membres et pôles'};
+if(!VIEWS[ui.view])ui.view='mes-taches';
 const active=()=>D.profiles.filter(p=>p.actif);
 function mineList(){return D.tasks.filter(t=>ui.mine==='assigned'?t.assignees.includes(D.me.id):t.created_by===D.me.id)}
 function filtered(list){
@@ -497,12 +489,10 @@ function render(){
  $('#invite').hidden=!(ui.view==='membres'&&isCore());$('#new').hidden=ui.view==='membres';
  $('#v-sub').textContent=ui.view==='mes-taches'?`Bonjour ${first(D.me.id)}, voici ce qui t'attend.`:
   ui.view==='toutes'?(isCore()?"Tu fais partie du bureau restreint : tu vois aussi les tâches confidentielles.":"Les tâches confidentielles dont tu ne fais pas partie n'apparaissent pas ici."):
-  ui.view==='mails'?"Mails d'alerte partis automatiquement pour les tâches critiques.":
   (isCore()?"Ajoute, modifie ou désactive les membres. Le bureau restreint voit toutes les tâches.":"Le bureau restreint voit toutes les tâches, confidentielles comprises.");
  $('#c-mine').textContent=D.tasks.filter(t=>t.assignees.includes(D.me.id)&&!closed(t)).length;
  $('#c-all').textContent=D.tasks.filter(t=>!closed(t)).length;
  const B=$('#body');
- if(ui.view==='mails')return B.innerHTML=mailsHTML();
  if(ui.view==='membres')return B.innerHTML=membersHTML();
  const list=filtered(ui.view==='mes-taches'?mineList():D.tasks);
  const filt=ui.q||ui.status||ui.prio||ui.pole;
@@ -530,12 +520,6 @@ function boardHTML(list){
     <span class="t">${tri(t.priority,22)}<span>${esc(t.title)}</span></span>
     <span class="meta"><span>${t.confidential?`<span class="lock">${lockIco}</span> `:''}${t.due?`<span class="${isLate(t)?'late':''}">${rel(t.due)}</span>`:''}</span><span class="faces">${t.assignees.slice(0,4).map(a=>face(a)).join('')}</span></span>
    </button>`).join('')}</div>`}).join('')}</div>`;
-}
-function mailsHTML(){
- if(!D.mails.length)return `<div class="empty"><h2>Aucun mail d'alerte</h2><p>Un mail part dès qu'une tâche critique est assignée à quelqu'un.</p></div>`;
- return D.mails.map(m=>`<article class="mail"><header><b>${m.ok?'<span class="tag">Critique</span>':'<span class="tag bad">Échec</span>'}${esc(m.subject.replace('[Critique] ',''))}</b>
-  <span>À : ${m.recipients.map(i=>esc(P(i).nom+(P(i).email?' <'+P(i).email+'>':''))).join(', ')}</span><span>Déclenché par ${esc(P(m.sender_id).nom)} · ${when(m.created_at)}</span>
-  ${m.ok?'':`<span class="late">${esc(m.error||'Erreur inconnue')}</span>`}</header><p>${esc(m.body)}</p></article>`).join('');
 }
 function memberLi(p){
  return `<li>${face(p.id)}<span>${esc(p.nom)}${p.id===D.me.id?' (toi)':''}<small>${esc([p.role,p.campus].filter(Boolean).join(' · ')||p.email)}</small></span>
@@ -716,7 +700,7 @@ $('#logout').addEventListener('click',()=>sb.auth.signOut());
 $('#new').addEventListener('click',newTask);
 $('#invite').addEventListener('click',inviteMember);
 document.querySelector('.nav').addEventListener('click',run(async e=>{const b=e.target.closest('[data-v]');if(!b)return;ui.view=b.dataset.v;keepUi();if(ui.open)closeDrawer(true);render();
- if(ui.view==='mails'){await loadMails();render()}if(ui.view==='membres'){await loadRef();render()}}));
+ if(ui.view==='membres'){await loadRef();render()}}));
 $('#q').addEventListener('input',e=>{ui.q=e.target.value;render()});
 for(const [id,k] of [['#f-status','status'],['#f-prio','prio'],['#f-pole','pole']])$(id).addEventListener('change',e=>{ui[k]=e.target.value;render()});
 $('#mine-seg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;ui.mine=b.dataset.m;keepUi();render()});
