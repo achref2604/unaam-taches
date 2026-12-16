@@ -48,6 +48,10 @@ button:disabled{cursor:default;opacity:.6}
 .fld>label,.fld>span{font-weight:500;font-size:15px}
 .fld input[type=text],.fld input[type=email],.fld input[type=password],.fld textarea,.fld select,.fld input[type=date]{min-height:46px;border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--bg);font-size:16px;width:100%}
 .fld textarea{min-height:96px;resize:vertical}
+.pw{position:relative;display:block}
+.pw input{padding-right:56px!important}
+.pw button{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:44px;height:38px;border:0;border-radius:8px;background:none;color:var(--muted);display:grid;place-items:center}
+.pw button:hover{background:var(--panel);color:var(--ink)}
 .ok{background:var(--panel);border-radius:12px;padding:12px 14px;font-size:15px;margin:0}
 @media(max-width:800px){.gate{grid-template-columns:minmax(0,1fr)}.gate-art{min-height:220px}.gate-art svg.big{width:45%}.gate-art h1{font-size:30px}}
 </style>
@@ -325,7 +329,15 @@ const bubble='<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"
 /* =====================================================================
    Accès : connexion, mot de passe, compte inactif
 ===================================================================== */
-function gate(html){$('#app').hidden=true;$('#gate').hidden=false;$('#gate-form').innerHTML=html;setTimeout(()=>$('#gate-form input')?.focus(),30)}
+const EYE='<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>';
+const EYE_OFF='<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4 4l16 16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
+function eyes(root){root.querySelectorAll('input[type=password]').forEach(inp=>{
+ const w=document.createElement('span');w.className='pw';inp.replaceWith(w);w.append(inp);
+ const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Afficher le mot de passe');b.setAttribute('aria-pressed','false');b.innerHTML=EYE;
+ b.addEventListener('click',()=>{const show=inp.type==='password';inp.type=show?'text':'password';b.setAttribute('aria-pressed',show);
+  b.setAttribute('aria-label',show?'Masquer le mot de passe':'Afficher le mot de passe');b.innerHTML=show?EYE_OFF:EYE;inp.focus()});
+ w.append(b)})}
+function gate(html){$('#app').hidden=true;$('#gate').hidden=false;$('#gate-form').innerHTML=html;eyes($('#gate-form'));setTimeout(()=>$('#gate-form input')?.focus(),30)}
 function showLogin(msg){
  gate(`<form id="g-login" novalidate><h2>Connexion</h2>${msg?`<p class="ok">${esc(msg)}</p>`:''}
   <div class="fld"><label for="g-email">Adresse mail</label><input type="email" id="g-email" autocomplete="email" required></div>
