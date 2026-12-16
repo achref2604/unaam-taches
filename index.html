@@ -289,6 +289,8 @@ button:disabled{cursor:default;opacity:.55}
 .pick label.locked input{accent-color:var(--muted)}
 /* Membres, types, contact */
 .pole.dashed{border-style:dashed}
+.pole-head{display:flex;justify-content:space-between;align-items:start;gap:8px;flex-wrap:wrap}
+.pole-head span{display:flex;gap:2px;margin:-6px -6px 0 0}
 .support{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px 24px;background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--orange);border-radius:var(--r-lg);padding:18px 22px;margin-bottom:18px}
 .support h2{font-size:18px;margin-bottom:4px}
 .support p{margin:0;color:var(--muted)}
@@ -687,9 +689,9 @@ function membersHTML(){
  const act=people(),groups=D.poles.map(p=>({...p,list:act.filter(m=>m.pole_id===p.id)}));
  const none=act.filter(m=>!D.poles.some(p=>p.id===m.pole_id));if(none.length)groups.push({id:'',nom:'Sans pôle',description:'',list:none});
  const off=D.profiles.filter(p=>!p.actif),admins=active().filter(p=>p.admin&&!p.bureau);
- return `${supportHTML()}<div class="poles">${groups.map(g=>`<section class="pole ${g.id==='bureau'?'core':''}"><h2>${esc(g.nom)}</h2><p>${esc(g.description||'')}</p>
+ return `${supportHTML()}<div class="poles">${groups.map(g=>`<section class="pole ${g.id==='bureau'?'core':''}"><div class="pole-head"><h2>${esc(g.nom)}</h2>${canAdm()&&g.id&&g.id!=='bureau'?`<span><button class="link" type="button" data-pole-edit="${esc(g.id)}">Renommer</button><button class="link danger-link" type="button" data-pole-del="${esc(g.id)}">Supprimer</button></span>`:''}</div><p>${esc(g.description||'')}</p>
    ${g.list.length?`<ul>${g.list.map(memberLi).join('')}</ul>`:'<p class="note" style="margin:0">Personne pour le moment.</p>'}</section>`).join('')}
-  ${canAdm()?`<section class="pole dashed"><h2>Nouveau pôle</h2><p>Un pôle ajouté ne peut plus être renommé ni supprimé.</p>
+  ${canAdm()?`<section class="pole dashed"><h2>Nouveau pôle</h2><p>Ajoute un pôle pour y ranger des membres.</p>
    <form id="pole-form" style="display:grid;gap:10px"><div class="fld"><label for="pole-nom">Nom du pôle</label><input type="text" id="pole-nom" required maxlength="60"></div><button class="btn ghost" type="submit">Créer le pôle</button></form></section>`:''}</div>
   ${canAdm()?typesHTML():''}
   ${canAdm()&&admins.length?`<div class="group" style="margin-top:28px"><h2>Administration du site</h2><div class="poles"><section class="pole"><p>Gère les membres, les pôles et les types. Ne voit pas les tâches à visibilité masquée.</p><ul>${admins.map(memberLi).join('')}</ul></section></div></div>`:''}
@@ -722,7 +724,7 @@ function helpHTML(){
   <tr><th>Supprimer une tâche</th>${can(0,0,1,1)}</tr>
   <tr><th>Gérer membres, pôles et types</th>${can(0,0,0,1)}</tr></tbody></table></div>
   <p class="note">L'administrateur du site gère aussi les membres, les pôles et les types, mais ne voit pas les tâches masquées.</p></section>
- <section><h2>Membres, pôles et types</h2><p>Le bureau restreint ajoute les membres depuis <b>Membres et pôles</b> : la personne reçoit un mail pour choisir son mot de passe. On peut aussi y désactiver un compte, ajouter un pôle (un pôle ne peut plus être renommé ni supprimé) et gérer la liste des types de tâches.</p></section>
+ <section><h2>Membres, pôles et types</h2><p>Le bureau restreint ajoute les membres depuis <b>Membres et pôles</b> : la personne reçoit un mail pour choisir son mot de passe. On peut aussi y désactiver un compte, ajouter, renommer ou supprimer un pôle (sauf le bureau restreint) et gérer la liste des types de tâches.</p></section>
  <section><h2>Mot de passe oublié</h2><p>Sur l'écran de connexion, clique sur « Mot de passe oublié ? » : un lien arrive par mail pour en choisir un nouveau. Pense à regarder dans les spams.</p>${canAdm()?'':'<p>Pour tout autre souci, contacte un membre du bureau restreint.</p>'}</section>
  </div>`;
 }
@@ -926,6 +928,23 @@ function editMember(id){
  $('#u-resend')?.addEventListener('click',async e=>{e.target.disabled=true;try{const r=await api.member('renvoyer',{id});toast(r.sent==='reset'?'Lien pour choisir un nouveau mot de passe envoyé':'Invitation renvoyée')}catch(x){$('#m-err').textContent=x.message}e.target.disabled=false});
  $('#u-toggle')?.addEventListener('click',async e=>{e.target.disabled=true;try{await api.member(p.actif?'desactiver':'reactiver',{id});toast(p.actif?'Compte désactivé':'Compte activé');closeModal();await loadRef();render()}catch(x){$('#m-err').textContent=x.message;e.target.disabled=false}});
 }
+function editPole(id){
+ const p=D.poles.find(x=>x.id===id);if(!p)return;
+ openModal(`<h2 id="m-title">Modifier le pôle</h2><div class="fld"><label for="p-nom">Nom</label><input type="text" id="p-nom" name="nom" maxlength="60" value="${esc(p.nom)}"></div>
+  <div class="fld"><label for="p-desc">Description</label><input type="text" id="p-desc" name="desc" maxlength="160" value="${esc(p.description)}"></div>${acts('Enregistrer')}`,
+ async fd=>{const nom=String(fd.get('nom')).trim();if(!nom)throw new Error('Le nom ne peut pas être vide.');
+  const {data,error}=await sb.from('poles').update({nom,description:String(fd.get('desc')).trim()}).eq('id',id).select('id');if(error)throw error;
+  if(!data?.length)throw new Error("Modification refusée : seuls le bureau restreint et l'administrateur peuvent modifier un pôle.");
+  toast('Pôle modifié');await loadRef();fillFilters();render()});
+}
+function deletePole(id){
+ const p=D.poles.find(x=>x.id===id);if(!p)return;
+ const n=D.profiles.filter(m=>m.pole_id===id).length;
+ confirmBox('Supprimer ce pôle ?',`« ${esc(p.nom)} » sera supprimé.${n?` ${n} membre${n>1?'s passeront':' passera'} « Sans pôle ».`:''} Les tâches à visibilité masquée ouvertes à ce pôle ne lui seront plus visibles. Ça ne peut pas être annulé.`,'Supprimer le pôle',
+  async()=>{const {data,error}=await sb.from('poles').delete().eq('id',id).select('id');if(error)throw error;
+   if(!data?.length)throw new Error("Suppression refusée : seuls le bureau restreint et l'administrateur peuvent supprimer un pôle.");
+   if(ui.pole===id)ui.pole='';toast('Pôle supprimé');await loadRef();fillFilters();render()});
+}
 function renameType(id){
  const t=D.types.find(x=>x.id===id);if(!t)return;
  openModal(`<h2 id="m-title">Renommer le type</h2><div class="fld"><label for="t-nom">Nom</label><input type="text" id="t-nom" name="nom" maxlength="60" value="${esc(t.nom)}"></div>
@@ -955,6 +974,7 @@ for(const [id,k] of [['#f-status','status'],['#f-prio','prio'],['#f-pole','pole'
 $('#mine-seg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;ui.mine=b.dataset.m;keepUi();render()});
 $('#layout-seg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;ui.layout=b.dataset.l;keepUi();render()});
 $('#body').addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(b)return openTask(b.dataset.open);const m=e.target.closest('[data-edit-member]');if(m)return editMember(m.dataset.editMember);
+ const pe=e.target.closest('[data-pole-edit]');if(pe)return editPole(pe.dataset.poleEdit);const pd=e.target.closest('[data-pole-del]');if(pd)return deletePole(pd.dataset.poleDel);
  const te=e.target.closest('[data-type-edit]');if(te)return renameType(te.dataset.typeEdit);const td=e.target.closest('[data-type-del]');if(td)return deleteType(td.dataset.typeDel)});
 $('#body').addEventListener('submit',run(async e=>{
  if(e.target.id==='pole-form'){e.preventDefault();const nom=$('#pole-nom').value.trim();if(!nom)return;
