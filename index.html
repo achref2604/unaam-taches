@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UNA'AM · Tâches</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIwAAACMCAYAAACuwEE+AAAMTklEQVR4Xu2de2wcRx3HZ+5uz4njpE1SlRSKoBDw+ZGkVQgFCUQKRdCKh5BwKSDR0iZ3FzsucYwCQkgEIUTT1Hd52Hc+tygUBQHmIQSiqiCIgECAKA+pSWNXKUG0gkJok/M6jn2+mx/a0HMvtm9ndmd2dnZ3Pv8lnp3f7O/33d/O7bwQ0mg0Go1Go9FoNBqNRqPRaHxiupj4pU+mlSemfAt9gBC8fWrEAB9MK48WzCLMYWOu/l9TJXSd8hGUjBbMIgCj5MJ/VY3zkuOhPFowDSz3GjKLxu+Uj6JEtGAoAEFvo5WJElowL2PXyTWHE/NREoUdWjAIoemjLe+zcxJgnNCC+T9aMAghEiNP0AShf2ZrwVxhupD8M00sdeD4ujWsZcNK5DMMAbiFNbhm2Syzlg0rkRaMOZxY+EjHSnkk+V3WsmEk0oIBjF/5SMcIRnAXY9FQElnB8HRiyyOGGUo1MBBJwcDjqIXBN03BCLXxXB9kIikY85wxyxs0ngwVZCInmEujLVlRATt3DK0QVVdQiJxgajVSFBWc9TPGZVF1BYVICcYsJJ8SHZjyiHFUdJ0qEynBAEC36GBghHaLrlNlIiMYs2BUvQrE1IjxX6/qVo3ICAYAxT10/noP61aKSAhGxk9gGTZUIPSCeam09hoVHB0WQi+YRHX6oqxgRSHLhFow5aMr9ssSS53pYmJQtk2ZhFowOFb7kkxnWhCCH5ZtUyahFcxUMXlOpiMbmR5JPOeXba8JrWAQgdd77bxmEIRv9Mu214RSMCp0PlVogxeEUjCqABA+/4ZOMCo92WbBqKkiXlGESjBQanmjKMeIYrpo3CuqLhUIlWDMKjmrglMbIQQdU61NPIRGMNOllgM8jvCSqUJywsv6ZRIawZAq2SfTcY4AaHdUXmFCIZipgiFtvMgtKnXGeQiFYBCgQIxIw7inc3KkEHjBBOnJNc97N+tPFoEWzHhP8J7Yi6Mt75UVXC8ItGDevz14T2ysRn7mRSBlEVjBXCygrbKcJJqpYvIPouuURWAFEwPjSVlOEg6BtwqvUxKBFIw5bJQk+cczgtRZbySQggGM0p5FEiG0OpaQMp8liKPZ2EvHe4FZNOaANOzW7QFr+uav+EVGFqjbCgqByzBeiyURg3fIDN6FMXSzTHu8BEowMp741l3V39adKuPpj88bf+ENokwCIxgY9/Y1ZJHAcV9GvKeLxi9kBp2HwAjGPP/KsTRe0do7+/nFdcvIMoSgd3t1T6IJhGBeHF7XJfrGlxDDz3puwwYZr1sRBEIwBjZPibhZO9bsqmxs9ncZWSYoKC8Ys2CcVMSZL3rdjiBkGeUFA4De5XWgWDLImr55Kcf5XSgi3xbgsaC0YFR74jBGv2JxKg9xYvi2xJcFpQUjA5bsUmd17/x2GW26VEj8WIYdNygrGNWyS50YwsJ34lxMDfAH3QRTBkoKBkrIkHHzCKEdTu3gRMX29DZRqPvAKIhZNSqSmvWoUzu1qvFPp9eECeUyTLmwUuoprhcLq25nDah5EF3PWlYEKmYZ5QSDoSr1nOgYVH7OGlxoNf7NWlYUMI5WiqpLBEoJxizKD4hFeRjdSnMmPObPXrzmeWOG1jaZKCUYIHJTfh2Mjd/TnG5O+7fb99Rw8hu09slCGcGYw/7upTLzCGo6LdP3Y24w3CNLEDSUEQxgf9tSrRhNNzJU4ZgbVTrASghGFWdAEb1m8RMmY+JWkPBdMCotUDeJ8fzi4MmYuMWKCg+W74JRbYE6HEdrWAPoBwD+rvTwVTDlwso9fjjdDrNslOt/V+GJXpLxCgbx02cJP40jqN0DCP/VizbEAWGCYYubumEcteG70LSbay0wwhMEIe6Ta5sxW1hx+4re2RNu28dD4BayOaFciN+BIfa4k2t4SeDYQGvv3CHeelQl1IKxmCqhFKoaZ2QEgBBj27X9M8HdJICB0AvGwvwmuh5Mb4cdYq3zN7R9Gr3A4PNAEwnBWFjfU7z6iexk1l7QiYxg6oj+5RMlsVj4+rPaD0QGWGRdQUFqhhnq2PEpDDHXNvdOjD0myrG8mUakWHKpNNfgoki/0JD6HQZDjDfg1OtzqTTsnRijitIKuFvRsIqFtS2A8EMYgevZfPlUZvfARGkbLdgikPZKspzH02AWERy5tf/KFAVWW6yBb4T1mnobDm7OdtPue3Ci9CpaGTsAwVt4rneCNMHIoFqeW5ii4IVonIrFIl4hbMtSMHqJx0f59p0XeK5nRYpgWIPXDJbsMtwx+LrF17PaZRECS5lm2S1/cy91l6m9Z8bWswZtOQDja3muZ8VzwRS3DCyZY+IFFTD/vly9lmjGb+yhTqS2EwSLWB58Q/qaZgKF2SrTLlMY4Ske37A+IDx4LpjLc5eWzDFxAkt2OdB+n+3xMs+3rZ05uHnHTTS7ywmDRSzFzQ90J5PI9kSV/Kadd9DsD0yUlD9kw1PB5LrTX6A5SQQGTlAPsIpXYn87vLnvPTR7jQJhEcvhTem+y5VZaj8F5jHTICgAWphe4Qavs4yngkFV9FU3N12HJbsc6bqfeVftWmX+RK5r51dobbKEwiKWXGfmRG0eDdPqq5PvSlPn/wxOjnH3RQ586MBq1jY5xTPBDHVkTjttjBuqtbizfftr+Iv5zuyP3NhqJNee+QciQM1YjUAN5VnsAvDNpTGeeZarL2SHZ4LBAJ0szmnGLXd/nLog/+GurKuF8UDIh3Md6Um37RvqyMwjDK91c/2hrsx3aNcNTo5RO+k0eL8eN8MTweQ70tyL6W/bf1uV5pRYjTxBK9MUQG/Od2RMp9dbfQQM4PoLOanBx5hsAr7MVK45nix+80QwAHzbdaSqLStozjrclb2bVoYGALQ56SQ6KWtHriNN3S9v72SpldZ+GrnO7E9pZZwiXDAinHrn2aNztBup1ci3aWVYYWkzSxlmAK1jKYsBaizlmkLInVzXL4NQwRxo5++dt2xIUHv4uU3ZJRsw82InCKFieRmWOgcmH3H96qsjeshAqGAMzN877ztZoM/Wnydf4xXIciwXRJbAegrG1L6cHaKHDIQJJt++46O8jmPKLqn0t3jt2NEoEK/FwlL/3jMl6q9FGix2WBEmGMCx77EabQZTdkHoE7x2aFgOFulkO3p6euK09qiEEMHkOrI/5L2pVavQq2l15Duy1CGAoPH2p9ZSXzksX7xpiHoAhAgGAfkIrcE0Mn8a+xetDACxHWQMKqMdmTfJaPuDWz/HPbjJLZh8e5r6hNBo2bCK6jARHwNVZQbgGVrbRGSZ5KULtiPqLHALBjD/6fR9J/NnaY3l/RioOvlNu6nTH0SQ78rey1MPl2BEvBeNtiT1jEURdlQH5ivU6Q8isgzUyDEeX7gWDAha09T/5PDCGYtRZ6iz9+syfDDUmR53a8e1YPKpNN9na2sVXXwl9dtNFLJLHUyq99ECKSLLYIJ6aHaa4Uowuc3973RrsJE9pw//QEQ9YSLfmZayoD+XSrsaDXclGFSZ+zVvkGKx2GdpdUQpu9QBgqhrlERkGYQQdUbAcjgWzFBXVshRvXueHh1atkUa5GaejhvcPJCOBYNrZJ+bxjUCidhnaHW4uZmwYM3Tod2LoCxjQV1W3IgjweTaM0L2vR88NXqE5pCoI+uByaXSjjZZdCQYhIF7rikkEl+miUGWs4KOqCyT376HeaUC8wQdUUEcPFXYTwuUE0c8tK13Q8KsUsehVAAD6RmYfPT7KrTlqi7CCzPWumymVxNThgEETOVo4Dgeo5XROMPJw2XHoVT2AyyWmYSQT2W4P9JZDJwuZVgaFVYAYSnrzN1AEPkJy3VUwZS2pm9gqYgGRjHlUrF0EvGNXtgUlWVy3buoZ2BSBXPpEhJyKObAxKjrz9FhAYBwLx3xlGrtflr9toIZ6k4/QKuABYih37CUCzuYYOqsQrcMTJSETPXMpzK2mwHYCgZX0WG3N9DI4NNjQsaeAg8mnrySLLA1pCgAQGB7mkvTn1L5VPo5QM2PtdOEm2b9oqYZRotFsxzLCkbURzpNcGmmAeqvJE10Ob6xf0l/ZolgdHbR1PlPYm7JL6arBNO/sb9Fu0vTiLXhY+O/rxLMTYk5z46d0wSTxRs+Lgjm0Ba2wSdN9BhKZY/X73pBMGSObfBJEz0wIp+s3/WVD3cj23vbpi4mr4ueKzSsxI3K7L4/FqSsaNBoNBqNRqPRaDQajUaj0SD0P2RVvDzLWroLAAAAAElFTkSuQmCC">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--plum:#8E2866;--plum-d:light-dark(#6f1d4f,#5a1840);--orange:#F29505;--bg:light-dark(#ffffff,#1a1117);--panel:light-dark(#f7f2f5,#241820);--ink:light-dark(#2a1623,#f3e8ee);--muted:light-dark(#6e5865,#b8a2af);--line:light-dark(#e8dde3,#3a2a34);--plum-ink:light-dark(#8E2866,#e59ccb);--focus:light-dark(#8E2866,#F29505);--warn:light-dark(#9a5500,#F5A623);--late:light-dark(#b8322a,#ff8a7a)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Ubuntu,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:500;line-height:1.1;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+button:disabled{cursor:default;opacity:.6}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:12px;padding:0 18px;min-height:46px;font-weight:500;font-size:16px}
+.btn.go{background:var(--orange);color:#2a1623}
+.btn.ghost{background:var(--panel);color:var(--ink);border:1px solid var(--line)}
+.btn.plum{background:var(--plum);color:#fff}
+.btn.danger{background:none;color:var(--late);border:1px solid var(--late)}
+.link{border:0;background:none;color:var(--plum-ink);font-weight:500;font-size:14px;min-height:36px;padding:0 4px}
+.note{font-size:13px;color:var(--muted)}
+.err{color:var(--late);font-weight:500;font-size:14px;margin:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- ============ Écrans d'accès (connexion, mot de passe, compte inactif) ============ -->
+<style>
+.gate{min-height:100vh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.gate-art{background:var(--plum);color:#fff;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(24px,5vw,64px);position:relative;overflow:hidden}
+.gate-art h1{font-size:clamp(34px,4.5vw,52px);font-weight:700;line-height:1.05;max-width:12ch;position:relative}
+.gate-art p{max-width:38ch;opacity:.9;position:relative}
+.gate-art svg.big{position:absolute;right:-16%;bottom:-10%;width:58%;max-width:460px}
+.gate-art .brand{display:flex;align-items:center;gap:12px;font-weight:700;font-size:20px;position:relative}
+.gate-art .brand img{width:48px;height:48px;background:#fff;border-radius:10px;padding:4px}
+.gate-form{display:grid;place-items:center;padding:32px 20px}
+.gate-form form{width:min(400px,100%);display:grid;gap:16px}
+.gate-form h2{font-size:30px;font-weight:700}
+.fld{display:grid;gap:6px}
+.fld>label,.fld>span{font-weight:500;font-size:15px}
+.fld input[type=text],.fld input[type=email],.fld input[type=password],.fld textarea,.fld select,.fld input[type=date]{min-height:46px;border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--bg);font-size:16px;width:100%}
+.fld textarea{min-height:96px;resize:vertical}
+.ok{background:var(--panel);border-radius:12px;padding:12px 14px;font-size:15px;margin:0}
+@media(max-width:800px){.gate{grid-template-columns:minmax(0,1fr)}.gate-art{min-height:220px}.gate-art svg.big{width:45%}.gate-art h1{font-size:30px}}
+</style>
+<div class="gate" id="gate" hidden>
+  <div class="gate-art">
+    <div class="brand"><img src="data:image/png;base64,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" alt="">UNA'AM</div>
+    <svg class="big" viewBox="0 0 100 90" aria-hidden="true"><polygon points="50,0 100,90 0,90" fill="#F29505"/><polygon points="25.5,46 74.5,46 100,90 0,90" fill="#6f1d4f"/></svg>
+    <div><h1>Les tâches du bureau, au même endroit</h1><p>Qui fait quoi, pour quand, avec quels documents. Réservé aux membres de l'Union des Apprentis Arts et Métiers.</p></div>
+  </div>
+  <div class="gate-form" id="gate-form"></div>
+</div>
+
+<!-- ============ Application ============ -->
+<style>
+.app{display:grid;grid-template-columns:260px minmax(0,1fr);min-height:100vh}
+.side{background:var(--plum);color:#fff;display:flex;flex-direction:column;gap:24px;padding:22px 16px;position:sticky;top:0;height:100vh}
+.brand{display:flex;align-items:center;gap:12px;padding:0 6px}
+.side .brand img{width:46px;height:46px;background:#fff;border-radius:10px;padding:4px}
+.side .brand b{display:block;font-size:20px;font-weight:700}
+.side .brand span{font-size:13px;opacity:.85}
+.nav{display:flex;flex-direction:column;gap:4px}
+.nav button{display:flex;justify-content:space-between;align-items:center;gap:8px;color:#fff;background:none;border:0;text-align:left;padding:11px 12px;border-radius:10px;font-weight:500;min-height:44px;font-size:16px}
+.nav button:hover{background:rgb(255 255 255/.1)}
+.nav button[aria-current=page]{background:#fff;color:var(--plum)}
+.nav em{font-style:normal;font-size:13px;background:rgb(255 255 255/.18);border-radius:20px;padding:1px 9px}
+.nav button[aria-current=page] em{background:var(--orange);color:#2a1623}
+.who{margin-top:auto;background:var(--plum-d);border-radius:14px;padding:14px;display:grid;gap:4px}
+.who b{font-weight:500}
+.who span{font-size:13px;opacity:.85}
+.who button{justify-self:start;margin-top:8px;background:none;border:1px solid rgb(255 255 255/.5);color:#fff;border-radius:8px;padding:6px 12px;font-size:14px;min-height:38px}
+.live{display:inline-flex;align-items:center;gap:6px;font-size:12px;opacity:.85}
+.live::before{content:"";width:8px;height:8px;border-radius:50%;background:#7be0a4}
+.live.off::before{background:#bbb}
+@media(max-width:860px){
+ .app{grid-template-columns:minmax(0,1fr)}
+ .side{position:static;height:auto;gap:12px;padding:14px}
+ .nav{flex-direction:row;overflow-x:auto}
+ .nav button{flex:none}
+ .who{margin-top:0;grid-template-columns:minmax(0,1fr) auto;align-items:center}
+ .who button{grid-row:1/3;grid-column:2;margin:0}
+}
+.top{padding:28px clamp(16px,3vw,40px) 18px;border-bottom:1px solid var(--line);display:grid;gap:18px}
+.top-row{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:end;justify-content:space-between}
+.top h1{font-size:clamp(30px,4vw,44px);font-weight:700}
+.top .sub{color:var(--muted);margin:6px 0 0;font-size:15px}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.tools input,.tools select{min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:0 12px;font-size:16px}
+.tools input{flex:1 1 220px}
+.seg{display:inline-flex;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:3px}
+.seg button{border:0;background:none;border-radius:9px;padding:0 14px;min-height:38px;font-size:15px;color:var(--muted)}
+.seg button[aria-pressed=true]{background:var(--bg);color:var(--ink);box-shadow:0 0 0 1px var(--line)}
+.body{padding:20px clamp(16px,3vw,40px) 60px}
+.group{margin-bottom:28px}
+.group>h2{font-size:15px;color:var(--muted);font-weight:500;margin:0 0 8px}
+.rows{border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.row{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:6px 14px;align-items:center;padding:14px 16px;border:0;border-top:1px solid var(--line);background:var(--bg);cursor:pointer;width:100%;text-align:left}
+.row:first-child{border-top:0}
+.row:hover{background:var(--panel)}
+.row .t{font-weight:500;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.row .meta{grid-column:2;display:flex;flex-wrap:wrap;gap:6px 14px;color:var(--muted);font-size:14px;align-items:center}
+.row .end{grid-row:1/3;grid-column:3;display:flex;flex-direction:column;align-items:end;gap:8px}
+.row.done .t{color:var(--muted)}
+.row.cancel .t{text-decoration:line-through;color:var(--muted)}
+.late{color:var(--late);font-weight:500}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:13px;border-radius:20px;padding:3px 10px;background:var(--panel);border:1px solid var(--line);color:var(--ink);white-space:nowrap}
+.st{font-size:13px;border-radius:20px;padding:4px 11px;font-weight:500;white-space:nowrap;color:#fff}
+.lock{display:inline-flex;align-items:center;gap:4px;font-size:13px;color:var(--plum-ink);font-weight:500}
+.faces{display:flex}
+.face{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;color:#fff;border:2px solid var(--bg);margin-left:-8px;flex:none}
+.face:first-child{margin-left:0}
+.empty{border:2px dashed var(--line);border-radius:16px;padding:40px 20px;text-align:center;color:var(--muted)}
+.empty h2{color:var(--ink);font-size:22px;margin-bottom:8px}
+.board{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(260px,1fr);gap:14px;overflow-x:auto;padding-bottom:12px;align-items:start}
+.col{background:var(--panel);border-radius:14px;padding:12px;min-height:200px;border:2px solid transparent}
+.col.over{border-color:var(--orange)}
+.col h3{font-size:15px;display:flex;justify-content:space-between;align-items:center;margin:2px 4px 12px}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px;cursor:grab;display:grid;gap:8px;width:100%;text-align:left}
+.card .t{font-weight:500;display:flex;gap:8px;align-items:start}
+.card .meta{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--muted);gap:8px;flex-wrap:wrap}
+.mail{border:1px solid var(--line);border-radius:14px;margin-bottom:14px;overflow:hidden}
+.mail header{background:var(--panel);padding:12px 16px;display:grid;gap:2px;font-size:14px}
+.mail header b{font-size:16px;font-weight:500}
+.mail header span{color:var(--muted)}
+.mail p{margin:0;padding:14px 16px;white-space:pre-wrap;font-size:15px}
+.tag{display:inline-block;background:var(--orange);color:#2a1623;font-size:12px;font-weight:700;border-radius:6px;padding:1px 7px;margin-right:6px}
+.tag.bad{background:var(--late);color:#fff}
+.poles{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.pole{border:1px solid var(--line);border-radius:14px;padding:16px}
+.pole.core{background:var(--plum);color:#fff;border-color:var(--plum)}
+.pole.core .link{color:#ffd28a}
+.pole h2{font-size:19px;margin-bottom:4px}
+.pole>p{margin:0 0 12px;font-size:14px;opacity:.8}
+.pole ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.pole li{display:flex;gap:10px;align-items:center;font-size:15px}
+.pole li>span:not(.face){flex:1}
+.pole.core .face{box-shadow:0 0 0 2px #fff}
+.pole li small{display:block;font-size:13px;opacity:.75}
+.pole .face{margin:0;border-color:transparent}
+.loading{padding:60px 20px;text-align:center;color:var(--muted)}
+</style>
+<div class="app" id="app" hidden>
+<aside class="side">
+  <div class="brand"><img src="data:image/png;base64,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" alt="Logo UNA'AM"><div><b>UNA'AM</b><span>Tâches du bureau</span></div></div>
+  <nav class="nav" aria-label="Vues">
+    <button type="button" data-v="mes-taches">Mes tâches <em id="c-mine">0</em></button>
+    <button type="button" data-v="toutes">Toutes les tâches <em id="c-all">0</em></button>
+    <button type="button" data-v="mails">Mails envoyés</button>
+    <button type="button" data-v="membres">Membres et pôles</button>
+  </nav>
+  <div class="who"><b id="me-name"></b><span id="me-role"></span><span class="live off" id="live">Connexion en direct…</span><button type="button" id="logout">Se déconnecter</button></div>
+</aside>
+<main>
+<header class="top">
+  <div class="top-row">
+    <div><h1 id="v-title">Mes tâches</h1><p class="sub" id="v-sub"></p></div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <button class="btn plum" id="invite" type="button" hidden>Ajouter un membre</button>
+      <button class="btn go" id="new" type="button"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v12M2 8h12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>Nouvelle tâche</button>
+    </div>
+  </div>
+  <div class="tools" id="tools">
+    <div class="seg" id="mine-seg" role="group" aria-label="Filtrer mes tâches">
+      <button type="button" data-m="assigned" aria-pressed="true">Assignées à moi</button>
+      <button type="button" data-m="created" aria-pressed="false">Créées par moi</button>
+    </div>
+    <input id="q" type="search" placeholder="Rechercher une tâche, un nom…" aria-label="Rechercher">
+    <select id="f-status" aria-label="Filtrer par état"></select>
+    <select id="f-prio" aria-label="Filtrer par priorité"></select>
+    <select id="f-pole" aria-label="Filtrer par pôle"></select>
+    <div class="seg" id="layout-seg" role="group" aria-label="Affichage">
+      <button type="button" data-l="list" aria-pressed="true">Liste</button>
+      <button type="button" data-l="board" aria-pressed="false">Tableau</button>
+    </div>
+  </div>
+</header>
+<section class="body" id="body"><p class="loading">Chargement des tâches…</p></section>
+</main>
+</div>
+
+<!-- ============ Fiche, fenêtres, notifications ============ -->
+<style>
+.veil{position:fixed;inset:0;background:rgb(30 10 24/.45);z-index:20;opacity:0;pointer-events:none;transition:opacity .2s}
+.veil.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(640px,100%);background:var(--bg);z-index:21;transform:translateX(102%);transition:transform .25s ease;display:flex;flex-direction:column;border-left:1px solid var(--line)}
+.drawer.on{transform:none}
+.dh{padding:20px 22px 16px;border-bottom:1px solid var(--line);display:grid;gap:10px}
+.dh .x{justify-self:end;margin:-6px -6px 0 0}
+.icon{border:0;background:var(--panel);border-radius:10px;width:44px;height:44px;display:grid;place-items:center}
+.dh h2{font-size:26px;font-weight:700;line-height:1.15}
+.dscroll{overflow-y:auto;flex:1;padding:18px 22px 10px}
+.facts{display:grid;grid-template-columns:130px minmax(0,1fr);gap:12px 14px;align-items:center;margin:0 0 22px;font-size:15px}
+.facts dt{color:var(--muted)}
+.facts dd{margin:0;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.facts select,.facts input[type=date]{min-height:40px;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:0 10px;font-size:16px}
+.desc{white-space:pre-wrap;background:var(--panel);border-radius:12px;padding:14px 16px;margin:0 0 22px}
+.dscroll h3{font-size:17px;margin:0 0 10px;display:flex;justify-content:space-between;align-items:center}
+.files{display:grid;gap:8px;margin-bottom:24px}
+.file{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;color:var(--ink);text-decoration:none;font-size:15px}
+.file:hover{background:var(--panel)}
+.file .ext{width:40px;height:40px;border-radius:8px;background:var(--plum);color:#fff;display:grid;place-items:center;font-size:11px;font-weight:700;flex:none}
+.file small{display:block;color:var(--muted);font-size:13px}
+.addfile{font-size:14px;color:var(--plum-ink);font-weight:500;cursor:pointer;display:inline-flex;align-items:center;gap:6px;min-height:36px;position:relative}
+.addfile input{position:absolute;width:1px;height:1px;opacity:0}
+.addfile:focus-within{outline:3px solid var(--focus);border-radius:6px}
+.thread{display:grid;gap:14px;margin-bottom:12px}
+.msg{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px}
+.msg .face{width:34px;height:34px;margin:0}
+.msg .bub{background:var(--panel);border-radius:4px 14px 14px 14px;padding:10px 14px}
+.msg .bub b{font-weight:500;font-size:14px}
+.msg .bub time{color:var(--muted);font-size:13px;margin-left:6px}
+.msg .bub p{margin:4px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.sys{font-size:13px;color:var(--muted);display:flex;gap:8px;align-items:center;padding-left:44px}
+.sys::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--orange);flex:none}
+.compose{border-top:1px solid var(--line);padding:12px 22px 16px;display:grid;gap:8px}
+.compose textarea{width:100%;min-height:72px;resize:vertical;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--bg);font-size:16px}
+.compose .bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.pend{display:flex;flex-wrap:wrap;gap:6px}
+.danger-zone{border-top:1px solid var(--line);padding-top:16px;margin-top:8px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.modal{position:fixed;inset:0;z-index:30;display:grid;place-items:center;padding:16px;pointer-events:none}
+.modal form{pointer-events:auto;background:var(--bg);border-radius:18px;width:min(720px,100%);max-height:calc(100vh - 32px);overflow-y:auto;padding:24px;display:grid;gap:18px;border:1px solid var(--line);box-shadow:0 20px 60px rgb(40 10 30/.25)}
+.modal h2{font-size:28px;font-weight:700}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.pick{border:1px solid var(--line);border-radius:12px;max-height:240px;overflow-y:auto;padding:6px 10px}
+.pick fieldset{border:0;padding:6px 0;margin:0;border-bottom:1px solid var(--line)}
+.pick fieldset:last-child{border-bottom:0}
+.pick legend{font-size:13px;color:var(--muted);display:flex;gap:10px;align-items:center;padding:0;width:100%;justify-content:space-between}
+.pick label{display:flex;align-items:center;gap:10px;min-height:38px;font-size:15px}
+.pick input,.check input{width:18px;height:18px;accent-color:var(--plum);flex:none}
+.check{display:flex;align-items:center;gap:10px;font-size:15px;min-height:40px}
+.prio{display:flex;flex-wrap:wrap;gap:8px}
+.prio label{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:12px;padding:6px 12px 6px 8px;min-height:46px;cursor:pointer;font-size:15px}
+.prio input{position:absolute;opacity:0;width:1px;height:1px}
+.prio label:has(input:checked){border-color:var(--plum);background:var(--panel);box-shadow:inset 0 0 0 1px var(--plum)}
+.prio label:has(input:focus-visible){outline:3px solid var(--focus)}
+.switch{display:flex;gap:12px;align-items:start;background:var(--panel);border-radius:12px;padding:14px}
+.switch input{width:22px;height:22px;accent-color:var(--plum);flex:none;margin-top:2px}
+.switch b{font-weight:500}
+.switch small{display:block;color:var(--muted);font-size:14px}
+.acts{display:flex;justify-content:end;gap:10px;flex-wrap:wrap}
+.hint{font-size:14px;color:var(--warn);font-weight:500;margin:0}
+.toasts{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);z-index:40;display:grid;gap:8px;width:min(480px,calc(100% - 32px))}
+.toast{background:#2a1623;color:#fff;border-radius:12px;padding:12px 16px;font-size:15px;border-left:5px solid var(--orange);animation:tin .25s ease}
+.toast.bad{border-left-color:#ff6b5e}
+@keyframes tin{from{opacity:0;transform:translateY(8px)}}
+</style>
+<div class="veil" id="veil"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="d-title" hidden></aside>
+<div class="modal" id="modal" hidden></div>
+<div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
+<script>
+{
+/* =====================================================================
+   Configuration — l'adresse du projet et sa clé publique.
+   La clé publique peut être visible : ce sont les règles d'accès de la
+   base (RLS) qui protègent les données.
+===================================================================== */
+const SUPABASE_URL='https://ezydtbpuvhwrtkkkxodj.supabase.co';
+const SUPABASE_KEY='sb_publishable_jaKUVobwBBrsvmjm5iQ_dQ_LLA0pTfy';
+const BUCKET='pieces-jointes';
+const SITE=location.origin+location.pathname;
+
+/* Lien reçu par mail (invitation ou mot de passe oublié) : on le lit avant que la bibliothèque ne le consomme */
+const H=new URLSearchParams(location.hash.slice(1));
+let linkType=H.get('type');const linkError=H.get('error_description');
+
+const sb=supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+
+const STATUS=[
+ {id:'todo',name:'À faire',c:'#7a6a74'},{id:'doing',name:'En cours',c:'#2f6db0'},{id:'info',name:"Besoin d'infos",c:'#9a5500'},
+ {id:'review',name:'À valider',c:'#8E2866'},{id:'blocked',name:'Bloquée',c:'#c0392b'},{id:'done',name:'Terminée',c:'#2e7d55'},{id:'cancel',name:'Annulée',c:'#857a80'}];
+const PRIO=[{v:1,name:'Basse'},{v:2,name:'Normale'},{v:3,name:'Haute'},{v:4,name:'Critique'}];
+const TYPES=['Signature','Mail à envoyer','Communication','Réunion','Administratif','Événement','Autre'];
+const AV=['#8E2866','#b85a00','#2f6db0','#2e7d55','#6a3fa0','#a33b3b','#3d6b78','#7a5b2a'];
+
+const D={me:null,profiles:[],poles:[],tasks:[],mails:[],thread:[],files:[],urls:{}};
+const ui={view:'mes-taches',mine:'assigned',layout:'list',q:'',status:'',prio:'',pole:'',open:null};
+try{Object.assign(ui,JSON.parse(localStorage.getItem('unaam-ui')||'{}'),{open:null})}catch(e){}
+const keepUi=()=>{try{localStorage.setItem('unaam-ui',JSON.stringify({view:ui.view,mine:ui.mine,layout:ui.layout}))}catch(e){}};
+
+/* ------------------------------------------------------------------ outils */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const P=id=>D.profiles.find(p=>p.id===id)||{id,nom:'Ancien membre',role:'',campus:'',pole_id:null};
+const poleName=id=>D.poles.find(p=>p.id===id)?.nom||'Sans pôle';
+const st=id=>STATUS.find(s=>s.id===id)||STATUS[0];
+const ini=n=>String(n||'?').split(/\s+/).filter(Boolean).map(w=>w[0]).slice(0,2).join('').toUpperCase();
+const hash=s=>{let h=0;for(const c of String(s))h=(h*31+c.charCodeAt(0))|0;return Math.abs(h)};
+const col=id=>AV[hash(id)%AV.length];
+const face=(id,sz)=>{const p=P(id);return `<span class="face" style="background:${col(id)}${sz?`;width:${sz}px;height:${sz}px;font-size:${Math.round(sz*.4)}px`:''}" title="${esc(p.nom)}">${esc(ini(p.nom))}</span>`};
+const first=id=>String(P(id).nom).split(' ')[0];
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const plusDays=n=>{const d=new Date();d.setDate(d.getDate()+n);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+function fmtDate(s){if(!s)return '';const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('fr-FR',{day:'numeric',month:'short'})}
+function rel(s){if(!s)return '';const [y,m,d]=s.split('-').map(Number);const a=new Date(y,m-1,d),b=new Date();b.setHours(0,0,0,0);const n=Math.round((a-b)/864e5);
+ if(n===0)return "aujourd'hui";if(n===1)return 'demain';if(n===-1)return 'hier';if(n<0)return `il y a ${-n} j`;if(n<7)return `dans ${n} j`;return fmtDate(s)}
+const closed=t=>t.status==='done'||t.status==='cancel';
+const isLate=t=>t.due&&!closed(t)&&t.due<today();
+function when(iso){const d=new Date(iso),n=new Date();const hm=d.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});
+ return d.toDateString()===n.toDateString()?hm:d.toLocaleDateString('fr-FR',{day:'numeric',month:'short'})+' · '+hm}
+const size=b=>b>1e6?(b/1048576).toFixed(1).replace('.',',')+' Mo':Math.max(1,Math.round(b/1024))+' Ko';
+const ext=n=>(String(n).includes('.')?n.split('.').pop():'').slice(0,4).toUpperCase()||'FICH';
+function toast(t,bad){const B=$('#toasts');while(B.children.length>1)B.firstChild.remove();const e=document.createElement('div');e.className='toast'+(bad?' bad':'');e.textContent=t;B.append(e);setTimeout(()=>e.remove(),bad?6000:3500)}
+const fail=e=>toast(e?.message||String(e),true);
+const isCore=()=>!!(D.me&&D.me.bureau);
+const canEdit=t=>isCore()||t.created_by===D.me.id||t.assignees.includes(D.me.id);
+const canManage=t=>isCore()||t.created_by===D.me.id;
+
+/* Le triangle du logo comme jauge de priorité : se remplit par le bas, le sommet orange = critique */
+function tri(v,sz=26){
+ const H=24,W=26,Y=[24,19.6,15.2,10.8,0];const x=y=>W/2*(1-y/H)+0.5;
+ const parts=[0,1,2,3].map(i=>{const y1=Y[i+1],y2=Y[i];const fill=i<v?(i===3?'var(--orange)':'var(--plum-ink)'):'var(--line)';
+  return `<polygon points="${x(y1)},${y1} ${W-x(y1)},${y1} ${W-x(y2)},${y2} ${x(y2)},${y2}" fill="${fill}"/>`}).join('');
+ const lbl=PRIO.find(p=>p.v===v)?.name;
+ return `<svg width="${sz}" height="${sz*H/W}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Priorité ${lbl}"><title>Priorité ${lbl}</title>${parts}</svg>`;
+}
+const pill=s=>{const x=st(s);return `<span class="st" style="background:${x.c}">${x.name}</span>`};
+const lockIco='<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5" fill="currentColor"/><path d="M5 7V5a3 3 0 0 1 6 0v2" stroke="currentColor" stroke-width="1.8" fill="none"/></svg>';
+const clip='<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M10.5 4.5 5.8 9.2a1.4 1.4 0 0 0 2 2l5-5a2.8 2.8 0 0 0-4-4l-5 5a4.2 4.2 0 0 0 6 6l4.2-4.2" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>';
+const bubble='<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 3.5h11v7h-6l-3 2.5v-2.5h-2z" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linejoin="round"/></svg>';
+
+/* =====================================================================
+   Accès : connexion, mot de passe, compte inactif
+===================================================================== */
+function gate(html){$('#app').hidden=true;$('#gate').hidden=false;$('#gate-form').innerHTML=html;setTimeout(()=>$('#gate-form input')?.focus(),30)}
+function showLogin(msg){
+ gate(`<form id="g-login" novalidate><h2>Connexion</h2>${msg?`<p class="ok">${esc(msg)}</p>`:''}
+  <div class="fld"><label for="g-email">Adresse mail</label><input type="email" id="g-email" autocomplete="email" required></div>
+  <div class="fld"><label for="g-pass">Mot de passe</label><input type="password" id="g-pass" autocomplete="current-password" required></div>
+  <p class="err" id="g-err" role="alert"></p>
+  <button class="btn go" type="submit">Se connecter</button>
+  <button class="link" type="button" id="g-forgot" style="justify-self:start">Mot de passe oublié ?</button>
+  <p class="note">Pas de compte ? Le bureau restreint de l'UNA'AM t'envoie une invitation par mail.</p></form>`);
+ $('#g-login').addEventListener('submit',async e=>{e.preventDefault();const b=e.submitter;b.disabled=true;$('#g-err').textContent='';
+  const {error}=await sb.auth.signInWithPassword({email:$('#g-email').value.trim(),password:$('#g-pass').value});
+  b.disabled=false;
+  if(error)$('#g-err').textContent=/invalid/i.test(error.message)?'Mail ou mot de passe incorrect.':/banned/i.test(error.message)?'Ce compte a été désactivé par le bureau.':error.message;
+ });
+ $('#g-forgot').addEventListener('click',showForgot);
+}
+function showForgot(){
+ gate(`<form id="g-f"><h2>Mot de passe oublié</h2><p class="note" style="margin:0">Tu vas recevoir un lien pour choisir un nouveau mot de passe.</p>
+  <div class="fld"><label for="g-email">Adresse mail</label><input type="email" id="g-email" autocomplete="email" required></div>
+  <p class="err" id="g-err" role="alert"></p>
+  <button class="btn go" type="submit">Recevoir le lien</button><button class="link" type="button" id="g-back" style="justify-self:start">Retour à la connexion</button></form>`);
+ $('#g-back').addEventListener('click',()=>showLogin());
+ $('#g-f').addEventListener('submit',async e=>{e.preventDefault();const b=e.submitter;b.disabled=true;
+  const {error}=await sb.auth.resetPasswordForEmail($('#g-email').value.trim(),{redirectTo:SITE});b.disabled=false;
+  if(error)$('#g-err').textContent=error.message;else showLogin('Si un compte existe avec cette adresse, un lien vient de partir. Pense à regarder dans les spams.');
+ });
+}
+function showSetPassword(kind){
+ gate(`<form id="g-p"><h2>${kind==='invite'?'Bienvenue !':'Nouveau mot de passe'}</h2>
+  <p class="note" style="margin:0">${kind==='invite'?'Choisis ton mot de passe pour activer ton compte.':'Choisis un nouveau mot de passe.'}</p>
+  <div class="fld"><label for="g-p1">Mot de passe (8 caractères minimum)</label><input type="password" id="g-p1" autocomplete="new-password" minlength="8" required></div>
+  <div class="fld"><label for="g-p2">Confirme le mot de passe</label><input type="password" id="g-p2" autocomplete="new-password" minlength="8" required></div>
+  <p class="err" id="g-err" role="alert"></p><button class="btn go" type="submit">Enregistrer et continuer</button></form>`);
+ $('#g-p').addEventListener('submit',async e=>{e.preventDefault();const a=$('#g-p1').value,b=$('#g-p2').value;
+  if(a.length<8)return $('#g-err').textContent='Il faut au moins 8 caractères.';if(a!==b)return $('#g-err').textContent='Les deux mots de passe ne sont pas identiques.';
+  e.submitter.disabled=true;const {error}=await sb.auth.updateUser({password:a});e.submitter.disabled=false;
+  if(error)return $('#g-err').textContent=error.message;linkType=null;history.replaceState(null,'',location.pathname+location.search);toast('Mot de passe enregistré');enter();
+ });
+}
+function showInactive(){
+ gate(`<div style="width:min(400px,100%);display:grid;gap:16px"><h2 style="font-size:30px;font-weight:700">Compte en attente</h2>
+  <p>Ton compte existe mais n'est pas encore activé. Demande à un membre du bureau restreint de l'UNA'AM de l'activer.</p>
+  <button class="btn ghost" id="g-out" type="button">Se déconnecter</button></div>`);
+ $('#g-out').addEventListener('click',()=>sb.auth.signOut());
+}
+
+/* =====================================================================
+   Chargement des données
+===================================================================== */
+const TASK_SELECT='*,nb_messages,nb_fichiers,task_assignees(profile_id),task_access_poles(pole_id),task_access_members(profile_id)';
+const shape=t=>({...t,assignees:(t.task_assignees||[]).map(a=>a.profile_id),access:{poles:(t.task_access_poles||[]).map(a=>a.pole_id),members:(t.task_access_members||[]).map(a=>a.profile_id)}});
+async function loadRef(){
+ const [p,q]=await Promise.all([sb.from('profiles').select('*').order('nom'),sb.from('poles').select('*').order('ordre').order('nom')]);
+ if(p.error)throw p.error;if(q.error)throw q.error;D.profiles=p.data;D.poles=q.data;D.me=D.profiles.find(x=>x.id===D.me.id)||D.me;
+}
+async function loadTasks(){const {data,error}=await sb.from('tasks').select(TASK_SELECT).order('created_at',{ascending:false});if(error)throw error;D.tasks=data.map(shape)}
+async function loadMails(){const {data,error}=await sb.from('mails').select('*').order('created_at',{ascending:false}).limit(200);if(error)throw error;D.mails=data}
+async function loadThread(id){
+ const [m,f]=await Promise.all([sb.from('messages').select('*').eq('task_id',id).order('created_at'),sb.from('attachments').select('*').eq('task_id',id).order('created_at')]);
+ if(m.error)throw m.error;if(f.error)throw f.error;D.thread=m.data;D.files=f.data;
+ const need=D.files.filter(x=>!D.urls[x.path]).map(x=>x.path);
+ if(need.length){const {data}=await sb.storage.from(BUCKET).createSignedUrls(need,3600);(data||[]).forEach(r=>{if(r.signedUrl)D.urls[r.path]=r.signedUrl})}
+}
+let tRefresh=null;
+const refresh=(what=['tasks'])=>{clearTimeout(tRefresh);tRefresh=setTimeout(async()=>{try{
+ if(what.includes('ref'))await loadRef();await loadTasks();if(ui.view==='mails')await loadMails();render();if(ui.open)await reloadOpen()}catch(e){fail(e)}},250)};
+
+let channel=null;
+function subscribe(){
+ channel?.unsubscribe();
+ channel=sb.channel('unaam-db')
+  .on('postgres_changes',{event:'*',schema:'public',table:'tasks'},()=>refresh())
+  .on('postgres_changes',{event:'*',schema:'public',table:'task_assignees'},()=>refresh())
+  .on('postgres_changes',{event:'INSERT',schema:'public',table:'messages'},p=>{refresh()})
+  .on('postgres_changes',{event:'INSERT',schema:'public',table:'attachments'},()=>refresh())
+  .subscribe(s=>{const l=$('#live');l.classList.toggle('off',s!=='SUBSCRIBED');l.textContent=s==='SUBSCRIBED'?'Mises à jour en direct':'Connexion en direct…'});
+}
+
+async function enter(){
+ const {data:{session}}=await sb.auth.getSession();
+ if(!session)return showLogin(linkError?'Ce lien n\'est plus valable. Demande-en un nouveau.':'');
+ if(linkType==='invite'||linkType==='recovery')return showSetPassword(linkType);
+ D.me={id:session.user.id};
+ try{await loadRef()}catch(e){return fail(e)}
+ if(!D.me.actif)return showInactive();
+ $('#gate').hidden=true;$('#app').hidden=false;
+ $('#me-name').textContent=D.me.nom;$('#me-role').textContent=[D.me.role,poleName(D.me.pole_id)].filter(Boolean).join(' · ')+(D.me.bureau&&D.me.pole_id!=='bureau'?' · bureau restreint':'');
+ fillFilters();render();
+ try{await loadTasks();if(ui.view==='mails')await loadMails();render()}catch(e){fail(e)}
+ subscribe();
+}
+let started=false;
+sb.auth.onAuthStateChange((ev,session)=>{
+ if(ev==='PASSWORD_RECOVERY'){linkType='recovery';return showSetPassword('recovery')}
+ if(ev==='SIGNED_OUT'){channel?.unsubscribe();D.me=null;closeDrawer(true);return showLogin()}
+ if(ev==='SIGNED_IN'&&started&&!D.me)setTimeout(enter,0);
+});
+sb.auth.getSession().then(()=>{started=true;enter()});
+
+/* =====================================================================
+   Actions (toutes vérifiées côté base par les règles d'accès)
+===================================================================== */
+const safeName=n=>n.normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^\w.\-]+/g,'_').slice(-80);
+async function upload(taskId,files,messageId=null){
+ for(const f of files){
+  if(f.size>20*1048576){toast(`« ${f.name} » dépasse 20 Mo, il n'a pas été envoyé.`,true);continue}
+  const path=`${taskId}/${crypto.randomUUID()}-${safeName(f.name)}`;
+  const up=await sb.storage.from(BUCKET).upload(path,f,{contentType:f.type||'application/octet-stream'});if(up.error)throw up.error;
+  const {error}=await sb.from('attachments').insert({task_id:taskId,message_id:messageId,name:f.name,size:f.size,mime:f.type||'',path});if(error)throw error;
+ }
+}
+async function alertCritical(taskId,recipients){
+ const {data,error}=await sb.functions.invoke('alerte-critique',{body:{task_id:taskId,recipients,site:SITE}});
+ if(error){toast("La tâche est enregistrée, mais le mail d'alerte n'a pas pu partir.",true);return}
+ if(data?.sent)toast(`Mail d'alerte envoyé à ${data.sent} personne${data.sent>1?'s':''}`);
+ else if(data?.total)toast("Le mail d'alerte n'a pas pu partir (voir « Mails envoyés »).",true);
+}
+const api={
+ async create(d,files){
+  const {data:id,error}=await sb.rpc('create_task',{p_title:d.title,p_type:d.type,p_description:d.desc,p_priority:d.priority,p_due:d.due||null,
+   p_assignees:d.assignees,p_confidential:d.confidential,p_access_poles:d.poles,p_access_members:d.members});
+  if(error)throw error;if(files.length)await upload(id,files);if(d.priority===4)await alertCritical(id);return id;
+ },
+ async update(t,patch){const {error}=await sb.from('tasks').update(patch).eq('id',t.id);if(error)throw error},
+ async setAssignees(t,ids){const added=ids.filter(i=>!t.assignees.includes(i));const {error}=await sb.rpc('set_assignees',{p_task:t.id,p_assignees:ids});if(error)throw error;
+  if(t.priority===4&&added.length)await alertCritical(t.id,added)},
+ async setAccess(t,c,poles,members){const {error}=await sb.rpc('set_access',{p_task:t.id,p_confidential:c,p_poles:poles,p_members:members});if(error)throw error},
+ async message(t,body,files){const {data,error}=await sb.from('messages').insert({task_id:t.id,author_id:D.me.id,body}).select('id').single();if(error)throw error;if(files.length)await upload(t.id,files,data.id)},
+ async remove(t){const paths=(await sb.from('attachments').select('path').eq('task_id',t.id)).data?.map(x=>x.path)||[];
+  if(paths.length){const r=await sb.storage.from(BUCKET).remove(paths);if(r.error)throw r.error}
+  const {error}=await sb.from('tasks').delete().eq('id',t.id);if(error)throw error},
+ async member(action,payload){const {data,error}=await sb.functions.invoke('membres',{body:{action,redirect:SITE,...payload}});
+  if(error){let m=error.message;try{m=(await error.context.json()).error||m}catch(e){}throw new Error(m)}return data}
+};
+
+/* =====================================================================
+   Rendu des vues
+===================================================================== */
+const VIEWS={'mes-taches':'Mes tâches','toutes':'Toutes les tâches','mails':'Mails envoyés','membres':'Membres et pôles'};
+const active=()=>D.profiles.filter(p=>p.actif);
+function mineList(){return D.tasks.filter(t=>ui.mine==='assigned'?t.assignees.includes(D.me.id):t.created_by===D.me.id)}
+function filtered(list){
+ const q=ui.q.trim().toLowerCase();
+ return list.filter(t=>(!ui.status||t.status===ui.status)&&(!ui.prio||t.priority==ui.prio)&&(!ui.pole||t.assignees.some(a=>P(a).pole_id===ui.pole))&&
+  (!q||(t.title+' '+t.description+' '+t.type+' '+t.assignees.map(a=>P(a).nom).join(' ')+' '+P(t.created_by).nom).toLowerCase().includes(q)))
+ .sort((a,b)=>closed(a)!==closed(b)?(closed(a)?1:-1):b.priority-a.priority||(a.due||'9').localeCompare(b.due||'9'));
+}
+function fillFilters(){
+ $('#f-status').innerHTML='<option value="">Tous les états</option>'+STATUS.map(s=>`<option value="${s.id}">${s.name}</option>`).join('');
+ $('#f-prio').innerHTML='<option value="">Toutes priorités</option>'+PRIO.slice().reverse().map(p=>`<option value="${p.v}">${p.name}</option>`).join('');
+ $('#f-pole').innerHTML='<option value="">Tous les pôles</option>'+D.poles.map(p=>`<option value="${esc(p.id)}">${esc(p.nom)}</option>`).join('');
+ $('#f-status').value=ui.status;$('#f-prio').value=ui.prio;$('#f-pole').value=ui.pole;$('#q').value=ui.q;
+}
+function render(){
+ if(!D.me)return;
+ document.querySelectorAll('.nav button').forEach(a=>a.dataset.v===ui.view?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ document.querySelectorAll('#mine-seg button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.m===ui.mine));
+ document.querySelectorAll('#layout-seg button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.l===ui.layout));
+ $('#v-title').textContent=VIEWS[ui.view];
+ const taskView=ui.view==='mes-taches'||ui.view==='toutes';
+ $('#tools').hidden=!taskView;$('#mine-seg').hidden=ui.view!=='mes-taches';
+ $('#invite').hidden=!(ui.view==='membres'&&isCore());$('#new').hidden=ui.view==='membres';
+ $('#v-sub').textContent=ui.view==='mes-taches'?`Bonjour ${first(D.me.id)}, voici ce qui t'attend.`:
+  ui.view==='toutes'?(isCore()?"Tu fais partie du bureau restreint : tu vois aussi les tâches confidentielles.":"Les tâches confidentielles dont tu ne fais pas partie n'apparaissent pas ici."):
+  ui.view==='mails'?"Mails d'alerte partis automatiquement pour les tâches critiques.":
+  (isCore()?"Ajoute, modifie ou désactive les membres. Le bureau restreint voit toutes les tâches.":"Le bureau restreint voit toutes les tâches, confidentielles comprises.");
+ $('#c-mine').textContent=D.tasks.filter(t=>t.assignees.includes(D.me.id)&&!closed(t)).length;
+ $('#c-all').textContent=D.tasks.filter(t=>!closed(t)).length;
+ const B=$('#body');
+ if(ui.view==='mails')return B.innerHTML=mailsHTML();
+ if(ui.view==='membres')return B.innerHTML=membersHTML();
+ const list=filtered(ui.view==='mes-taches'?mineList():D.tasks);
+ const filt=ui.q||ui.status||ui.prio||ui.pole;
+ if(!list.length){B.innerHTML=`<div class="empty"><h2>${filt?'Aucune tâche ne correspond':ui.view==='mes-taches'?(ui.mine==='assigned'?"Rien ne t'est assigné pour le moment":"Tu n'as encore créé aucune tâche"):'Aucune tâche pour le moment'}</h2><p>${filt?'Retire un filtre ou change ta recherche.':'Crée une tâche avec le bouton « Nouvelle tâche ».'}</p></div>`;return}
+ B.innerHTML=ui.layout==='board'?boardHTML(list):listHTML(list);
+}
+function rowHTML(t){
+ return `<button class="row ${t.status==='done'?'done':''} ${t.status==='cancel'?'cancel':''}" data-open="${t.id}" type="button">
+  <span>${tri(t.priority)}</span>
+  <span class="t">${esc(t.title)}${t.confidential?`<span class="lock">${lockIco}Confidentielle</span>`:''}</span>
+  <span class="meta"><span class="chip">${esc(t.type)}</span><span>par ${esc(first(t.created_by))}</span>
+   ${t.due?`<span class="${isLate(t)?'late':''}">Échéance ${rel(t.due)}</span>`:''}
+   ${t.nb_fichiers?`<span>${clip} ${t.nb_fichiers}</span>`:''}${t.nb_messages?`<span>${bubble} ${t.nb_messages}</span>`:''}</span>
+  <span class="end">${pill(t.status)}<span class="faces">${t.assignees.slice(0,4).map(a=>face(a)).join('')}</span></span></button>`;
+}
+function listHTML(list){
+ const o=list.filter(t=>!closed(t)),c=list.filter(closed);
+ return (o.length?`<div class="group"><h2>En cours · ${o.length}</h2><div class="rows">${o.map(rowHTML).join('')}</div></div>`:'')+
+  (c.length?`<div class="group"><h2>Terminées ou annulées · ${c.length}</h2><div class="rows">${c.map(rowHTML).join('')}</div></div>`:'');
+}
+function boardHTML(list){
+ return `<div class="board">${STATUS.map(s=>{const L=list.filter(t=>t.status===s.id);
+  return `<div class="col" data-col="${s.id}"><h3><span style="display:flex;gap:8px;align-items:center"><span style="width:10px;height:10px;border-radius:50%;background:${s.c}"></span>${s.name}</span><span class="chip">${L.length}</span></h3>
+   ${L.map(t=>`<button class="card" draggable="${canEdit(t)}" data-open="${t.id}" data-id="${t.id}" type="button">
+    <span class="t">${tri(t.priority,22)}<span>${esc(t.title)}</span></span>
+    <span class="meta"><span>${t.confidential?`<span class="lock">${lockIco}</span> `:''}${t.due?`<span class="${isLate(t)?'late':''}">${rel(t.due)}</span>`:''}</span><span class="faces">${t.assignees.slice(0,4).map(a=>face(a)).join('')}</span></span>
+   </button>`).join('')}</div>`}).join('')}</div>`;
+}
+function mailsHTML(){
+ if(!D.mails.length)return `<div class="empty"><h2>Aucun mail d'alerte</h2><p>Un mail part dès qu'une tâche critique est assignée à quelqu'un.</p></div>`;
+ return D.mails.map(m=>`<article class="mail"><header><b>${m.ok?'<span class="tag">Critique</span>':'<span class="tag bad">Échec</span>'}${esc(m.subject.replace('[Critique] ',''))}</b>
+  <span>À : ${m.recipients.map(i=>esc(P(i).nom+(P(i).email?' <'+P(i).email+'>':''))).join(', ')}</span><span>Déclenché par ${esc(P(m.sender_id).nom)} · ${when(m.created_at)}</span>
+  ${m.ok?'':`<span class="late">${esc(m.error||'Erreur inconnue')}</span>`}</header><p>${esc(m.body)}</p></article>`).join('');
+}
+function memberLi(p){
+ return `<li>${face(p.id)}<span>${esc(p.nom)}${p.id===D.me.id?' (toi)':''}<small>${esc([p.role,p.campus].filter(Boolean).join(' · ')||p.email)}</small></span>
+  ${isCore()?`<button class="link" type="button" data-edit-member="${p.id}">Modifier</button>`:''}</li>`;
+}
+function membersHTML(){
+ const act=active(),groups=[...D.poles.map(p=>({...p,list:act.filter(m=>m.pole_id===p.id)}))];
+ const none=act.filter(m=>!D.poles.some(p=>p.id===m.pole_id));if(none.length)groups.push({id:'',nom:'Sans pôle',description:'',list:none});
+ const off=D.profiles.filter(p=>!p.actif);
+ return `<div class="poles">${groups.map(g=>`<section class="pole ${g.id==='bureau'?'core':''}"><h2>${esc(g.nom)}</h2><p>${esc(g.description||'')}</p>
+   ${g.list.length?`<ul>${g.list.map(memberLi).join('')}</ul>`:'<p class="note" style="margin:0">Personne pour le moment.</p>'}</section>`).join('')}
+  ${isCore()?`<section class="pole" style="border-style:dashed"><h2>Nouveau pôle</h2><p>Ajoute un pôle pour y ranger des membres.</p>
+   <form id="pole-form" style="display:grid;gap:10px"><div class="fld"><label for="pole-nom">Nom du pôle</label><input type="text" id="pole-nom" required maxlength="60"></div><button class="btn ghost" type="submit">Créer le pôle</button></form></section>`:''}</div>
+  ${isCore()&&off.length?`<div class="group" style="margin-top:28px"><h2>Comptes désactivés ou en attente · ${off.length}</h2><div class="poles"><section class="pole"><ul>${off.map(memberLi).join('')}</ul></section></div></div>`:''}`;
+}
+
+/* =====================================================================
+   Fiche d'une tâche
+===================================================================== */
+let pending=[],lastFocus=null;
+async function openTask(id){
+ const t=D.tasks.find(x=>x.id===id);if(!t)return;
+ ui.open=id;pending=[];lastFocus=document.activeElement;D.thread=[];D.files=[];drawTask(true);
+ try{await loadThread(id);if(ui.open===id)drawTask(false,true)}catch(e){fail(e)}
+}
+async function reloadOpen(){const t=D.tasks.find(x=>x.id===ui.open);if(!t){toast("Cette tâche n'est plus accessible.");return closeDrawer()}await loadThread(t.id);drawTask()}
+function drawTask(focus,top){
+ const t=D.tasks.find(x=>x.id===ui.open),Dr=$('#drawer');if(!t)return closeDrawer();
+ const ed=canEdit(t),mg=canManage(t);
+ const keep=$('#d-msg')?.value||'';const sc=$('#d-scroll');const atBottom=!sc||sc.scrollHeight-sc.scrollTop-sc.clientHeight<80;
+ const access=t.confidential?[...t.access.poles.map(poleName),...t.access.members.map(i=>P(i).nom)]:[];
+ const taskFiles=D.files.filter(f=>!f.message_id);
+ Dr.innerHTML=`<div class="dh"><button class="icon x" id="d-close" type="button" aria-label="Fermer"><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3 3 13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+  <div style="display:flex;gap:12px;align-items:start">${tri(t.priority,34)}<h2 id="d-title">${esc(t.title)}</h2></div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">${pill(t.status)}<span class="chip">${esc(t.type)}</span>${t.confidential?`<span class="lock">${lockIco}Confidentielle</span>`:''}${mg?'<button class="link" id="d-edit" type="button">Modifier le titre et les détails</button>':''}</div></div>
+ <div class="dscroll" id="d-scroll">
+  <dl class="facts">
+   <dt><label for="d-status">État</label></dt><dd><select id="d-status" ${ed?'':'disabled'}>${STATUS.map(s=>`<option value="${s.id}" ${s.id===t.status?'selected':''}>${s.name}</option>`).join('')}</select>${ed?'':'<span class="note">Seuls les personnes assignées, le créateur et le bureau le changent</span>'}</dd>
+   <dt><label for="d-prio">Priorité</label></dt><dd><select id="d-prio" ${mg?'':'disabled'}>${PRIO.map(p=>`<option value="${p.v}" ${p.v===t.priority?'selected':''}>${p.name}</option>`).join('')}</select>${t.priority===4?'<span class="note">Alerte par mail aux personnes assignées</span>':''}</dd>
+   <dt>Assignée à</dt><dd>${t.assignees.map(a=>`<span class="chip" style="padding-left:3px">${face(a,22)}${esc(P(a).nom)}</span>`).join('')}${mg?'<button class="link" id="d-assign" type="button">Modifier</button>':''}</dd>
+   <dt>Créée par</dt><dd>${esc(P(t.created_by).nom)} <span class="note">le ${new Date(t.created_at).toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'})}</span></dd>
+   <dt><label for="d-due">Échéance</label></dt><dd><input type="date" id="d-due" value="${t.due||''}" ${mg?'':'disabled'}>${isLate(t)?'<span class="late">En retard</span>':''}</dd>
+   <dt>Visibilité</dt><dd>${t.confidential?`<span>Bureau restreint${access.length?', '+access.map(esc).join(', '):''}, créateur et personnes assignées</span>`:'<span>Tous les membres</span>'}${mg?'<button class="link" id="d-conf" type="button">Modifier</button>':''}</dd>
+  </dl>
+  ${t.description?`<p class="desc">${esc(t.description)}</p>`:''}
+  <h3>Pièces jointes <label class="addfile">${clip} Ajouter<input type="file" id="d-files" multiple></label></h3>
+  <div class="files">${taskFiles.length?taskFiles.map(fileHTML).join(''):'<p class="note" style="margin:0">Aucun document pour le moment.</p>'}</div>
+  <h3>Discussion</h3>
+  <div class="thread">${D.thread.length?D.thread.map(msgHTML).join(''):'<p class="note" style="margin:0">Chargement…</p>'}</div>
+  ${mg?`<div class="danger-zone" id="d-danger"><button class="btn danger" type="button" id="d-del">Supprimer la tâche</button></div>`:''}
+ </div>
+ <form class="compose" id="d-form">
+  <label class="sr" for="d-msg">Message</label>
+  <textarea id="d-msg" placeholder="Écrire un message, visible par tous ceux qui voient la tâche…"></textarea>
+  <div class="pend" id="d-pend">${pending.map(x=>`<span class="chip">${clip}${esc(x.name)}</span>`).join('')}</div>
+  <div class="bar"><label class="addfile">${clip} Joindre un fichier<input type="file" id="d-mfiles" multiple></label><button class="btn plum" type="submit">Envoyer</button></div>
+ </form>`;
+ $('#d-msg').value=keep;
+ Dr.hidden=false;requestAnimationFrame(()=>{Dr.classList.add('on');$('#veil').classList.add('on')});
+ const sc2=$('#d-scroll');if(top)sc2.scrollTop=0;else if(!focus&&atBottom)sc2.scrollTop=sc2.scrollHeight;
+ if(focus)setTimeout(()=>$('#d-close')?.focus(),60);
+}
+function fileHTML(x){
+ const url=D.urls[x.path];
+ const inner=`<span class="ext">${esc(ext(x.name))}</span><span>${esc(x.name)}<small>${size(x.size)} · ${esc(first(x.uploaded_by))}, ${when(x.created_at)}</small></span>`;
+ return url?`<a class="file" href="${esc(url)}" target="_blank" rel="noopener">${inner}</a>`:`<div class="file">${inner}</div>`;
+}
+function msgHTML(m){
+ if(m.kind==='system')return `<div class="sys">${esc(m.body)} · ${when(m.created_at)}</div>`;
+ const fs=D.files.filter(f=>f.message_id===m.id);
+ return `<div class="msg">${face(m.author_id,34)}<div class="bub"><b>${esc(P(m.author_id).nom)}</b><time>${when(m.created_at)}</time>${m.body?`<p>${esc(m.body)}</p>`:''}
+  ${fs.length?`<div class="files" style="margin:8px 0 0">${fs.map(fileHTML).join('')}</div>`:''}</div></div>`;
+}
+function closeDrawer(quiet){const Dr=$('#drawer');Dr.classList.remove('on');if($('#modal').hidden)$('#veil').classList.remove('on');ui.open=null;setTimeout(()=>{if(!ui.open)Dr.hidden=true},260);if(!quiet)lastFocus?.focus?.()}
+
+/* =====================================================================
+   Fenêtres : nouvelle tâche, assignation, visibilité, détails, membres
+===================================================================== */
+function pickHTML(name,sel=[]){
+ const act=active(),groups=D.poles.map(p=>({p,list:act.filter(m=>m.pole_id===p.id)})).filter(g=>g.list.length);
+ const none=act.filter(m=>!D.poles.some(p=>p.id===m.pole_id));if(none.length)groups.push({p:{id:'_',nom:'Sans pôle'},list:none});
+ return `<div class="pick">${groups.map(g=>`<fieldset><legend><span>${esc(g.p.nom)}</span><button type="button" class="link" data-all="${esc(g.p.id)}" data-name="${name}">Tout le pôle</button></legend>
+  ${g.list.map(m=>`<label><input type="checkbox" name="${name}" value="${m.id}" data-pole="${esc(g.p.id)}" ${sel.includes(m.id)?'checked':''}>${esc(m.nom)} <span class="note">${esc(m.role)}</span></label>`).join('')}</fieldset>`).join('')}</div>`;
+}
+function polePick(sel=[]){return `<div class="pick">${D.poles.filter(p=>p.id!=='bureau').map(p=>`<label><input type="checkbox" name="apole" value="${esc(p.id)}" ${sel.includes(p.id)?'checked':''}>${esc(p.nom)}</label>`).join('')}</div>`}
+function confHTML(c=false,poles=[],members=[]){
+ return `<label class="switch"><input type="checkbox" id="n-conf" ${c?'checked':''}><span><b>Tâche confidentielle</b><small>Visible seulement par le bureau restreint, le créateur, les personnes assignées et les pôles ou membres choisis ci-dessous. Elle n'apparaît pas dans la vue globale des autres.</small></span></label>
+ <div id="n-access" class="two" ${c?'':'hidden'}><div class="fld"><span>Pôles qui peuvent la voir</span>${polePick(poles)}</div><div class="fld"><span>Membres qui peuvent la voir</span>${pickHTML('amem',members)}</div></div>`;
+}
+function openModal(html,onSubmit){
+ lastFocus=document.activeElement;const Mo=$('#modal');
+ Mo.innerHTML=`<form id="m-form" role="dialog" aria-modal="true" aria-labelledby="m-title" novalidate>${html}</form>`;Mo.hidden=false;$('#veil').classList.add('on');
+ const F=$('#m-form');
+ F.addEventListener('submit',async e=>{e.preventDefault();const b=F.querySelector('[type=submit]');b.disabled=true;const er=F.querySelector('#m-err');if(er)er.textContent='';
+  try{if(await onSubmit(new FormData(F),F)!==false)closeModal()}catch(x){if(er)er.textContent=x.message;else fail(x)}finally{b.disabled=false}});
+ F.addEventListener('click',e=>{const b=e.target.closest('[data-all]');if(b){const boxes=[...F.querySelectorAll(`input[name="${b.dataset.name}"][data-pole="${b.dataset.all}"]`)];const on=!boxes.every(x=>x.checked);boxes.forEach(x=>x.checked=on)}
+  if(e.target.closest('[data-cancel]'))closeModal()});
+ F.addEventListener('change',e=>{if(e.target.id==='n-conf')$('#n-access').hidden=!e.target.checked;if(e.target.name==='prio')$('#n-hint').textContent=e.target.value==='4'?"Un mail d'alerte partira aux personnes assignées.":''});
+ setTimeout(()=>F.querySelector('input:not([type=checkbox]):not([type=radio]),textarea,select')?.focus(),30);
+}
+function closeModal(){$('#modal').hidden=true;$('#modal').innerHTML='';if(!ui.open)$('#veil').classList.remove('on');lastFocus?.focus?.()}
+const acts=label=>`<p class="err" id="m-err" role="alert"></p><div class="acts"><button type="button" class="btn ghost" data-cancel>Annuler</button><button class="btn go" type="submit">${label}</button></div>`;
+
+function newTask(){
+ openModal(`<h2 id="m-title">Nouvelle tâche</h2>
+  <div class="fld"><label for="n-title">Que faut-il faire ?</label><input type="text" id="n-title" name="title" maxlength="200" placeholder="Ex. Signer le devis du traiteur"></div>
+  <div class="two"><div class="fld"><label for="n-type">Type</label><select id="n-type" name="type">${TYPES.map(x=>`<option>${x}</option>`).join('')}</select></div>
+  <div class="fld"><label for="n-due">Échéance</label><input type="date" id="n-due" name="due" value="${plusDays(7)}"></div></div>
+  <div class="fld"><label for="n-desc">Détails</label><textarea id="n-desc" name="desc" placeholder="Contexte, liens, ce qu'il faut rendre…"></textarea></div>
+  <div class="fld"><span>Assigner à</span>${pickHTML('to')}</div>
+  <div class="fld"><span>Priorité</span><div class="prio">${PRIO.map(p=>`<label><input type="radio" name="prio" value="${p.v}" ${p.v===2?'checked':''}>${tri(p.v,24)}${p.name}</label>`).join('')}</div><p class="hint" id="n-hint"></p></div>
+  <div class="fld"><label for="n-files">Documents (20 Mo maximum par fichier)</label><input type="file" id="n-files" multiple></div>
+  ${confHTML()}${acts('Créer la tâche')}`,
+ async(fd,F)=>{
+  const title=String(fd.get('title')).trim();if(!title)throw new Error('Donne un titre à la tâche.');
+  const to=fd.getAll('to');if(!to.length)throw new Error('Choisis au moins une personne à qui assigner la tâche.');
+  const id=await api.create({title,type:fd.get('type'),desc:String(fd.get('desc')).trim(),due:fd.get('due'),priority:+fd.get('prio'),assignees:to,
+   confidential:F.querySelector('#n-conf').checked,poles:fd.getAll('apole'),members:fd.getAll('amem')},[...F.querySelector('#n-files').files]);
+  toast('Tâche créée');await loadTasks();render();
+ });
+}
+function editAssign(t){
+ openModal(`<h2 id="m-title">Personnes assignées</h2>${pickHTML('to',t.assignees)}${t.priority===4?'<p class="hint">Tâche critique : les nouvelles personnes recevront un mail d\'alerte.</p>':''}${acts('Enregistrer')}`,
+ async fd=>{const to=fd.getAll('to');if(!to.length)throw new Error('Il faut au moins une personne.');await api.setAssignees(t,to);toast('Personnes assignées mises à jour');refresh()});
+}
+function editConf(t){
+ openModal(`<h2 id="m-title">Qui peut voir cette tâche ?</h2>${confHTML(t.confidential,t.access.poles,t.access.members)}${acts('Enregistrer')}`,
+ async(fd,F)=>{await api.setAccess(t,F.querySelector('#n-conf').checked,fd.getAll('apole'),fd.getAll('amem'));toast('Visibilité mise à jour');refresh()});
+}
+function editDetails(t){
+ openModal(`<h2 id="m-title">Modifier la tâche</h2>
+  <div class="fld"><label for="e-title">Titre</label><input type="text" id="e-title" name="title" maxlength="200" value="${esc(t.title)}"></div>
+  <div class="fld"><label for="e-type">Type</label><select id="e-type" name="type">${[...new Set([...TYPES,t.type])].map(x=>`<option ${x===t.type?'selected':''}>${esc(x)}</option>`).join('')}</select></div>
+  <div class="fld"><label for="e-desc">Détails</label><textarea id="e-desc" name="desc">${esc(t.description)}</textarea></div>${acts('Enregistrer')}`,
+ async fd=>{const title=String(fd.get('title')).trim();if(!title)throw new Error('Le titre ne peut pas être vide.');
+  await api.update(t,{title,type:fd.get('type'),description:String(fd.get('desc')).trim()});toast('Tâche modifiée');refresh()});
+}
+function confirmDelete(t){
+ openModal(`<h2 id="m-title">Supprimer la tâche ?</h2><p style="margin:0">« ${esc(t.title)} » sera supprimée définitivement, avec sa discussion et ses pièces jointes. Ça ne peut pas être annulé.</p>
+  <p class="err" id="m-err" role="alert"></p><div class="acts"><button type="button" class="btn ghost" data-cancel>Garder la tâche</button><button class="btn danger" type="submit">Supprimer définitivement</button></div>`,
+ async()=>{await api.remove(t);closeDrawer(true);toast('Tâche supprimée');await loadTasks();render()});
+}
+function inviteMember(){
+ openModal(`<h2 id="m-title">Ajouter un membre</h2><p class="note" style="margin:0">La personne reçoit un mail pour choisir son mot de passe.</p>
+  <div class="two"><div class="fld"><label for="i-nom">Prénom et nom</label><input type="text" id="i-nom" name="nom" maxlength="120"></div>
+  <div class="fld"><label for="i-email">Adresse mail</label><input type="email" id="i-email" name="email" autocomplete="off"></div></div>
+  <div class="two"><div class="fld"><label for="i-role">Rôle</label><input type="text" id="i-role" name="role" maxlength="120" placeholder="Ex. Responsable communication"></div>
+  <div class="fld"><label for="i-campus">Campus</label><input type="text" id="i-campus" name="campus" maxlength="120" placeholder="Ex. Angers"></div></div>
+  <div class="fld"><label for="i-pole">Pôle</label><select id="i-pole" name="pole"><option value="">Choisir un pôle</option>${D.poles.map(p=>`<option value="${esc(p.id)}">${esc(p.nom)}</option>`).join('')}</select></div>
+  <label class="check"><input type="checkbox" name="bureau" id="i-bureau">Membre du bureau restreint (voit toutes les tâches confidentielles et gère les membres)</label>
+  ${acts('Envoyer l\'invitation')}`,
+ async fd=>{if(!String(fd.get('nom')).trim())throw new Error('Indique le nom du membre.');if(!fd.get('pole'))throw new Error('Choisis le pôle du membre.');
+  const r=await api.member('inviter',{nom:String(fd.get('nom')).trim(),email:String(fd.get('email')).trim(),role:fd.get('role'),campus:fd.get('campus'),pole_id:fd.get('pole'),bureau:fd.get('bureau')==='on'||fd.get('pole')==='bureau'});
+  toast('Invitation envoyée');await loadRef();render()});
+}
+function editMember(id){
+ const p=P(id),self=id===D.me.id;
+ openModal(`<h2 id="m-title">${esc(p.nom)}</h2><p class="note" style="margin:0">${esc(p.email)}${p.actif?'':' · compte désactivé ou en attente'}</p>
+  <div class="two"><div class="fld"><label for="u-nom">Prénom et nom</label><input type="text" id="u-nom" name="nom" maxlength="120" value="${esc(p.nom)}"></div>
+  <div class="fld"><label for="u-role">Rôle</label><input type="text" id="u-role" name="role" maxlength="120" value="${esc(p.role)}"></div></div>
+  <div class="two"><div class="fld"><label for="u-campus">Campus</label><input type="text" id="u-campus" name="campus" maxlength="120" value="${esc(p.campus)}"></div>
+  <div class="fld"><label for="u-pole">Pôle</label><select id="u-pole" name="pole"><option value="">Sans pôle</option>${D.poles.map(x=>`<option value="${esc(x.id)}" ${x.id===p.pole_id?'selected':''}>${esc(x.nom)}</option>`).join('')}</select></div></div>
+  <label class="check"><input type="checkbox" name="bureau" ${p.bureau?'checked':''} ${self?'disabled':''}>Membre du bureau restreint${self?' (tu ne peux pas te retirer toi-même)':''}</label>
+  ${self?'':`<div class="danger-zone"><button class="btn ghost" type="button" id="u-resend">Renvoyer un lien de connexion</button>
+   <button class="btn danger" type="button" id="u-toggle">${p.actif?'Désactiver le compte':'Activer le compte'}</button></div>`}
+  ${acts('Enregistrer')}`,
+ async fd=>{const {error}=await sb.from('profiles').update({nom:String(fd.get('nom')).trim()||p.nom,role:fd.get('role'),campus:fd.get('campus'),pole_id:fd.get('pole')||null,bureau:self?p.bureau:fd.get('bureau')==='on'}).eq('id',id);
+  if(error)throw error;toast('Membre mis à jour');await loadRef();render()});
+ $('#u-resend')?.addEventListener('click',async e=>{e.target.disabled=true;try{const r=await api.member('renvoyer',{id});toast(r.sent==='reset'?'Lien pour choisir un nouveau mot de passe envoyé':'Invitation renvoyée')}catch(x){$('#m-err').textContent=x.message}e.target.disabled=false});
+ $('#u-toggle')?.addEventListener('click',async e=>{e.target.disabled=true;try{await api.member(p.actif?'desactiver':'reactiver',{id});toast(p.actif?'Compte désactivé':'Compte activé');closeModal();await loadRef();render()}catch(x){$('#m-err').textContent=x.message;e.target.disabled=false}});
+}
+
+/* =====================================================================
+   Évènements
+===================================================================== */
+const run=f=>async(...a)=>{try{await f(...a)}catch(e){fail(e)}};
+$('#logout').addEventListener('click',()=>sb.auth.signOut());
+$('#new').addEventListener('click',newTask);
+$('#invite').addEventListener('click',inviteMember);
+document.querySelector('.nav').addEventListener('click',run(async e=>{const b=e.target.closest('[data-v]');if(!b)return;ui.view=b.dataset.v;keepUi();if(ui.open)closeDrawer(true);render();
+ if(ui.view==='mails'){await loadMails();render()}if(ui.view==='membres'){await loadRef();render()}}));
+$('#q').addEventListener('input',e=>{ui.q=e.target.value;render()});
+for(const [id,k] of [['#f-status','status'],['#f-prio','prio'],['#f-pole','pole']])$(id).addEventListener('change',e=>{ui[k]=e.target.value;render()});
+$('#mine-seg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;ui.mine=b.dataset.m;keepUi();render()});
+$('#layout-seg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;ui.layout=b.dataset.l;keepUi();render()});
+$('#body').addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(b)return openTask(b.dataset.open);const m=e.target.closest('[data-edit-member]');if(m)editMember(m.dataset.editMember)});
+$('#body').addEventListener('submit',run(async e=>{if(e.target.id!=='pole-form')return;e.preventDefault();const nom=$('#pole-nom').value.trim();if(!nom)return;
+ const id=nom.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40)||'pole';
+ const {error}=await sb.from('poles').insert({id,nom});if(error)throw new Error(error.code==='23505'?'Ce pôle existe déjà.':error.message);toast('Pôle créé');await loadRef();fillFilters();render()}));
+let drag=null;
+$('#body').addEventListener('dragstart',e=>{const c=e.target.closest('.card');if(c){drag=c.dataset.id;e.dataTransfer.effectAllowed='move'}});
+$('#body').addEventListener('dragover',e=>{const c=e.target.closest('.col');if(c&&drag){e.preventDefault();document.querySelectorAll('.col.over').forEach(x=>x!==c&&x.classList.remove('over'));c.classList.add('over')}});
+$('#body').addEventListener('drop',run(async e=>{const c=e.target.closest('.col');if(!c||!drag)return;e.preventDefault();const t=D.tasks.find(x=>x.id===drag);drag=null;
+ if(t.status===c.dataset.col)return render();const old=t.status;t.status=c.dataset.col;render();
+ try{await api.update(t,{status:c.dataset.col});toast(`« ${t.title} » : ${st(t.status).name}`)}catch(x){t.status=old;render();throw x}}));
+$('#body').addEventListener('dragend',()=>{drag=null;document.querySelectorAll('.col.over').forEach(x=>x.classList.remove('over'))});
+const Dr=$('#drawer');
+Dr.addEventListener('click',e=>{const t=D.tasks.find(x=>x.id===ui.open);if(!t)return;
+ if(e.target.closest('#d-close'))closeDrawer();if(e.target.closest('#d-assign'))editAssign(t);if(e.target.closest('#d-conf'))editConf(t);
+ if(e.target.closest('#d-edit'))editDetails(t);if(e.target.closest('#d-del'))confirmDelete(t)});
+Dr.addEventListener('change',run(async e=>{const t=D.tasks.find(x=>x.id===ui.open);const id=e.target.id;if(!t||!['d-status','d-prio','d-due','d-files','d-mfiles'].includes(id))return;
+ if(id==='d-mfiles'){pending.push(...e.target.files);$('#d-pend').innerHTML=pending.map(x=>`<span class="chip">${clip}${esc(x.name)}</span>`).join('');return}
+ e.target.disabled=true;
+ try{
+  if(id==='d-status'){await api.update(t,{status:e.target.value});toast(`État : ${st(e.target.value).name}`)}
+  if(id==='d-prio'){const v=+e.target.value;await api.update(t,{priority:v});if(v===4&&t.priority!==4){t.priority=4;await alertCritical(t.id)}}
+  if(id==='d-due')await api.update(t,{due:e.target.value||null});
+  if(id==='d-files'&&e.target.files.length){toast('Envoi du fichier…');await upload(t.id,[...e.target.files]);toast('Fichier ajouté')}
+ }finally{e.target.disabled=false}
+ await loadTasks();render();await reloadOpen();
+}));
+Dr.addEventListener('submit',run(async e=>{e.preventDefault();const t=D.tasks.find(x=>x.id===ui.open),txt=$('#d-msg').value.trim();if(!txt&&!pending.length)return;
+ const b=e.submitter;b.disabled=true;try{await api.message(t,txt,pending);pending=[];$('#d-msg').value='';await reloadOpen();$('#d-scroll').scrollTop=1e9;$('#d-msg').focus()}finally{b.disabled=false}}));
+Dr.addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)&&e.target.id==='d-msg')Dr.querySelector('form').requestSubmit()});
+$('#veil').addEventListener('click',()=>{if(!$('#modal').hidden)closeModal();else closeDrawer()});
+addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('#modal').hidden)closeModal();else if(ui.open)closeDrawer()}});
+}
+</script>
+</body>
+</html>
