@@ -339,6 +339,24 @@ button:disabled{cursor:default;opacity:.55}
 .big small{display:block;color:var(--muted);font-size:13px}
 .file .dl.del{margin-left:0;color:var(--late)}
 .purge{margin:-2px 0 12px;font-size:14px;background:color-mix(in srgb,var(--orange) 14%,transparent);border-radius:10px;padding:9px 12px}
+
+.fm-tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.fm-tools .search{flex:1 1 240px}
+.fm-tools input,.fm-tools select{min-height:44px;border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:0 12px;font-size:15px;width:100%}
+.fm-tools select{width:auto}
+.fm-tools .search input{padding-left:40px}
+.fm-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;border-top:1px solid var(--line);padding-top:10px}
+.fm-bar #fm-sum{flex:1}
+.fm-bar .check input,.big input[type=checkbox]{width:18px;height:18px;accent-color:var(--plum);flex:none}
+.big li{flex-wrap:wrap}
+.big .fname small{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;margin-top:2px}
+.big .fname small b{color:var(--ink)}
+.big .st{font-size:11.5px;padding:2px 9px 2px 7px}
+.fm-acts{display:flex;gap:2px;margin-left:auto}
+.warnbox{margin:0 0 10px;background:color-mix(in srgb,var(--orange) 16%,var(--surface));border:1px solid color-mix(in srgb,var(--orange) 50%,transparent);border-radius:12px;padding:10px 14px}
+.storage{max-width:none}
+.pole-head span{margin-left:auto}
+.pole-head{margin-bottom:12px}
 </style>
 </head>
 <body>
@@ -348,7 +366,7 @@ button:disabled{cursor:default;opacity:.55}
   <div class="gate-art">
     <div class="brand"><img src="data:image/png;base64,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" alt="">UNA'AM</div>
     <svg class="big" viewBox="0 0 100 90" aria-hidden="true"><polygon points="50,0 100,90 0,90" fill="#F29505"/><polygon points="27.8,40 72.2,40 100,90 0,90" fill="#6A1B4B"/><polygon points="50,0 72.2,40 27.8,40" fill="#FFB340" opacity=".55"/></svg>
-    <div><h1>Les tâches du bureau, au même endroit</h1><p>Qui fait quoi, pour quand, avec quels documents. Réservé aux membres de l'Union des Apprentis Arts et Métiers.</p></div>
+    <div><h1>Les tâches de l'asso, au même endroit</h1><p>Qui fait quoi, pour quand, avec quels documents. Réservé aux membres de l'Union des Apprentis Arts et Métiers.</p></div>
   </div>
   <div class="gate-form" id="gate-form"></div>
 </div>
@@ -356,11 +374,11 @@ button:disabled{cursor:default;opacity:.55}
 <!-- ============ Application ============ -->
 <div class="app" id="app" hidden>
 <aside class="side">
-  <div class="brand"><img src="data:image/png;base64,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" alt="Logo UNA'AM"><div><b>UNA'AM</b><span>Tâches du bureau</span></div></div>
+  <div class="brand"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIwAAACMCAYAAACuwEE+AAAMTklEQVR4Xu2de2wcRx3HZ+5uz4njpE1SlRSKoBDw+ZGkVQgFCUQKRdCKh5BwKSDR0iZ3FzsucYwCQkgEIUTT1Hd52Hc+tygUBQHmIQSiqiCIgECAKA+pSWNXKUG0gkJok/M6jn2+mx/a0HMvtm9ndmd2dnZ3Pv8lnp3f7O/33d/O7bwQ0mg0Go1Go9FoNBqNRqPRaHxiupj4pU+mlSemfAt9gBC8fWrEAB9MK48WzCLMYWOu/l9TJXSd8hGUjBbMIgCj5MJ/VY3zkuOhPFowDSz3GjKLxu+Uj6JEtGAoAEFvo5WJElowL2PXyTWHE/NREoUdWjAIoemjLe+zcxJgnNCC+T9aMAghEiNP0AShf2ZrwVxhupD8M00sdeD4ujWsZcNK5DMMAbiFNbhm2Syzlg0rkRaMOZxY+EjHSnkk+V3WsmEk0oIBjF/5SMcIRnAXY9FQElnB8HRiyyOGGUo1MBBJwcDjqIXBN03BCLXxXB9kIikY85wxyxs0ngwVZCInmEujLVlRATt3DK0QVVdQiJxgajVSFBWc9TPGZVF1BYVICcYsJJ8SHZjyiHFUdJ0qEynBAEC36GBghHaLrlNlIiMYs2BUvQrE1IjxX6/qVo3ICAYAxT10/noP61aKSAhGxk9gGTZUIPSCeam09hoVHB0WQi+YRHX6oqxgRSHLhFow5aMr9ssSS53pYmJQtk2ZhFowOFb7kkxnWhCCH5ZtUyahFcxUMXlOpiMbmR5JPOeXba8JrWAQgdd77bxmEIRv9Mu214RSMCp0PlVogxeEUjCqABA+/4ZOMCo92WbBqKkiXlGESjBQanmjKMeIYrpo3CuqLhUIlWDMKjmrglMbIQQdU61NPIRGMNOllgM8jvCSqUJywsv6ZRIawZAq2SfTcY4AaHdUXmFCIZipgiFtvMgtKnXGeQiFYBCgQIxIw7inc3KkEHjBBOnJNc97N+tPFoEWzHhP8J7Yi6Mt75UVXC8ItGDevz14T2ysRn7mRSBlEVjBXCygrbKcJJqpYvIPouuURWAFEwPjSVlOEg6BtwqvUxKBFIw5bJQk+cczgtRZbySQggGM0p5FEiG0OpaQMp8liKPZ2EvHe4FZNOaANOzW7QFr+uav+EVGFqjbCgqByzBeiyURg3fIDN6FMXSzTHu8BEowMp741l3V39adKuPpj88bf+ENokwCIxgY9/Y1ZJHAcV9GvKeLxi9kBp2HwAjGPP/KsTRe0do7+/nFdcvIMoSgd3t1T6IJhGBeHF7XJfrGlxDDz3puwwYZr1sRBEIwBjZPibhZO9bsqmxs9ncZWSYoKC8Ys2CcVMSZL3rdjiBkGeUFA4De5XWgWDLImr55Kcf5XSgi3xbgsaC0YFR74jBGv2JxKg9xYvi2xJcFpQUjA5bsUmd17/x2GW26VEj8WIYdNygrGNWyS50YwsJ34lxMDfAH3QRTBkoKBkrIkHHzCKEdTu3gRMX29DZRqPvAKIhZNSqSmvWoUzu1qvFPp9eECeUyTLmwUuoprhcLq25nDah5EF3PWlYEKmYZ5QSDoSr1nOgYVH7OGlxoNf7NWlYUMI5WiqpLBEoJxizKD4hFeRjdSnMmPObPXrzmeWOG1jaZKCUYIHJTfh2Mjd/TnG5O+7fb99Rw8hu09slCGcGYw/7upTLzCGo6LdP3Y24w3CNLEDSUEQxgf9tSrRhNNzJU4ZgbVTrASghGFWdAEb1m8RMmY+JWkPBdMCotUDeJ8fzi4MmYuMWKCg+W74JRbYE6HEdrWAPoBwD+rvTwVTDlwso9fjjdDrNslOt/V+GJXpLxCgbx02cJP40jqN0DCP/VizbEAWGCYYubumEcteG70LSbay0wwhMEIe6Ta5sxW1hx+4re2RNu28dD4BayOaFciN+BIfa4k2t4SeDYQGvv3CHeelQl1IKxmCqhFKoaZ2QEgBBj27X9M8HdJICB0AvGwvwmuh5Mb4cdYq3zN7R9Gr3A4PNAEwnBWFjfU7z6iexk1l7QiYxg6oj+5RMlsVj4+rPaD0QGWGRdQUFqhhnq2PEpDDHXNvdOjD0myrG8mUakWHKpNNfgoki/0JD6HQZDjDfg1OtzqTTsnRijitIKuFvRsIqFtS2A8EMYgevZfPlUZvfARGkbLdgikPZKspzH02AWERy5tf/KFAVWW6yBb4T1mnobDm7OdtPue3Ci9CpaGTsAwVt4rneCNMHIoFqeW5ii4IVonIrFIl4hbMtSMHqJx0f59p0XeK5nRYpgWIPXDJbsMtwx+LrF17PaZRECS5lm2S1/cy91l6m9Z8bWswZtOQDja3muZ8VzwRS3DCyZY+IFFTD/vly9lmjGb+yhTqS2EwSLWB58Q/qaZgKF2SrTLlMY4Ske37A+IDx4LpjLc5eWzDFxAkt2OdB+n+3xMs+3rZ05uHnHTTS7ywmDRSzFzQ90J5PI9kSV/Kadd9DsD0yUlD9kw1PB5LrTX6A5SQQGTlAPsIpXYn87vLnvPTR7jQJhEcvhTem+y5VZaj8F5jHTICgAWphe4Qavs4yngkFV9FU3N12HJbsc6bqfeVftWmX+RK5r51dobbKEwiKWXGfmRG0eDdPqq5PvSlPn/wxOjnH3RQ586MBq1jY5xTPBDHVkTjttjBuqtbizfftr+Iv5zuyP3NhqJNee+QciQM1YjUAN5VnsAvDNpTGeeZarL2SHZ4LBAJ0szmnGLXd/nLog/+GurKuF8UDIh3Md6Um37RvqyMwjDK91c/2hrsx3aNcNTo5RO+k0eL8eN8MTweQ70tyL6W/bf1uV5pRYjTxBK9MUQG/Od2RMp9dbfQQM4PoLOanBx5hsAr7MVK45nix+80QwAHzbdaSqLStozjrclb2bVoYGALQ56SQ6KWtHriNN3S9v72SpldZ+GrnO7E9pZZwiXDAinHrn2aNztBup1ci3aWVYYWkzSxlmAK1jKYsBaizlmkLInVzXL4NQwRxo5++dt2xIUHv4uU3ZJRsw82InCKFieRmWOgcmH3H96qsjeshAqGAMzN877ztZoM/Wnydf4xXIciwXRJbAegrG1L6cHaKHDIQJJt++46O8jmPKLqn0t3jt2NEoEK/FwlL/3jMl6q9FGix2WBEmGMCx77EabQZTdkHoE7x2aFgOFulkO3p6euK09qiEEMHkOrI/5L2pVavQq2l15Duy1CGAoPH2p9ZSXzksX7xpiHoAhAgGAfkIrcE0Mn8a+xetDACxHWQMKqMdmTfJaPuDWz/HPbjJLZh8e5r6hNBo2bCK6jARHwNVZQbgGVrbRGSZ5KULtiPqLHALBjD/6fR9J/NnaY3l/RioOvlNu6nTH0SQ78rey1MPl2BEvBeNtiT1jEURdlQH5ivU6Q8isgzUyDEeX7gWDAha09T/5PDCGYtRZ6iz9+syfDDUmR53a8e1YPKpNN9na2sVXXwl9dtNFLJLHUyq99ECKSLLYIJ6aHaa4Uowuc3973RrsJE9pw//QEQ9YSLfmZayoD+XSrsaDXclGFSZ+zVvkGKx2GdpdUQpu9QBgqhrlERkGYQQdUbAcjgWzFBXVshRvXueHh1atkUa5GaejhvcPJCOBYNrZJ+bxjUCidhnaHW4uZmwYM3Tod2LoCxjQV1W3IgjweTaM0L2vR88NXqE5pCoI+uByaXSjjZZdCQYhIF7rikkEl+miUGWs4KOqCyT376HeaUC8wQdUUEcPFXYTwuUE0c8tK13Q8KsUsehVAAD6RmYfPT7KrTlqi7CCzPWumymVxNThgEETOVo4Dgeo5XROMPJw2XHoVT2AyyWmYSQT2W4P9JZDJwuZVgaFVYAYSnrzN1AEPkJy3VUwZS2pm9gqYgGRjHlUrF0EvGNXtgUlWVy3buoZ2BSBXPpEhJyKObAxKjrz9FhAYBwLx3xlGrtflr9toIZ6k4/QKuABYih37CUCzuYYOqsQrcMTJSETPXMpzK2mwHYCgZX0WG3N9DI4NNjQsaeAg8mnrySLLA1pCgAQGB7mkvTn1L5VPo5QM2PtdOEm2b9oqYZRotFsxzLCkbURzpNcGmmAeqvJE10Ob6xf0l/ZolgdHbR1PlPYm7JL6arBNO/sb9Fu0vTiLXhY+O/rxLMTYk5z46d0wSTxRs+Lgjm0Ba2wSdN9BhKZY/X73pBMGSObfBJEz0wIp+s3/WVD3cj23vbpi4mr4ueKzSsxI3K7L4/FqSsaNBoNBqNRqPRaDQajUaj0SD0P2RVvDzLWroLAAAAAElFTkSuQmCC" alt="Logo UNA'AM"><div><b>UNA'AM</b><span>Tâches de l'asso</span></div></div>
   <nav class="nav" aria-label="Vues">
     <button type="button" data-v="mes-taches"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7l2 2 4-4M4 16l2 2 4-4M13 7h7M13 17h7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Mes tâches</span><em id="c-mine">0</em></button>
     <button type="button" data-v="toutes"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4" width="7" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><rect x="13.5" y="4" width="7" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><rect x="3.5" y="14" width="7" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><rect x="13.5" y="14" width="7" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>Toutes les tâches</span><em id="c-all">0</em></button>
-    <button type="button" data-v="membres"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8.5" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5M16 5.2a3.3 3.3 0 0 1 0 6.6M18 14.8c1.9.7 3.1 2.4 3.6 5.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Membres et pôles</span></button>
+    <button type="button" data-v="membres"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8.5" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5M16 5.2a3.3 3.3 0 0 1 0 6.6M18 14.8c1.9.7 3.1 2.4 3.6 5.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Espace bureau</span></button>
     <button type="button" data-v="aide"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9.6 9.3a2.5 2.5 0 1 1 3.4 2.3c-.6.3-1 .8-1 1.5v.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="17" r="1.2" fill="currentColor"/></svg><span>Aide</span></button>
   </nav>
   <div class="who"><b id="me-name"></b><span id="me-role"></span><span class="live off" id="live">Connexion en direct…</span><button type="button" id="logout">Se déconnecter</button></div>
@@ -572,7 +590,7 @@ async function enter(){
  $('#gate').hidden=true;$('#app').hidden=false;
  $('#me-name').textContent=D.me.nom;$('#me-role').textContent=D.me.admin&&!D.me.bureau?'Administrateur du site':[D.me.role,D.me.pole_id?poleName(D.me.pole_id):''].filter(Boolean).join(' · ')+(D.me.bureau&&D.me.pole_id!=='bureau'?' · bureau restreint':'');
  fillFilters();render();
- try{await loadTasks();render()}catch(e){fail(e)}
+ try{await loadTasks();render();if(ui.view==='membres'&&canAdm()){await loadFiles();renderFiles()}}catch(e){fail(e)}
  subscribe();
 }
 let started=false;
@@ -634,6 +652,13 @@ const api={
  async deleteMessage(m){const paths=D.files.filter(f=>f.message_id===m.id).map(f=>f.path);
   if(paths.length){const r=await sb.storage.from(BUCKET).remove(paths);if(r.error)throw r.error}
   const {error}=await sb.from('messages').delete().eq('id',m.id);if(error)throw error},
+ async removeFiles(list){
+  let done=0;
+  for(let i=0;i<list.length;i+=100){const part=list.slice(i,i+100);
+   const r=await sb.storage.from(BUCKET).remove(part.map(f=>f.path));if(r.error)throw r.error;
+   const gone=new Set((r.data||[]).map(o=>o.name)),ids=part.filter(f=>gone.has(f.path)).map(f=>f.id);
+   if(ids.length){const {data,error}=await sb.from('attachments').delete().in('id',ids).select('id');if(error)throw error;done+=data?.length||0}}
+  return done},
  async removeFile(f){const refus="Suppression refusée : seuls la personne qui l'a envoyé, le créateur de la tâche, le bureau restreint et l'administrateur peuvent supprimer ce fichier.";
   const r=await sb.storage.from(BUCKET).remove([f.path]);if(r.error)throw r.error;if(!r.data?.length)throw new Error(refus);
   const {data,error}=await sb.from('attachments').delete().eq('id',f.id).select('id');if(error)throw error;if(!data?.length)throw new Error(refus)},
@@ -649,7 +674,7 @@ const api={
 /* =====================================================================
    Rendu des vues
 ===================================================================== */
-const VIEWS={'mes-taches':'Mes tâches','toutes':'Toutes les tâches','membres':'Membres et pôles','aide':'Aide'};
+const VIEWS={'mes-taches':'Mes tâches','toutes':'Toutes les tâches','membres':'Espace bureau restreint','aide':'Aide'};
 if(!VIEWS[ui.view])ui.view='mes-taches';
 const active=()=>D.profiles.filter(p=>p.actif);
 const people=()=>active().filter(p=>!p.admin||p.bureau);   // l'administrateur du site n'est pas un membre « opérationnel »
@@ -668,6 +693,7 @@ function fillFilters(){
 }
 function render(){
  if(!D.me)return;
+ document.querySelector('.nav [data-v=membres]').hidden=!canAdm();if(ui.view==='membres'&&!canAdm())ui.view='mes-taches';
  document.querySelectorAll('.nav button').forEach(a=>a.dataset.v===ui.view?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
  document.querySelectorAll('#mine-seg button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.m===ui.mine));
  document.querySelectorAll('#layout-seg button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.l===ui.layout));
@@ -678,13 +704,13 @@ function render(){
  $('#v-sub').textContent=ui.view==='mes-taches'?`Bonjour ${first(D.me.id)}, voici ce qui t'attend.`:
   ui.view==='toutes'?(isCore()?"Tu fais partie du bureau restreint : tu vois aussi les tâches à visibilité masquée.":"Les tâches à visibilité masquée dont tu ne fais pas partie n'apparaissent pas ici."):
   ui.view==='aide'?"Comment fonctionne l'outil de tâches de l'UNA'AM.":
-  (canAdm()?"Ajoute et gère les membres, les pôles et les types de tâches.":"Qui fait partie de quel pôle.");
+  "Membres, pôles, types de tâches et pièces jointes. Réservé au bureau restreint et à l'administrateur du site.";
  const pct=D.usage!=null?D.usage/LIMITE:0,qb=$('#quota');qb.hidden=!(canAdm()&&pct>=.8);
  if(!qb.hidden)qb.innerHTML=`Espace des pièces jointes presque plein : ${size(D.usage)} sur 1 Go (${Math.round(pct*100)} %). <button class="link" type="button" id="quota-go">Libérer de la place</button>`;
  $('#c-mine').textContent=D.tasks.filter(t=>t.assignees.includes(D.me.id)&&!closed(t)).length;
  $('#c-all').textContent=D.tasks.filter(t=>!closed(t)).length;
  const B=$('#body');
- if(ui.view==='membres')return B.innerHTML=membersHTML();
+ if(ui.view==='membres'){B.innerHTML=membersHTML();renderFiles();return}
  if(ui.view==='aide')return B.innerHTML=helpHTML();
  const list=filtered(ui.view==='mes-taches'?mineList():D.tasks);
  const filt=ui.q||ui.status||ui.prio||ui.pole;
@@ -730,30 +756,67 @@ function membersHTML(){
  const act=people(),groups=D.poles.map(p=>({...p,list:act.filter(m=>m.pole_id===p.id)}));
  const none=act.filter(m=>!D.poles.some(p=>p.id===m.pole_id));if(none.length)groups.push({id:'',nom:'Sans pôle',description:'',list:none});
  const off=D.profiles.filter(p=>!p.actif),admins=active().filter(p=>p.admin&&!p.bureau);
- return `${supportHTML()}<div class="poles">${groups.map(g=>`<section class="pole ${g.id==='bureau'?'core':''}"><div class="pole-head"><h2>${esc(g.nom)}</h2>${canAdm()&&g.id&&g.id!=='bureau'?`<span><button class="link" type="button" data-pole-edit="${esc(g.id)}">Renommer</button><button class="link danger-link" type="button" data-pole-del="${esc(g.id)}">Supprimer</button></span>`:''}</div><p>${esc(g.description||'')}</p>
+ return `${supportHTML()}<div class="poles">${groups.map(g=>`<section class="pole ${g.id==='bureau'?'core':''}"><div class="pole-head"><h2>${esc(g.nom)}</h2>${canAdm()&&g.id&&g.id!=='bureau'?`<span><button class="link" type="button" data-pole-edit="${esc(g.id)}">Renommer</button><button class="link danger-link" type="button" data-pole-del="${esc(g.id)}">Supprimer</button></span>`:''}</div>
    ${g.list.length?`<ul>${g.list.map(memberLi).join('')}</ul>`:'<p class="note" style="margin:0">Personne pour le moment.</p>'}</section>`).join('')}
-  ${canAdm()?`<section class="pole dashed"><h2>Nouveau pôle</h2><p>Ajoute un pôle pour y ranger des membres.</p>
+  ${canAdm()?`<section class="pole dashed"><h2>Nouveau pôle</h2>
    <form id="pole-form" style="display:grid;gap:10px"><div class="fld"><label for="pole-nom">Nom du pôle</label><input type="text" id="pole-nom" required maxlength="60"></div><button class="btn ghost" type="submit">Créer le pôle</button></form></section>`:''}</div>
   ${canAdm()?typesHTML():''}
   ${storageHTML()}
-  ${canAdm()&&admins.length?`<div class="group" style="margin-top:28px"><h2>Administration du site</h2><div class="poles"><section class="pole"><p>Gère les membres, les pôles et les types. Ne voit pas les tâches à visibilité masquée.</p><ul>${admins.map(memberLi).join('')}</ul></section></div></div>`:''}
+  ${canAdm()&&admins.length?`<div class="group" style="margin-top:28px"><h2>Administration du site</h2><div class="poles"><section class="pole"><p class="note">Gère les membres, les pôles et les types. Ne voit pas les tâches à visibilité masquée.</p><ul>${admins.map(memberLi).join('')}</ul></section></div></div>`:''}
   ${canAdm()&&off.length?`<div class="group" style="margin-top:28px"><h2>Comptes désactivés ou en attente · ${off.length}</h2><div class="poles"><section class="pole"><ul>${off.map(memberLi).join('')}</ul></section></div></div>`:''}`;
 }
 function storageHTML(){
- if(!canAdm()||D.usage==null)return '';
- const pct=Math.min(100,D.usage/LIMITE*100);
- return `<div class="group" style="margin-top:28px" id="storage"><h2>Espace des pièces jointes</h2><div class="storage">
-  <div class="gauge-row"><b>${size(D.usage)}</b><span>utilisés sur 1 Go · ${pct<1?'moins de 1':Math.round(pct)} %</span></div>
-  <div class="gauge ${pct>=80?'warn':''}" role="meter" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(pct)}" aria-label="Espace utilisé"><span style="width:${Math.max(pct,.6)}%"></span></div>
+ if(!canAdm())return '';
+ const pct=D.usage!=null?Math.min(100,D.usage/LIMITE*100):null;
+ return `<div class="group" style="margin-top:28px" id="storage"><h2>Pièces jointes</h2><div class="storage">
+  ${pct!=null?`<div class="gauge-row"><b>${size(D.usage)}</b><span>utilisés sur 1 Go · ${pct<1?'moins de 1':Math.round(pct)} %</span></div>
+  <div class="gauge ${pct>=80?'warn':''}" role="meter" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(pct)}" aria-label="Espace utilisé"><span style="width:${Math.max(pct,.6)}%"></span></div>`:''}
   <p class="note" style="margin:0">Les pièces jointes des tâches terminées ou annulées sont supprimées automatiquement ${DELAI/7} semaines après. ${MAX_MO} Mo maximum par fichier, photos compressées à l'envoi.</p>
-  <div><button class="btn ghost" type="button" id="big-files">Voir les plus gros fichiers</button></div>
-  <div id="big-list"></div></div></div>`;
+  <div class="fm-tools">
+   <label class="search"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="fm-q" type="search" placeholder="Nom du fichier ou de la tâche" aria-label="Rechercher un fichier" value="${esc(fm.q)}"></label>
+   <select id="fm-f" aria-label="Filtrer par état de la tâche">${[['all','Toutes les tâches'],['closed','Tâches terminées ou annulées'],['open','Tâches en cours']].map(([v,l])=>`<option value="${v}" ${fm.f===v?'selected':''}>${l}</option>`).join('')}</select>
+   <select id="fm-s" aria-label="Trier">${[['size','Les plus gros d\'abord'],['old','Les plus anciens d\'abord'],['closed','Tâches finies depuis le plus longtemps'],['recent','Les plus récents d\'abord']].map(([v,l])=>`<option value="${v}" ${fm.s===v?'selected':''}>${l}</option>`).join('')}</select>
+  </div>
+  <div class="fm-bar"><label class="check"><input type="checkbox" id="fm-all">Tout sélectionner</label><span id="fm-sum" class="note"></span><button class="btn danger sm" type="button" id="fm-del" disabled>Supprimer la sélection</button></div>
+  <div id="fm-list"><p class="note">Chargement des fichiers…</p></div></div></div>`;
 }
-async function showBigFiles(){
- const {data,error}=await sb.from('attachments').select('id,name,size,path,created_at,task_id,uploaded_by,tasks(title,status,closed_at)').order('size',{ascending:false}).limit(30);
- if(error)throw error;
- $('#big-list').innerHTML=data.length?`<ul class="big">${data.map(f=>`<li><span class="ext">${esc(ext(f.name))}</span><span class="fname">${esc(f.name)}<small>${[size(f.size),esc(f.tasks?.title||''),when(f.created_at)].filter(Boolean).join(' · ')}</small></span>
-  <button class="link" type="button" data-open-task="${f.task_id}">Voir la tâche</button><button class="link danger-link" type="button" data-pj-del="${f.id}" data-path="${esc(f.path)}" data-name="${esc(f.name)}">Supprimer</button></li>`).join('')}</ul>`:'<p class="note">Aucune pièce jointe pour le moment.</p>';
+const fm={q:'',f:'all',s:'size',sel:new Set()};
+const isClosedStatus=s=>s==='done'||s==='cancel';
+const daysSince=iso=>Math.floor((Date.now()-new Date(iso).getTime())/864e5);
+async function loadFiles(){
+ const {data,error}=await sb.from('attachments').select('id,name,size,path,created_at,task_id,uploaded_by,message_id,tasks(title,status,closed_at)').order('created_at',{ascending:false}).limit(2000);
+ if(error)throw error;D.allFiles=data;fm.sel=new Set([...fm.sel].filter(id=>data.some(f=>f.id===id)));
+}
+function fmList(){
+ const q=fm.q.trim().toLowerCase();
+ let L=(D.allFiles||[]).filter(f=>(fm.f==='all'||(fm.f==='closed')===isClosedStatus(f.tasks?.status))&&(!q||(f.name+' '+(f.tasks?.title||'')).toLowerCase().includes(q)));
+ const k={size:(a,b)=>b.size-a.size,old:(a,b)=>a.created_at.localeCompare(b.created_at),recent:(a,b)=>b.created_at.localeCompare(a.created_at),
+  closed:(a,b)=>(a.tasks?.closed_at||'9').localeCompare(b.tasks?.closed_at||'9')||b.size-a.size};
+ return L.sort(k[fm.s]);
+}
+function renderFiles(){
+ const box=$('#fm-list');if(!box)return;
+ if(!D.allFiles){box.innerHTML='<p class="note">Chargement des fichiers…</p>';return}
+ const L=fmList(),tot=L.reduce((a,f)=>a+f.size,0),sel=L.filter(f=>fm.sel.has(f.id));
+ $('#fm-sum').textContent=`${L.length} fichier${L.length>1?'s':''} · ${size(tot)}${sel.length?` — ${sel.length} sélectionné${sel.length>1?'s':''} (${size(sel.reduce((a,f)=>a+f.size,0))})`:''}`;
+ $('#fm-del').disabled=!sel.length;$('#fm-all').checked=L.length>0&&sel.length===L.length;$('#fm-all').indeterminate=sel.length>0&&sel.length<L.length;
+ box.innerHTML=L.length?`<ul class="big">${L.map(f=>{const t=f.tasks||{},cl=isClosedStatus(t.status);
+  return `<li><input type="checkbox" data-fm-sel="${f.id}" ${fm.sel.has(f.id)?'checked':''} aria-label="Sélectionner ${esc(f.name)}"><span class="ext">${esc(ext(f.name))}</span>
+  <span class="fname">${esc(f.name)}<small>${[`<b>${size(f.size)}</b>`,esc(t.title||'Tâche'),`ajouté ${when(f.created_at)}`].join(' · ')}</small>
+   <small>${t.status?pill(t.status):''} ${cl&&t.closed_at?`<span class="note">depuis ${daysSince(t.closed_at)} j · suppression auto ${Math.max(0,DELAI-daysSince(t.closed_at))===0?'cette nuit':'dans '+Math.max(0,DELAI-daysSince(t.closed_at))+' j'}</span>`:''}</small></span>
+  <span class="fm-acts"><button class="link" type="button" data-open-task="${f.task_id}">Voir la tâche</button><button class="link danger-link" type="button" data-pj-del="${f.id}">Supprimer</button></span></li>`}).join('')}</ul>`
+  :'<p class="note">Aucun fichier ne correspond.</p>';
+}
+/* Suppression avec avertissement si la tâche n'est pas finie */
+function deleteFiles(list,after){
+ const open=list.filter(f=>!isClosedStatus(f.tasks?.status)),n=list.length,tot=size(list.reduce((a,f)=>a+f.size,0));
+ const warn=open.length?`<p class="warnbox"><b>Attention :</b> ${open.length===n?(n>1?'ces fichiers appartiennent':'ce fichier appartient'):`${open.length} de ces fichiers appartiennent`} à ${open.length>1?'des tâches qui ne sont':'une tâche qui n\'est'} pas terminée${open.length>1?'s':''} ni annulée${open.length>1?'s':''}${open.length<=3?` (${[...new Set(open.map(f=>esc(f.tasks?.title||'')))].join(', ')})`:''}. ${open.length>1?'Ils sont':'Il est'} peut-être encore utile${open.length>1?'s':''}.</p>`:'';
+ confirmBox(n>1?`Supprimer ${n} fichiers ?`:'Supprimer ce fichier ?',
+  `${warn}${n>1?`${n} fichiers (${tot}) seront supprimés définitivement.`:`« ${esc(list[0].name)} » sera supprimé définitivement.`} Ça ne peut pas être annulé.`,
+  n>1?`Supprimer les ${n} fichiers`:'Supprimer le fichier',
+  async()=>{const done=await api.removeFiles(list);
+   toast(done===n?(n>1?`${n} fichiers supprimés`:'Fichier supprimé'):`${done} fichier${done>1?'s':''} supprimé${done>1?'s':''} sur ${n} : tu n'as pas le droit de supprimer les autres.`,done!==n);
+   list.forEach(f=>fm.sel.delete(f.id));await after?.()});
 }
 function typesHTML(){
  return `<div class="group" style="margin-top:28px"><h2>Types de tâches</h2><div class="types">
@@ -782,7 +845,7 @@ function helpHTML(){
   <tr><th>Supprimer une tâche</th>${can(0,0,1,1)}</tr>
   <tr><th>Gérer membres, pôles et types</th>${can(0,0,0,1)}</tr></tbody></table></div>
   <p class="note">L'administrateur du site gère aussi les membres, les pôles et les types, mais ne voit pas les tâches masquées.</p></section>
- <section><h2>Membres, pôles et types</h2><p>Le bureau restreint ajoute les membres depuis <b>Membres et pôles</b> : la personne reçoit un mail pour choisir son mot de passe. On peut aussi y désactiver un compte, ajouter, renommer ou supprimer un pôle (sauf le bureau restreint) et gérer la liste des types de tâches.</p></section>
+ <section><h2>Membres, pôles et types</h2><p>Le bureau restreint ajoute les membres depuis l'<b>Espace bureau</b>, réservé au bureau restreint et à l'administrateur : la personne reçoit un mail pour choisir son mot de passe. On peut aussi y désactiver un compte, ajouter, renommer ou supprimer un pôle (sauf le bureau restreint) et gérer la liste des types de tâches. On y trouve aussi la liste de toutes les pièces jointes pour libérer de la place.</p></section>
  <section><h2>Mot de passe oublié</h2><p>Sur l'écran de connexion, clique sur « Mot de passe oublié ? » : un lien arrive par mail pour en choisir un nouveau. Pense à regarder dans les spams.</p>${canAdm()?'':'<p>Pour tout autre souci, contacte un membre du bureau restreint.</p>'}</section>
  </div>`;
 }
@@ -953,7 +1016,7 @@ function editDetails(t){
   await api.update(t,{title,type:fd.get('type'),description:String(fd.get('desc')).trim()});toast('Tâche modifiée');refresh()});
 }
 function confirmBox(title,text,label,action){
- openModal(`<h2 id="m-title">${title}</h2><p style="margin:0">${text}</p>
+ openModal(`<h2 id="m-title">${title}</h2><div>${text}</div>
   <p class="err" id="m-err" role="alert"></p><div class="acts"><button type="button" class="btn ghost" data-cancel>Annuler</button><button class="btn danger" type="submit">${label}</button></div>`,action);
 }
 function confirmDelete(t){
@@ -992,12 +1055,12 @@ function editMember(id){
 }
 function editPole(id){
  const p=D.poles.find(x=>x.id===id);if(!p)return;
- openModal(`<h2 id="m-title">Modifier le pôle</h2><div class="fld"><label for="p-nom">Nom</label><input type="text" id="p-nom" name="nom" maxlength="60" value="${esc(p.nom)}"></div>
-  <div class="fld"><label for="p-desc">Description</label><input type="text" id="p-desc" name="desc" maxlength="160" value="${esc(p.description)}"></div>${acts('Enregistrer')}`,
+ openModal(`<h2 id="m-title">Renommer le pôle</h2><div class="fld"><label for="p-nom">Nom</label><input type="text" id="p-nom" name="nom" maxlength="60" value="${esc(p.nom)}"></div>
+${acts('Renommer')}`,
  async fd=>{const nom=String(fd.get('nom')).trim();if(!nom)throw new Error('Le nom ne peut pas être vide.');
-  const {data,error}=await sb.from('poles').update({nom,description:String(fd.get('desc')).trim()}).eq('id',id).select('id');if(error)throw error;
+  const {data,error}=await sb.from('poles').update({nom}).eq('id',id).select('id');if(error)throw error;
   if(!data?.length)throw new Error("Modification refusée : seuls le bureau restreint et l'administrateur peuvent modifier un pôle.");
-  toast('Pôle modifié');await loadRef();fillFilters();render()});
+  toast('Pôle renommé');await loadRef();fillFilters();render()});
 }
 function deletePole(id){
  const p=D.poles.find(x=>x.id===id);if(!p)return;
@@ -1029,18 +1092,22 @@ const run=f=>async(...a)=>{try{await f(...a)}catch(e){fail(e)}};
 $('#logout').addEventListener('click',()=>sb.auth.signOut());
 $('#new').addEventListener('click',newTask);
 $('#invite').addEventListener('click',inviteMember);
-$('#quota').addEventListener('click',run(async e=>{if(!e.target.closest('#quota-go'))return;ui.view='membres';keepUi();await loadRef();render();$('#storage')?.scrollIntoView({behavior:'smooth'})}));
+$('#quota').addEventListener('click',run(async e=>{if(!e.target.closest('#quota-go'))return;ui.view='membres';keepUi();fm.f='closed';fm.s='size';await loadRef();render();$('#storage')?.scrollIntoView({behavior:'smooth'});await loadFiles();renderFiles()}));
+$('#body').addEventListener('input',e=>{if(e.target.id==='fm-q'){fm.q=e.target.value;renderFiles()}});
+$('#body').addEventListener('change',e=>{const id=e.target.id;
+ if(id==='fm-f'){fm.f=e.target.value;renderFiles()}if(id==='fm-s'){fm.s=e.target.value;renderFiles()}
+ if(id==='fm-all'){const L=fmList();if(e.target.checked)L.forEach(f=>fm.sel.add(f.id));else L.forEach(f=>fm.sel.delete(f.id));renderFiles()}
+ const c=e.target.closest('[data-fm-sel]');if(c){c.checked?fm.sel.add(c.dataset.fmSel):fm.sel.delete(c.dataset.fmSel);renderFiles()}});
 document.querySelector('.nav').addEventListener('click',run(async e=>{const b=e.target.closest('[data-v]');if(!b)return;ui.view=b.dataset.v;keepUi();if(ui.open)closeDrawer(true);render();
- if(ui.view==='membres'||ui.view==='aide'){await loadRef();render()}}));
+ if(ui.view==='membres'||ui.view==='aide'){await loadRef();render()}if(ui.view==='membres'){await loadFiles();renderFiles()}}));
 $('#q').addEventListener('input',e=>{ui.q=e.target.value;render()});
 for(const [id,k] of [['#f-status','status'],['#f-prio','prio'],['#f-pole','pole']])$(id).addEventListener('change',e=>{ui[k]=e.target.value;render()});
 $('#mine-seg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;ui.mine=b.dataset.m;keepUi();render()});
 $('#layout-seg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;ui.layout=b.dataset.l;keepUi();render()});
 $('#body').addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(b)return openTask(b.dataset.open);const m=e.target.closest('[data-edit-member]');if(m)return editMember(m.dataset.editMember);
- if(e.target.closest('#big-files'))return run(showBigFiles)();
+ if(e.target.closest('#fm-del'))return deleteFiles((D.allFiles||[]).filter(f=>fm.sel.has(f.id)),async()=>{await loadRef();render();await loadFiles();renderFiles()});
  const ot=e.target.closest('[data-open-task]');if(ot)return openTask(ot.dataset.openTask);
- const pj=e.target.closest('[data-pj-del]');if(pj)return confirmBox('Supprimer ce fichier ?',`« ${esc(pj.dataset.name)} » sera supprimé définitivement de la tâche.`,'Supprimer le fichier',
-  async()=>{await api.removeFile({id:pj.dataset.pjDel,path:pj.dataset.path});toast('Fichier supprimé');await loadRef();render();await showBigFiles()});
+ const pj=e.target.closest('[data-pj-del]');if(pj){const f=(D.allFiles||[]).find(x=>x.id===pj.dataset.pjDel);if(f)deleteFiles([f],async()=>{await loadRef();render();await loadFiles();renderFiles()});return}
  const pe=e.target.closest('[data-pole-edit]');if(pe)return editPole(pe.dataset.poleEdit);const pd=e.target.closest('[data-pole-del]');if(pd)return deletePole(pd.dataset.poleDel);
  const te=e.target.closest('[data-type-edit]');if(te)return renameType(te.dataset.typeEdit);const td=e.target.closest('[data-type-del]');if(td)return deleteType(td.dataset.typeDel)});
 $('#body').addEventListener('submit',run(async e=>{
@@ -1075,7 +1142,7 @@ Dr.addEventListener('click',run(async e=>{const t=D.tasks.find(x=>x.id===ui.open
   await api.editMessage(sv.dataset.editSave,txt);editing=null;toast('Message modifié');return reloadOpen()}
  const q=e.target.closest('[data-goto]');
  if(q){const el=$('#m-'+q.dataset.goto);if(el){el.scrollIntoView({block:'center',behavior:'smooth'});el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),1400)}return}
- const fd=e.target.closest('[data-fdel]');if(fd){const f=D.files.find(x=>x.id===fd.dataset.fdel);if(f)confirmBox('Supprimer ce fichier ?',`« ${esc(f.name)} » sera supprimé définitivement.`,'Supprimer le fichier',async()=>{await api.removeFile(f);toast('Fichier supprimé');await loadTasks();render();await reloadOpen()});return}
+ const fd=e.target.closest('[data-fdel]');if(fd){const f=D.files.find(x=>x.id===fd.dataset.fdel);if(f)deleteFiles([{...f,tasks:{title:t.title,status:t.status,closed_at:t.closed_at}}],async()=>{await loadTasks();render();await reloadOpen()});return}
  const dl=e.target.closest('[data-dl]');if(dl){dl.disabled=true;try{await api.download(dl.dataset.dl,dl.dataset.name)}finally{dl.disabled=false}return}
  if(e.target.closest('#d-noreply')){replyTo=null;return drawTask()}
  if(e.target.closest('#d-close'))closeDrawer();if(e.target.closest('#d-assign'))editAssign(t);if(e.target.closest('#d-conf'))editConf(t);
