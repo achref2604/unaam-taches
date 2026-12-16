@@ -475,8 +475,9 @@ function toast(t,bad){const B=$('#toasts');while(B.children.length>1)B.firstChil
 const fail=e=>toast(e?.message||String(e),true);
 const isCore=()=>!!(D.me&&D.me.bureau);
 const canAdm=()=>!!(D.me&&(D.me.bureau||D.me.admin));
-const canEdit=t=>isCore()||t.created_by===D.me.id||t.assignees.includes(D.me.id);
-const canManage=t=>isCore()||t.created_by===D.me.id;
+const canEdit=t=>canAdm()||t.created_by===D.me.id||t.assignees.includes(D.me.id);
+const canManage=t=>canAdm()||t.created_by===D.me.id;
+const canDelTask=t=>canManage(t)||!!D.me.admin;
 
 /* Le triangle du logo comme jauge de priorité : se remplit par le bas, le sommet orange = critique */
 function tri(v,sz=26){
@@ -651,7 +652,8 @@ const api={
  async editMessage(id,body){const {error}=await sb.from('messages').update({body}).eq('id',id);if(error)throw error},
  async deleteMessage(m){const paths=D.files.filter(f=>f.message_id===m.id).map(f=>f.path);
   if(paths.length){const r=await sb.storage.from(BUCKET).remove(paths);if(r.error)throw r.error}
-  const {error}=await sb.from('messages').delete().eq('id',m.id);if(error)throw error},
+  const {data,error}=await sb.from('messages').delete().eq('id',m.id).select('id');if(error)throw error;
+  if(!data?.length)throw new Error("Suppression refusée : seul l'auteur du message ou l'administrateur peut le supprimer.")},
  async removeFiles(list){
   let done=0;
   for(let i=0;i<list.length;i+=100){const part=list.slice(i,i+100);
@@ -666,7 +668,8 @@ const api={
   const a=document.createElement('a');a.href=data.signedUrl;a.rel='noopener';document.body.append(a);a.click();a.remove()},
  async remove(t){const paths=(await sb.from('attachments').select('path').eq('task_id',t.id)).data?.map(x=>x.path)||[];
   if(paths.length){const r=await sb.storage.from(BUCKET).remove(paths);if(r.error)throw r.error}
-  const {error}=await sb.from('tasks').delete().eq('id',t.id);if(error)throw error},
+  const {data,error}=await sb.from('tasks').delete().eq('id',t.id).select('id');if(error)throw error;
+  if(!data?.length)throw new Error("Suppression refusée : seuls le créateur, le bureau restreint et l'administrateur peuvent supprimer cette tâche.")},
  async member(action,payload){const {data,error}=await sb.functions.invoke('membres',{body:{action,redirect:SITE,...payload}});
   if(error){let m=error.message;try{m=(await error.context.json()).error||m}catch(e){}throw new Error(m)}return data}
 };
@@ -702,7 +705,7 @@ function render(){
  $('#tools').hidden=!taskView;$('#mine-seg').hidden=ui.view!=='mes-taches';
  $('#invite').hidden=!(ui.view==='membres'&&canAdm());$('#new').hidden=!taskView;
  $('#v-sub').textContent=ui.view==='mes-taches'?`Bonjour ${first(D.me.id)}, voici ce qui t'attend.`:
-  ui.view==='toutes'?(isCore()?"Tu fais partie du bureau restreint : tu vois aussi les tâches à visibilité masquée.":"Les tâches à visibilité masquée dont tu ne fais pas partie n'apparaissent pas ici."):
+  ui.view==='toutes'?(D.me.admin&&!isCore()?"Tu es administrateur du site : tu vois toutes les tâches, y compris celles à visibilité masquée.":isCore()?"Tu fais partie du bureau restreint : tu vois aussi les tâches à visibilité masquée.":"Les tâches à visibilité masquée dont tu ne fais pas partie n'apparaissent pas ici."):
   ui.view==='aide'?"Comment fonctionne l'outil de tâches de l'UNA'AM.":
   "Membres, pôles, types de tâches et pièces jointes. Réservé au bureau restreint et à l'administrateur du site.";
  const pct=D.usage!=null?D.usage/LIMITE:0,qb=$('#quota');qb.hidden=!(canAdm()&&pct>=.8);
@@ -762,7 +765,7 @@ function membersHTML(){
    <form id="pole-form" style="display:grid;gap:10px"><div class="fld"><label for="pole-nom">Nom du pôle</label><input type="text" id="pole-nom" required maxlength="60"></div><button class="btn ghost" type="submit">Créer le pôle</button></form></section>`:''}</div>
   ${canAdm()?typesHTML():''}
   ${storageHTML()}
-  ${canAdm()&&admins.length?`<div class="group" style="margin-top:28px"><h2>Administration du site</h2><div class="poles"><section class="pole"><p class="note">Gère les membres, les pôles et les types. Ne voit pas les tâches à visibilité masquée.</p><ul>${admins.map(memberLi).join('')}</ul></section></div></div>`:''}
+  ${canAdm()&&admins.length?`<div class="group" style="margin-top:28px"><h2>Administration du site</h2><div class="poles"><section class="pole"><p class="note">A tous les droits sur le site, y compris sur les tâches à visibilité masquée.</p><ul>${admins.map(memberLi).join('')}</ul></section></div></div>`:''}
   ${canAdm()&&off.length?`<div class="group" style="margin-top:28px"><h2>Comptes désactivés ou en attente · ${off.length}</h2><div class="poles"><section class="pole"><ul>${off.map(memberLi).join('')}</ul></section></div></div>`:''}`;
 }
 function storageHTML(){
@@ -835,7 +838,7 @@ function helpHTML(){
  <section><h2>Créer une tâche</h2><ol><li>Clique sur <b>Nouvelle tâche</b>.</li><li>Donne un titre clair, choisis le type et, si besoin, une échéance (coche « Sans échéance » sinon).</li><li>Assigne une ou plusieurs personnes. « Tout le pôle » coche tout un pôle d'un coup.</li><li>Choisis la priorité et joins les documents utiles.</li><li>Si la tâche ne doit pas être vue par tout le monde, active la <b>visibilité masquée</b>.</li></ol></section>
  <section><h2>Les priorités</h2><p>Le triangle du logo se remplit avec la priorité.</p><ul class="prios">${PRIO.map(p=>`<li>${tri(p.v,30)}<span><b>${p.name}</b>${p.v===4?' — un mail d\'alerte part automatiquement aux personnes assignées (une fois par personne).':''}</span></li>`).join('')}</ul></section>
  <section><h2>Les états</h2><ul class="states">${[['todo','personne n\'a encore commencé.'],['doing','quelqu\'un s\'en occupe.'],['info','il manque une information pour avancer : précise laquelle dans la discussion.'],['review','c\'est fait, il reste à le faire valider.'],['blocked','impossible d\'avancer pour l\'instant.'],['done','c\'est fini.'],['cancel','la tâche n\'a plus lieu d\'être.']].map(([s,t])=>`<li>${pill(s)}<span>${t}</span></li>`).join('')}</ul></section>
- <section><h2>La visibilité masquée</h2><p>Une tâche masquée n'apparaît que pour :</p><ul><li>le <b>bureau restreint</b>, qui y a toujours accès ;</li><li>la personne qui l'a créée et les personnes assignées ;</li><li>les pôles et les membres ajoutés dans « Qui peut voir cette tâche ? ».</li></ul><p>Pour tous les autres, elle n'existe pas : ni dans les listes, ni dans les recherches. Sa discussion et ses documents sont protégés de la même façon.</p></section>
+ <section><h2>La visibilité masquée</h2><p>Une tâche masquée n'apparaît que pour :</p><ul><li>le <b>bureau restreint</b> et l'administrateur du site, qui y ont toujours accès ;</li><li>la personne qui l'a créée et les personnes assignées ;</li><li>les pôles et les membres ajoutés dans « Qui peut voir cette tâche ? ».</li></ul><p>Pour tous les autres, elle n'existe pas : ni dans les listes, ni dans les recherches. Sa discussion et ses documents sont protégés de la même façon.</p></section>
  <section><h2>La discussion</h2><p>Tout ce qui est écrit dans une tâche est visible par ceux qui voient la tâche. Les changements (état, priorité, échéance…) s'y ajoutent automatiquement.</p><p>Le bouton <b>⋯</b> d'un message permet de <b>répondre</b> ou de <b>copier</b> le message. Sur tes propres messages, tu peux aussi les <b>modifier</b> ou les <b>supprimer</b>.</p><p>Les pièces jointes s'ouvrent d'un clic, et le bouton de téléchargement les enregistre directement. ${MAX_MO} Mo maximum par fichier ; les photos sont compressées automatiquement à l'envoi.</p><p>Pour garder de la place, <b>les pièces jointes d'une tâche terminée ou annulée sont supprimées automatiquement 3 semaines après</b>. La tâche et sa discussion restent. Télécharge avant ce délai ce que tu veux garder.</p></section>
  <section class="wide"><h2>Qui peut faire quoi</h2><div class="scroll"><table class="who-can"><thead><tr><th></th><th>Tout membre</th><th>Personne assignée</th><th>Créateur</th><th>Bureau restreint</th></tr></thead><tbody>
   <tr><th>Voir les tâches normales et y écrire</th>${can(1,1,1,1)}</tr>
@@ -844,7 +847,7 @@ function helpHTML(){
   <tr><th>Changer titre, priorité, échéance, personnes, visibilité</th>${can(0,0,1,1)}</tr>
   <tr><th>Supprimer une tâche</th>${can(0,0,1,1)}</tr>
   <tr><th>Gérer membres, pôles et types</th>${can(0,0,0,1)}</tr></tbody></table></div>
-  <p class="note">L'administrateur du site gère aussi les membres, les pôles et les types, mais ne voit pas les tâches masquées.</p></section>
+  <p class="note">L'administrateur du site a tous les droits du bureau restreint, y compris sur les tâches masquées, et peut supprimer n'importe quel message. Il n'apparaît pas dans la liste du bureau restreint.</p></section>
  <section><h2>Membres, pôles et types</h2><p>Le bureau restreint ajoute les membres depuis l'<b>Espace bureau</b>, réservé au bureau restreint et à l'administrateur : la personne reçoit un mail pour choisir son mot de passe. On peut aussi y désactiver un compte, ajouter, renommer ou supprimer un pôle (sauf le bureau restreint) et gérer la liste des types de tâches. On y trouve aussi la liste de toutes les pièces jointes pour libérer de la place.</p></section>
  <section><h2>Mot de passe oublié</h2><p>Sur l'écran de connexion, clique sur « Mot de passe oublié ? » : un lien arrive par mail pour en choisir un nouveau. Pense à regarder dans les spams.</p>${canAdm()?'':'<p>Pour tout autre souci, contacte un membre du bureau restreint.</p>'}</section>
  </div>`;
@@ -888,7 +891,7 @@ function drawTask(focus,top){
   <h3>Pièces jointes <label class="addfile">${clip} Ajouter<input type="file" id="d-files" multiple></label></h3>
   ${closed(t)&&t.closed_at&&D.files.length?`<p class="purge">Tâche ${t.status==='done'?'terminée':'annulée'} : les pièces jointes seront supprimées automatiquement le <b>${new Date(new Date(t.closed_at).getTime()+DELAI*864e5).toLocaleDateString('fr-FR',{day:'numeric',month:'long'})}</b>. Télécharge ce que tu veux garder.</p>`:''}
   <div class="files">${taskFiles.length?taskFiles.map(fileHTML).join(''):'<p class="note" style="margin:0">Aucun document pour le moment.</p>'}</div>
-  ${mg?`<div class="danger-zone"><button class="btn danger" type="button" id="d-del">Supprimer la tâche</button></div>`:''}
+  ${canDelTask(t)?`<div class="danger-zone"><button class="btn danger" type="button" id="d-del">Supprimer la tâche</button></div>`:''}
  </div>
  <section class="dchat" aria-label="Discussion">
   <h3>Discussion</h3>
@@ -936,7 +939,7 @@ function openMenu(btn){
  const id=btn.dataset.menu,m=D.thread.find(x=>x.id===id),menu=$('#msgmenu');if(!m)return;
  const mine=m.author_id===D.me.id;
  menu.innerHTML=`<button type="button" role="menuitem" data-act="reply" data-id="${id}">Répondre</button><button type="button" role="menuitem" data-act="copy" data-id="${id}">Copier le message</button>
-  ${mine?`<button type="button" role="menuitem" data-act="edit" data-id="${id}">Modifier</button><button type="button" role="menuitem" class="bad" data-act="del" data-id="${id}">Supprimer</button>`:''}`;
+  ${mine?`<button type="button" role="menuitem" data-act="edit" data-id="${id}">Modifier</button>`:''}${mine||D.me.admin?`<button type="button" role="menuitem" class="bad" data-act="del" data-id="${id}">Supprimer${mine?'':' (modération)'}</button>`:''}`;
  menu.hidden=false;const r=btn.getBoundingClientRect(),dr=$('#drawer').getBoundingClientRect();
  const w=menu.offsetWidth,h=menu.offsetHeight;
  let x=r.right-dr.left-w,y=r.bottom-dr.top+4;if(y+h>dr.height-8)y=r.top-dr.top-h-4;
@@ -959,7 +962,7 @@ function pickHTML(name,sel=[],noBureau=false){
  return `<div class="pick">${groups.map(g=>`<fieldset><legend><span>${esc(g.p.nom)}</span><button type="button" class="link" data-all="${esc(g.p.id)}" data-name="${name}">Tout le pôle</button></legend>
   ${g.list.map(m=>`<label><input type="checkbox" name="${name}" value="${m.id}" data-pole="${esc(g.p.id)}" ${sel.includes(m.id)?'checked':''}>${esc(m.nom)} <span class="note">${esc(m.role)}</span></label>`).join('')}</fieldset>`).join('')}</div>`;
 }
-function polePick(sel=[]){return `<div class="pick"><label class="locked"><input type="checkbox" checked disabled>Bureau restreint <span class="note">a toujours accès</span></label>
+function polePick(sel=[]){return `<div class="pick"><label class="locked"><input type="checkbox" checked disabled>Bureau restreint <span class="note">a toujours accès (tout comme l'administrateur)</span></label>
  ${D.poles.filter(p=>p.id!=='bureau').map(p=>`<label><input type="checkbox" name="apole" value="${esc(p.id)}" ${sel.includes(p.id)?'checked':''}>${esc(p.nom)}</label>`).join('')}</div>`}
 function confHTML(c=false,poles=[],members=[]){
  return `<label class="switch"><input type="checkbox" id="n-conf" ${c?'checked':''}><span><b>Visibilité masquée</b><small>La tâche n'est visible que par le bureau restreint, son créateur, les personnes assignées et les pôles ou membres choisis ci-dessous. Elle n'apparaît pas pour les autres.</small></span></label>
