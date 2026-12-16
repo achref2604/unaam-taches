@@ -239,6 +239,87 @@ button:disabled{cursor:default;opacity:.55}
 .toast::before{content:"";position:absolute;left:16px;top:50%;width:10px;height:10px;margin-top:-5px;background:var(--orange);clip-path:polygon(50% 0,100% 100%,0 100%)}
 .toast.bad::before{background:#FF6B5E}
 @keyframes tin{from{opacity:0;transform:translateY(8px)}}
+
+/* Grande fiche de tâche */
+.drawer{width:min(1180px,calc(100% - 24px))}
+.dh{display:flex;justify-content:space-between;align-items:start;gap:16px;padding:22px 26px 18px}
+.dh .x{margin:0;flex:none}
+.dh-title{display:flex;gap:14px;align-items:start}
+.dh-title svg{flex:none;margin-top:4px}
+.dh h2{font-size:clamp(24px,2.6vw,32px)}
+.dh-tags{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.dgrid{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}
+.dmain{overflow-y:auto;padding:22px 26px 18px;border-right:1px solid var(--line)}
+.dchat{display:flex;flex-direction:column;min-height:0;background:color-mix(in srgb,var(--sunk) 55%,var(--surface))}
+.dchat>h3{font:600 16px Sora,sans-serif;margin:0;padding:18px 22px 6px}
+.dchat .thread{flex:1;overflow-y:auto;padding:10px 22px 16px;margin:0;align-content:start}
+.dchat .compose{background:var(--surface)}
+.desc{font-size:16.5px;line-height:1.65;background:none;margin:0 0 26px}
+.facts{font-size:15.5px}
+@media(max-width:600px){.drawer{top:0;right:0;bottom:0;width:100%;border-radius:0}.dh{padding:16px}.dmain{padding:16px}.dchat>h3,.dchat .thread{padding-left:16px;padding-right:16px}}
+@media(max-width:900px){.dgrid{display:block;overflow-y:auto}.dmain{overflow:visible;border-right:0;border-bottom:1px solid var(--line)}.dchat .thread{overflow:visible}.dchat .compose{position:sticky;bottom:0}}
+/* Pièces jointes : ouvrir + télécharger */
+.file{padding:0;gap:0;overflow:hidden}
+.fopen{display:flex;align-items:center;gap:12px;flex:1;padding:10px 12px;color:var(--ink);text-decoration:none;min-width:0}
+.fname{min-width:0;overflow-wrap:anywhere}
+.file .dl{margin:0 8px 0 4px;flex:none;color:var(--plum-ink)}
+/* Messages : menu, réponses, modification */
+.msg .bub{position:relative}
+.bh{display:flex;align-items:center;gap:6px;padding-right:30px}
+.more{position:absolute;top:4px;right:4px;width:32px;height:32px;border:0;border-radius:8px;background:none;color:var(--muted);display:grid;place-items:center;opacity:.55}
+.msg:hover .more,.more:focus-visible,.more[aria-expanded=true]{opacity:1}
+.more:hover{background:color-mix(in srgb,var(--ink) 8%,transparent);color:var(--ink)}
+.msg.mine .bub{background:color-mix(in srgb,var(--plum) 9%,var(--surface))}
+.msg.flash .bub{box-shadow:0 0 0 3px var(--orange)}
+.quote{display:block;width:100%;text-align:left;border:0;border-left:3px solid var(--plum-ink);background:color-mix(in srgb,var(--ink) 5%,transparent);border-radius:6px;padding:5px 9px;margin:6px 0 2px;font-size:13.5px;color:var(--muted)}
+.quote b{display:block;color:var(--ink);font-size:12.5px}
+.msgmenu{position:absolute;z-index:5;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--lift);padding:5px;display:grid;min-width:190px}
+.msgmenu[hidden]{display:none}
+.msgmenu button{border:0;background:none;text-align:left;padding:0 12px;min-height:40px;border-radius:8px;font-size:15px;font-weight:500}
+.msgmenu button:hover,.msgmenu button:focus-visible{background:var(--sunk)}
+.msgmenu .bad{color:var(--late)}
+.reply-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--sunk);border-left:3px solid var(--plum-ink);border-radius:8px;padding:6px 6px 6px 12px;font-size:14px}
+.icon.sm{width:32px;height:32px;border-radius:8px}
+.m-edit{display:grid;gap:8px;margin-top:6px}
+.m-edit textarea{width:100%;min-height:70px;border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--surface);font-size:15.5px;resize:vertical}
+.m-edit .acts{justify-content:start}
+.btn.sm{min-height:36px;padding:0 12px;font-size:14px;border-radius:10px}
+/* Visibilité masquée */
+.pick label.locked{color:var(--muted);opacity:.75;border-bottom:1px solid var(--line);margin-bottom:2px}
+.pick label.locked input{accent-color:var(--muted)}
+/* Membres, types, contact */
+.pole.dashed{border-style:dashed}
+.support{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px 24px;background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--orange);border-radius:var(--r-lg);padding:18px 22px;margin-bottom:18px}
+.support h2{font-size:18px;margin-bottom:4px}
+.support p{margin:0;color:var(--muted)}
+.support-links{display:flex;flex-wrap:wrap;gap:10px}
+.support-links a{display:inline-flex;align-items:center;min-height:42px;padding:0 14px;border-radius:12px;background:color-mix(in srgb,var(--plum) 9%,transparent);color:var(--plum-ink);font-weight:700;text-decoration:none}
+.support-links a:hover{background:color-mix(in srgb,var(--plum) 16%,transparent)}
+.types{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:8px 18px 18px;display:grid;gap:12px;max-width:720px}
+.types ul{list-style:none;margin:0;padding:0}
+.types li{display:flex;align-items:center;gap:8px;min-height:48px;border-bottom:1px solid var(--line)}
+.types li span{flex:1;font-weight:600}
+.danger-link{color:var(--late)}
+.type-add{display:flex;gap:10px;flex-wrap:wrap}
+.type-add input{flex:1 1 220px;min-height:44px;border:1px solid var(--line);border-radius:12px;padding:0 12px;background:var(--surface);font-size:16px}
+/* Aide */
+.help{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:16px;max-width:1240px}
+.help>.support{grid-column:1/-1;margin:0}
+.help section:not(.support){background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:22px 24px}
+.help section.wide{grid-column:1/-1}
+.help h2{font-size:20px;margin-bottom:10px}
+.help p,.help li{max-width:68ch;line-height:1.6}
+.help p{margin:0 0 10px}
+.help ol,.help ul{margin:0 0 10px;padding-left:20px}
+.help li{margin-bottom:6px}
+.help .prios,.help .states{list-style:none;padding:0}
+.help .prios li,.help .states li{display:flex;gap:12px;align-items:center}
+.help .states .st{min-width:128px;justify-content:center}
+.who-can{border-collapse:collapse;width:100%;min-width:620px;font-size:14.5px}
+.who-can th,.who-can td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:center}
+.who-can tbody th{text-align:left;font-weight:600}
+.who-can thead th{font:600 13.5px Figtree,sans-serif;color:var(--muted)}
+.yes{color:#2e7d55;font-weight:700}.no{color:var(--muted)}
 </style>
 </head>
 <body>
@@ -261,6 +342,7 @@ button:disabled{cursor:default;opacity:.55}
     <button type="button" data-v="mes-taches"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7l2 2 4-4M4 16l2 2 4-4M13 7h7M13 17h7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Mes tâches</span><em id="c-mine">0</em></button>
     <button type="button" data-v="toutes"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4" width="7" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><rect x="13.5" y="4" width="7" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><rect x="3.5" y="14" width="7" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><rect x="13.5" y="14" width="7" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>Toutes les tâches</span><em id="c-all">0</em></button>
     <button type="button" data-v="membres"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8.5" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5M16 5.2a3.3 3.3 0 0 1 0 6.6M18 14.8c1.9.7 3.1 2.4 3.6 5.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Membres et pôles</span></button>
+    <button type="button" data-v="aide"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9.6 9.3a2.5 2.5 0 1 1 3.4 2.3c-.6.3-1 .8-1 1.5v.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="17" r="1.2" fill="currentColor"/></svg><span>Aide</span></button>
   </nav>
   <div class="who"><b id="me-name"></b><span id="me-role"></span><span class="live off" id="live">Connexion en direct…</span><button type="button" id="logout">Se déconnecter</button></div>
 </aside>
@@ -321,10 +403,10 @@ const STATUS=[
  {id:'todo',name:'À faire',c:'#7a6a74'},{id:'doing',name:'En cours',c:'#2f6db0'},{id:'info',name:"Besoin d'infos",c:'#9a5500'},
  {id:'review',name:'À valider',c:'#8E2866'},{id:'blocked',name:'Bloquée',c:'#c0392b'},{id:'done',name:'Terminée',c:'#2e7d55'},{id:'cancel',name:'Annulée',c:'#857a80'}];
 const PRIO=[{v:1,name:'Basse'},{v:2,name:'Normale'},{v:3,name:'Haute'},{v:4,name:'Critique'}];
-const TYPES=['Signature','Mail à envoyer','Communication','Réunion','Administratif','Événement','Autre'];
+const typeNames=()=>D.types.length?D.types.map(t=>t.nom):['Autre'];
 const AV=['#8E2866','#b85a00','#2f6db0','#2e7d55','#6a3fa0','#a33b3b','#3d6b78','#7a5b2a'];
 
-const D={me:null,profiles:[],poles:[],tasks:[],mails:[],thread:[],files:[],urls:{}};
+const D={me:null,profiles:[],poles:[],types:[],support:{},tasks:[],thread:[],files:[],urls:{}};
 const ui={view:'mes-taches',mine:'assigned',layout:'list',q:'',status:'',prio:'',pole:'',open:null};
 try{Object.assign(ui,JSON.parse(localStorage.getItem('unaam-ui')||'{}'),{open:null})}catch(e){}
 const keepUi=()=>{try{localStorage.setItem('unaam-ui',JSON.stringify({view:ui.view,mine:ui.mine,layout:ui.layout}))}catch(e){}};
@@ -354,6 +436,7 @@ const ext=n=>(String(n).includes('.')?n.split('.').pop():'').slice(0,4).toUpperC
 function toast(t,bad){const B=$('#toasts');while(B.children.length>1)B.firstChild.remove();const e=document.createElement('div');e.className='toast'+(bad?' bad':'');e.textContent=t;B.append(e);setTimeout(()=>e.remove(),bad?6000:3500)}
 const fail=e=>toast(e?.message||String(e),true);
 const isCore=()=>!!(D.me&&D.me.bureau);
+const canAdm=()=>!!(D.me&&(D.me.bureau||D.me.admin));
 const canEdit=t=>isCore()||t.created_by===D.me.id||t.assignees.includes(D.me.id);
 const canManage=t=>isCore()||t.created_by===D.me.id;
 
@@ -366,7 +449,7 @@ function tri(v,sz=26){
  return `<svg width="${sz}" height="${sz*H/W}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Priorité ${lbl}"><title>Priorité ${lbl}</title>${parts}</svg>`;
 }
 const pill=s=>{const x=st(s);return `<span class="st" style="--c:${x.c}">${x.name}</span>`};
-const lockIco='<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5" fill="currentColor"/><path d="M5 7V5a3 3 0 0 1 6 0v2" stroke="currentColor" stroke-width="1.8" fill="none"/></svg>';
+const lockIco='<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12s3.3-6.5 9-6.5S21 12 21 12s-3.3 6.5-9 6.5S3 12 3 12z" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M4 4l16 16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';
 const clip='<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M10.5 4.5 5.8 9.2a1.4 1.4 0 0 0 2 2l5-5a2.8 2.8 0 0 0-4-4l-5 5a4.2 4.2 0 0 0 6 6l4.2-4.2" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>';
 const bubble='<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 3.5h11v7h-6l-3 2.5v-2.5h-2z" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linejoin="round"/></svg>';
 
@@ -433,8 +516,9 @@ function showInactive(){
 const TASK_SELECT='*,nb_messages,nb_fichiers,task_assignees(profile_id),task_access_poles(pole_id),task_access_members(profile_id)';
 const shape=t=>({...t,assignees:(t.task_assignees||[]).map(a=>a.profile_id),access:{poles:(t.task_access_poles||[]).map(a=>a.pole_id),members:(t.task_access_members||[]).map(a=>a.profile_id)}});
 async function loadRef(){
- const [p,q]=await Promise.all([sb.from('profiles').select('*').order('nom'),sb.from('poles').select('*').order('ordre').order('nom')]);
- if(p.error)throw p.error;if(q.error)throw q.error;D.profiles=p.data;D.poles=q.data;D.me=D.profiles.find(x=>x.id===D.me.id)||D.me;
+ const [p,q,ty]=await Promise.all([sb.from('profiles').select('*').order('nom'),sb.from('poles').select('*').order('ordre').order('nom'),sb.from('types_tache').select('*').order('ordre').order('nom')]);
+ if(p.error)throw p.error;if(q.error)throw q.error;if(ty.error)throw ty.error;D.profiles=p.data;D.poles=q.data;D.types=ty.data;D.me=D.profiles.find(x=>x.id===D.me.id)||D.me;
+ D.support={};if(canAdm()){const {data}=await sb.from('parametres').select('*');(data||[]).forEach(r=>D.support[r.cle]=r.valeur)}
 }
 async function loadTasks(){const {data,error}=await sb.from('tasks').select(TASK_SELECT).order('created_at',{ascending:false});if(error)throw error;D.tasks=data.map(shape)}
 async function loadThread(id){
@@ -453,8 +537,8 @@ function subscribe(){
  channel=sb.channel('unaam-db')
   .on('postgres_changes',{event:'*',schema:'public',table:'tasks'},()=>refresh())
   .on('postgres_changes',{event:'*',schema:'public',table:'task_assignees'},()=>refresh())
-  .on('postgres_changes',{event:'INSERT',schema:'public',table:'messages'},p=>{refresh()})
-  .on('postgres_changes',{event:'INSERT',schema:'public',table:'attachments'},()=>refresh())
+  .on('postgres_changes',{event:'*',schema:'public',table:'messages'},()=>refresh())
+  .on('postgres_changes',{event:'*',schema:'public',table:'attachments'},()=>refresh())
   .subscribe(s=>{const l=$('#live');l.classList.toggle('off',s!=='SUBSCRIBED');l.textContent=s==='SUBSCRIBED'?'Mises à jour en direct':'Connexion en direct…'});
 }
 
@@ -466,7 +550,7 @@ async function enter(){
  try{await loadRef()}catch(e){return fail(e)}
  if(!D.me.actif)return showInactive();
  $('#gate').hidden=true;$('#app').hidden=false;
- $('#me-name').textContent=D.me.nom;$('#me-role').textContent=[D.me.role,poleName(D.me.pole_id)].filter(Boolean).join(' · ')+(D.me.bureau&&D.me.pole_id!=='bureau'?' · bureau restreint':'');
+ $('#me-name').textContent=D.me.nom;$('#me-role').textContent=D.me.admin&&!D.me.bureau?'Administrateur du site':[D.me.role,D.me.pole_id?poleName(D.me.pole_id):''].filter(Boolean).join(' · ')+(D.me.bureau&&D.me.pole_id!=='bureau'?' · bureau restreint':'');
  fillFilters();render();
  try{await loadTasks();render()}catch(e){fail(e)}
  subscribe();
@@ -507,7 +591,13 @@ const api={
  async setAssignees(t,ids){const added=ids.filter(i=>!t.assignees.includes(i));const {error}=await sb.rpc('set_assignees',{p_task:t.id,p_assignees:ids});if(error)throw error;
   if(t.priority===4&&added.length)await alertCritical(t.id,added)},
  async setAccess(t,c,poles,members){const {error}=await sb.rpc('set_access',{p_task:t.id,p_confidential:c,p_poles:poles,p_members:members});if(error)throw error},
- async message(t,body,files){const {data,error}=await sb.from('messages').insert({task_id:t.id,author_id:D.me.id,body}).select('id').single();if(error)throw error;if(files.length)await upload(t.id,files,data.id)},
+ async message(t,body,files,replyTo){const {data,error}=await sb.from('messages').insert({task_id:t.id,author_id:D.me.id,body,reply_to:replyTo||null}).select('id').single();if(error)throw error;if(files.length)await upload(t.id,files,data.id)},
+ async editMessage(id,body){const {error}=await sb.from('messages').update({body}).eq('id',id);if(error)throw error},
+ async deleteMessage(m){const paths=D.files.filter(f=>f.message_id===m.id).map(f=>f.path);
+  if(paths.length){const r=await sb.storage.from(BUCKET).remove(paths);if(r.error)throw r.error}
+  const {error}=await sb.from('messages').delete().eq('id',m.id);if(error)throw error},
+ async download(path,name){const {data,error}=await sb.storage.from(BUCKET).createSignedUrl(path,120,{download:name});if(error)throw error;
+  const a=document.createElement('a');a.href=data.signedUrl;a.rel='noopener';document.body.append(a);a.click();a.remove()},
  async remove(t){const paths=(await sb.from('attachments').select('path').eq('task_id',t.id)).data?.map(x=>x.path)||[];
   if(paths.length){const r=await sb.storage.from(BUCKET).remove(paths);if(r.error)throw r.error}
   const {error}=await sb.from('tasks').delete().eq('id',t.id);if(error)throw error},
@@ -518,9 +608,10 @@ const api={
 /* =====================================================================
    Rendu des vues
 ===================================================================== */
-const VIEWS={'mes-taches':'Mes tâches','toutes':'Toutes les tâches','membres':'Membres et pôles'};
+const VIEWS={'mes-taches':'Mes tâches','toutes':'Toutes les tâches','membres':'Membres et pôles','aide':'Aide'};
 if(!VIEWS[ui.view])ui.view='mes-taches';
 const active=()=>D.profiles.filter(p=>p.actif);
+const people=()=>active().filter(p=>!p.admin||p.bureau);   // l'administrateur du site n'est pas un membre « opérationnel »
 function mineList(){return D.tasks.filter(t=>ui.mine==='assigned'?t.assignees.includes(D.me.id):t.created_by===D.me.id)}
 function filtered(list){
  const q=ui.q.trim().toLowerCase();
@@ -542,25 +633,28 @@ function render(){
  $('#v-title').textContent=VIEWS[ui.view];
  const taskView=ui.view==='mes-taches'||ui.view==='toutes';
  $('#tools').hidden=!taskView;$('#mine-seg').hidden=ui.view!=='mes-taches';
- $('#invite').hidden=!(ui.view==='membres'&&isCore());$('#new').hidden=ui.view==='membres';
+ $('#invite').hidden=!(ui.view==='membres'&&canAdm());$('#new').hidden=!taskView;
  $('#v-sub').textContent=ui.view==='mes-taches'?`Bonjour ${first(D.me.id)}, voici ce qui t'attend.`:
-  ui.view==='toutes'?(isCore()?"Tu fais partie du bureau restreint : tu vois aussi les tâches confidentielles.":"Les tâches confidentielles dont tu ne fais pas partie n'apparaissent pas ici."):
-  (isCore()?"Ajoute, modifie ou désactive les membres. Le bureau restreint voit toutes les tâches.":"Le bureau restreint voit toutes les tâches, confidentielles comprises.");
+  ui.view==='toutes'?(isCore()?"Tu fais partie du bureau restreint : tu vois aussi les tâches à visibilité masquée.":"Les tâches à visibilité masquée dont tu ne fais pas partie n'apparaissent pas ici."):
+  ui.view==='aide'?"Comment fonctionne l'outil de tâches de l'UNA'AM.":
+  (canAdm()?"Ajoute et gère les membres, les pôles et les types de tâches.":"Qui fait partie de quel pôle.");
  $('#c-mine').textContent=D.tasks.filter(t=>t.assignees.includes(D.me.id)&&!closed(t)).length;
  $('#c-all').textContent=D.tasks.filter(t=>!closed(t)).length;
  const B=$('#body');
  if(ui.view==='membres')return B.innerHTML=membersHTML();
+ if(ui.view==='aide')return B.innerHTML=helpHTML();
  const list=filtered(ui.view==='mes-taches'?mineList():D.tasks);
  const filt=ui.q||ui.status||ui.prio||ui.pole;
  if(!list.length){B.innerHTML=`<div class="empty"><h2>${filt?'Aucune tâche ne correspond':ui.view==='mes-taches'?(ui.mine==='assigned'?"Rien ne t'est assigné pour le moment":"Tu n'as encore créé aucune tâche"):'Aucune tâche pour le moment'}</h2><p>${filt?'Retire un filtre ou change ta recherche.':'Crée une tâche avec le bouton « Nouvelle tâche ».'}</p></div>`;return}
  B.innerHTML=ui.layout==='board'?boardHTML(list):listHTML(list);
 }
+const masked='<span class="lock">'+lockIco+'Masquée</span>';
 function rowHTML(t){
  return `<button class="row ${t.status==='done'?'done':''} ${t.status==='cancel'?'cancel':''}" data-open="${t.id}" type="button">
   <span>${tri(t.priority)}</span>
-  <span class="t">${esc(t.title)}${t.confidential?`<span class="lock">${lockIco}Confidentielle</span>`:''}</span>
+  <span class="t">${esc(t.title)}${t.confidential?masked:''}</span>
   <span class="meta"><span class="chip">${esc(t.type)}</span><span>par ${esc(first(t.created_by))}</span>
-   ${t.due?`<span class="${isLate(t)?'late':''}">Échéance ${rel(t.due)}</span>`:''}
+   ${t.due?`<span class="${isLate(t)?'late':''}">Échéance ${rel(t.due)}</span>`:'<span>Sans échéance</span>'}
    ${t.nb_fichiers?`<span>${clip} ${t.nb_fichiers}</span>`:''}${t.nb_messages?`<span>${bubble} ${t.nb_messages}</span>`:''}</span>
   <span class="end">${pill(t.status)}<span class="faces">${t.assignees.slice(0,4).map(a=>face(a)).join('')}</span></span></button>`;
 }
@@ -577,93 +671,172 @@ function boardHTML(list){
     <span class="meta"><span>${t.confidential?`<span class="lock">${lockIco}</span> `:''}${t.due?`<span class="${isLate(t)?'late':''}">${rel(t.due)}</span>`:''}</span><span class="faces">${t.assignees.slice(0,4).map(a=>face(a)).join('')}</span></span>
    </button>`).join('')}</div>`}).join('')}</div>`;
 }
+
+/* ---------- Membres, pôles, types, contact ---------- */
+function supportHTML(){
+ const s=D.support;if(!canAdm()||!s.support_email)return '';
+ const tel=(s.support_tel||'').replace(/\s+/g,'');
+ return `<section class="support"><div><h2>Un souci avec le site ?</h2><p>Contacte l'administrateur du site${s.support_nom?`, ${esc(s.support_nom)}`:''}.</p></div>
+  <div class="support-links"><a href="mailto:${esc(s.support_email)}">${esc(s.support_email)}</a>${tel?`<a href="tel:${esc(tel)}">${esc(s.support_tel)}</a>`:''}</div></section>`;
+}
 function memberLi(p){
  return `<li>${face(p.id)}<span>${esc(p.nom)}${p.id===D.me.id?' (toi)':''}<small>${esc([p.role,p.campus].filter(Boolean).join(' · ')||p.email)}</small></span>
-  ${isCore()?`<button class="link" type="button" data-edit-member="${p.id}">Modifier</button>`:''}</li>`;
+  ${canAdm()?`<button class="link" type="button" data-edit-member="${p.id}">Modifier</button>`:''}</li>`;
 }
 function membersHTML(){
- const act=active(),groups=[...D.poles.map(p=>({...p,list:act.filter(m=>m.pole_id===p.id)}))];
+ const act=people(),groups=D.poles.map(p=>({...p,list:act.filter(m=>m.pole_id===p.id)}));
  const none=act.filter(m=>!D.poles.some(p=>p.id===m.pole_id));if(none.length)groups.push({id:'',nom:'Sans pôle',description:'',list:none});
- const off=D.profiles.filter(p=>!p.actif);
- return `<div class="poles">${groups.map(g=>`<section class="pole ${g.id==='bureau'?'core':''}"><h2>${esc(g.nom)}</h2><p>${esc(g.description||'')}</p>
+ const off=D.profiles.filter(p=>!p.actif),admins=active().filter(p=>p.admin&&!p.bureau);
+ return `${supportHTML()}<div class="poles">${groups.map(g=>`<section class="pole ${g.id==='bureau'?'core':''}"><h2>${esc(g.nom)}</h2><p>${esc(g.description||'')}</p>
    ${g.list.length?`<ul>${g.list.map(memberLi).join('')}</ul>`:'<p class="note" style="margin:0">Personne pour le moment.</p>'}</section>`).join('')}
-  ${isCore()?`<section class="pole" style="border-style:dashed"><h2>Nouveau pôle</h2><p>Ajoute un pôle pour y ranger des membres.</p>
+  ${canAdm()?`<section class="pole dashed"><h2>Nouveau pôle</h2><p>Un pôle ajouté ne peut plus être renommé ni supprimé.</p>
    <form id="pole-form" style="display:grid;gap:10px"><div class="fld"><label for="pole-nom">Nom du pôle</label><input type="text" id="pole-nom" required maxlength="60"></div><button class="btn ghost" type="submit">Créer le pôle</button></form></section>`:''}</div>
-  ${isCore()&&off.length?`<div class="group" style="margin-top:28px"><h2>Comptes désactivés ou en attente · ${off.length}</h2><div class="poles"><section class="pole"><ul>${off.map(memberLi).join('')}</ul></section></div></div>`:''}`;
+  ${canAdm()?typesHTML():''}
+  ${canAdm()&&admins.length?`<div class="group" style="margin-top:28px"><h2>Administration du site</h2><div class="poles"><section class="pole"><p>Gère les membres, les pôles et les types. Ne voit pas les tâches à visibilité masquée.</p><ul>${admins.map(memberLi).join('')}</ul></section></div></div>`:''}
+  ${canAdm()&&off.length?`<div class="group" style="margin-top:28px"><h2>Comptes désactivés ou en attente · ${off.length}</h2><div class="poles"><section class="pole"><ul>${off.map(memberLi).join('')}</ul></section></div></div>`:''}`;
+}
+function typesHTML(){
+ return `<div class="group" style="margin-top:28px"><h2>Types de tâches</h2><div class="types">
+  <ul>${D.types.map(t=>`<li><span>${esc(t.nom)}</span><button class="link" type="button" data-type-edit="${t.id}">Renommer</button><button class="link danger-link" type="button" data-type-del="${t.id}">Supprimer</button></li>`).join('')}</ul>
+  <form id="type-form" class="type-add"><label class="sr" for="type-nom">Nouveau type</label><input type="text" id="type-nom" maxlength="60" placeholder="Nouveau type, ex. Achat"><button class="btn ghost" type="submit">Ajouter</button></form>
+  <p class="note" style="margin:0">Renommer un type met aussi à jour les tâches existantes. Supprimer un type ne change pas les tâches qui l'utilisent déjà.</p></div></div>`;
+}
+
+/* ---------- Aide ---------- */
+function helpHTML(){
+ const can=(a,b,c,d)=>[a,b,c,d].map(x=>`<td>${x?'<span class="yes">Oui</span>':'<span class="no">Non</span>'}</td>`).join('');
+ return `<div class="help">
+ ${supportHTML()}
+ <section><h2>Le principe</h2><p>Chaque tâche a un titre, un type, des personnes assignées, une priorité, un état et, si besoin, une échéance. On en discute dans la tâche elle-même, avec les documents à côté. Tout se met à jour en direct pour tout le monde.</p>
+  <p><b>Mes tâches</b> montre ce qui t'est assigné (ou ce que tu as créé). <b>Toutes les tâches</b> montre tout ce que tu as le droit de voir, en liste ou en tableau par état. Dans le tableau, glisse une carte d'une colonne à l'autre pour changer son état.</p></section>
+ <section><h2>Créer une tâche</h2><ol><li>Clique sur <b>Nouvelle tâche</b>.</li><li>Donne un titre clair, choisis le type et, si besoin, une échéance (coche « Sans échéance » sinon).</li><li>Assigne une ou plusieurs personnes. « Tout le pôle » coche tout un pôle d'un coup.</li><li>Choisis la priorité et joins les documents utiles.</li><li>Si la tâche ne doit pas être vue par tout le monde, active la <b>visibilité masquée</b>.</li></ol></section>
+ <section><h2>Les priorités</h2><p>Le triangle du logo se remplit avec la priorité.</p><ul class="prios">${PRIO.map(p=>`<li>${tri(p.v,30)}<span><b>${p.name}</b>${p.v===4?' — un mail d\'alerte part automatiquement aux personnes assignées (une fois par personne).':''}</span></li>`).join('')}</ul></section>
+ <section><h2>Les états</h2><ul class="states">${[['todo','personne n\'a encore commencé.'],['doing','quelqu\'un s\'en occupe.'],['info','il manque une information pour avancer : précise laquelle dans la discussion.'],['review','c\'est fait, il reste à le faire valider.'],['blocked','impossible d\'avancer pour l\'instant.'],['done','c\'est fini.'],['cancel','la tâche n\'a plus lieu d\'être.']].map(([s,t])=>`<li>${pill(s)}<span>${t}</span></li>`).join('')}</ul></section>
+ <section><h2>La visibilité masquée</h2><p>Une tâche masquée n'apparaît que pour :</p><ul><li>le <b>bureau restreint</b>, qui y a toujours accès ;</li><li>la personne qui l'a créée et les personnes assignées ;</li><li>les pôles et les membres ajoutés dans « Qui peut voir cette tâche ? ».</li></ul><p>Pour tous les autres, elle n'existe pas : ni dans les listes, ni dans les recherches. Sa discussion et ses documents sont protégés de la même façon.</p></section>
+ <section><h2>La discussion</h2><p>Tout ce qui est écrit dans une tâche est visible par ceux qui voient la tâche. Les changements (état, priorité, échéance…) s'y ajoutent automatiquement.</p><p>Le bouton <b>⋯</b> d'un message permet de <b>répondre</b> ou de <b>copier</b> le message. Sur tes propres messages, tu peux aussi les <b>modifier</b> ou les <b>supprimer</b>.</p><p>Les pièces jointes s'ouvrent d'un clic, et le bouton de téléchargement les enregistre directement (20 Mo maximum par fichier).</p></section>
+ <section class="wide"><h2>Qui peut faire quoi</h2><div class="scroll"><table class="who-can"><thead><tr><th></th><th>Tout membre</th><th>Personne assignée</th><th>Créateur</th><th>Bureau restreint</th></tr></thead><tbody>
+  <tr><th>Voir les tâches normales et y écrire</th>${can(1,1,1,1)}</tr>
+  <tr><th>Voir une tâche masquée</th>${can(0,1,1,1)}</tr>
+  <tr><th>Changer l'état</th>${can(0,1,1,1)}</tr>
+  <tr><th>Changer titre, priorité, échéance, personnes, visibilité</th>${can(0,0,1,1)}</tr>
+  <tr><th>Supprimer une tâche</th>${can(0,0,1,1)}</tr>
+  <tr><th>Gérer membres, pôles et types</th>${can(0,0,0,1)}</tr></tbody></table></div>
+  <p class="note">L'administrateur du site gère aussi les membres, les pôles et les types, mais ne voit pas les tâches masquées.</p></section>
+ <section><h2>Membres, pôles et types</h2><p>Le bureau restreint ajoute les membres depuis <b>Membres et pôles</b> : la personne reçoit un mail pour choisir son mot de passe. On peut aussi y désactiver un compte, ajouter un pôle (un pôle ne peut plus être renommé ni supprimé) et gérer la liste des types de tâches.</p></section>
+ <section><h2>Mot de passe oublié</h2><p>Sur l'écran de connexion, clique sur « Mot de passe oublié ? » : un lien arrive par mail pour en choisir un nouveau. Pense à regarder dans les spams.</p>${canAdm()?'':'<p>Pour tout autre souci, contacte un membre du bureau restreint.</p>'}</section>
+ </div>`;
 }
 
 /* =====================================================================
-   Fiche d'une tâche
+   Fiche d'une tâche (grande vue : détails à gauche, discussion à droite)
 ===================================================================== */
-let pending=[],lastFocus=null;
+let pending=[],lastFocus=null,replyTo=null,editing=null,editDraft='';
 async function openTask(id){
  const t=D.tasks.find(x=>x.id===id);if(!t)return;
- ui.open=id;pending=[];lastFocus=document.activeElement;D.thread=[];D.files=[];drawTask(true);
+ ui.open=id;pending=[];replyTo=null;editing=null;lastFocus=document.activeElement;D.thread=[];D.files=[];drawTask(true);
  try{await loadThread(id);if(ui.open===id)drawTask(false,true)}catch(e){fail(e)}
 }
 async function reloadOpen(){const t=D.tasks.find(x=>x.id===ui.open);if(!t){toast("Cette tâche n'est plus accessible.");return closeDrawer()}await loadThread(t.id);drawTask()}
+const excerpt=s=>{s=String(s||'').replace(/\s+/g,' ').trim();return s.length>90?s.slice(0,90)+'…':s};
+function replyBar(){const m=D.thread.find(x=>x.id===replyTo);if(!m)return '';
+ return `<div class="reply-bar"><span>Réponse à <b>${esc(P(m.author_id).nom)}</b> : ${esc(excerpt(m.body))}</span><button type="button" class="icon sm" id="d-noreply" aria-label="Annuler la réponse">${XS}</button></div>`}
+const XS='<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
 function drawTask(focus,top){
  const t=D.tasks.find(x=>x.id===ui.open),Dr=$('#drawer');if(!t)return closeDrawer();
  const ed=canEdit(t),mg=canManage(t);
- const keep=$('#d-msg')?.value||'';const sc=$('#d-scroll');const atBottom=!sc||sc.scrollHeight-sc.scrollTop-sc.clientHeight<80;
+ const keep=$('#d-msg')?.value||'';if($('#e-msg'))editDraft=$('#e-msg').value;
+ const th=$('#d-thread');const atBottom=!th||th.scrollHeight-th.scrollTop-th.clientHeight<80;const mainTop=$('#d-scroll')?.scrollTop||0;
  const access=t.confidential?[...t.access.poles.map(poleName),...t.access.members.map(i=>P(i).nom)]:[];
  const taskFiles=D.files.filter(f=>!f.message_id);
- Dr.innerHTML=`<div class="dh"><button class="icon x" id="d-close" type="button" aria-label="Fermer"><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3 3 13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
-  <div style="display:flex;gap:12px;align-items:start">${tri(t.priority,34)}<h2 id="d-title">${esc(t.title)}</h2></div>
-  <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">${pill(t.status)}<span class="chip">${esc(t.type)}</span>${t.confidential?`<span class="lock">${lockIco}Confidentielle</span>`:''}${mg?'<button class="link" id="d-edit" type="button">Modifier le titre et les détails</button>':''}</div></div>
- <div class="dscroll" id="d-scroll">
+ Dr.innerHTML=`<div class="dh"><div class="dh-title">${tri(t.priority,38)}<div><h2 id="d-title">${esc(t.title)}</h2>
+   <div class="dh-tags">${pill(t.status)}<span class="chip">${esc(t.type)}</span>${t.confidential?masked:''}${mg?'<button class="link" id="d-edit" type="button">Modifier le titre et les détails</button>':''}</div></div></div>
+  <button class="icon x" id="d-close" type="button" aria-label="Fermer"><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3 3 13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
+ <div class="dgrid">
+ <div class="dmain" id="d-scroll">
   <dl class="facts">
-   <dt><label for="d-status">État</label></dt><dd><select id="d-status" ${ed?'':'disabled'}>${STATUS.map(s=>`<option value="${s.id}" ${s.id===t.status?'selected':''}>${s.name}</option>`).join('')}</select>${ed?'':'<span class="note">Seuls les personnes assignées, le créateur et le bureau le changent</span>'}</dd>
+   <dt><label for="d-status">État</label></dt><dd><select id="d-status" ${ed?'':'disabled'}>${STATUS.map(s=>`<option value="${s.id}" ${s.id===t.status?'selected':''}>${s.name}</option>`).join('')}</select>${ed?'':'<span class="note">Modifiable par les personnes assignées, le créateur et le bureau</span>'}</dd>
    <dt><label for="d-prio">Priorité</label></dt><dd><select id="d-prio" ${mg?'':'disabled'}>${PRIO.map(p=>`<option value="${p.v}" ${p.v===t.priority?'selected':''}>${p.name}</option>`).join('')}</select>${t.priority===4?'<span class="note">Alerte par mail aux personnes assignées</span>':''}</dd>
    <dt>Assignée à</dt><dd>${t.assignees.map(a=>`<span class="chip" style="padding-left:3px">${face(a,22)}${esc(P(a).nom)}</span>`).join('')}${mg?'<button class="link" id="d-assign" type="button">Modifier</button>':''}</dd>
    <dt>Créée par</dt><dd>${esc(P(t.created_by).nom)} <span class="note">le ${new Date(t.created_at).toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'})}</span></dd>
-   <dt><label for="d-due">Échéance</label></dt><dd><input type="date" id="d-due" value="${t.due||''}" ${mg?'':'disabled'}>${isLate(t)?'<span class="late">En retard</span>':''}</dd>
-   <dt>Visibilité</dt><dd>${t.confidential?`<span>Bureau restreint${access.length?', '+access.map(esc).join(', '):''}, créateur et personnes assignées</span>`:'<span>Tous les membres</span>'}${mg?'<button class="link" id="d-conf" type="button">Modifier</button>':''}</dd>
+   <dt><label for="d-due">Échéance</label></dt><dd>${mg?`<input type="date" id="d-due" value="${t.due||''}">${t.due?'<button class="link" id="d-nodue" type="button">Retirer</button>':'<span class="note">Aucune</span>'}`:(t.due?esc(new Date(t.due+'T12:00').toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'})):'<span class="note">Aucune</span>')}${isLate(t)?'<span class="late">En retard</span>':''}</dd>
+   <dt>Visibilité</dt><dd>${t.confidential?`<span>Masquée : bureau restreint${access.length?', '+access.map(esc).join(', '):''}, créateur et personnes assignées</span>`:'<span>Tous les membres</span>'}${mg?'<button class="link" id="d-conf" type="button">Modifier</button>':''}</dd>
   </dl>
-  ${t.description?`<p class="desc">${esc(t.description)}</p>`:''}
+  ${t.description?`<div class="desc">${esc(t.description)}</div>`:''}
   <h3>Pièces jointes <label class="addfile">${clip} Ajouter<input type="file" id="d-files" multiple></label></h3>
   <div class="files">${taskFiles.length?taskFiles.map(fileHTML).join(''):'<p class="note" style="margin:0">Aucun document pour le moment.</p>'}</div>
-  <h3>Discussion</h3>
-  <div class="thread">${D.thread.length?D.thread.map(msgHTML).join(''):'<p class="note" style="margin:0">Chargement…</p>'}</div>
-  ${mg?`<div class="danger-zone" id="d-danger"><button class="btn danger" type="button" id="d-del">Supprimer la tâche</button></div>`:''}
+  ${mg?`<div class="danger-zone"><button class="btn danger" type="button" id="d-del">Supprimer la tâche</button></div>`:''}
  </div>
- <form class="compose" id="d-form">
-  <label class="sr" for="d-msg">Message</label>
-  <textarea id="d-msg" placeholder="Écrire un message, visible par tous ceux qui voient la tâche…"></textarea>
-  <div class="pend" id="d-pend">${pending.map(x=>`<span class="chip">${clip}${esc(x.name)}</span>`).join('')}</div>
-  <div class="bar"><label class="addfile">${clip} Joindre un fichier<input type="file" id="d-mfiles" multiple></label><button class="btn plum" type="submit">Envoyer</button></div>
- </form>`;
- $('#d-msg').value=keep;
+ <section class="dchat" aria-label="Discussion">
+  <h3>Discussion</h3>
+  <div class="thread" id="d-thread">${D.thread.length?D.thread.map(msgHTML).join(''):'<p class="note" style="margin:0">Chargement…</p>'}</div>
+  <form class="compose" id="d-form">${replyBar()}
+   <label class="sr" for="d-msg">Message</label>
+   <textarea id="d-msg" placeholder="Écrire un message, visible par tous ceux qui voient la tâche…"></textarea>
+   <div class="pend" id="d-pend">${pending.map(x=>`<span class="chip">${clip}${esc(x.name)}</span>`).join('')}</div>
+   <div class="bar"><label class="addfile">${clip} Joindre un fichier<input type="file" id="d-mfiles" multiple></label><button class="btn plum" type="submit">Envoyer</button></div>
+  </form>
+ </section></div>
+ <div class="msgmenu" id="msgmenu" role="menu" hidden></div>`;
+ $('#d-msg').value=keep;if($('#e-msg')){$('#e-msg').value=editDraft}
  Dr.hidden=false;requestAnimationFrame(()=>{Dr.classList.add('on');$('#veil').classList.add('on')});
- const sc2=$('#d-scroll');if(top)sc2.scrollTop=0;else if(!focus&&atBottom)sc2.scrollTop=sc2.scrollHeight;
+ const th2=$('#d-thread');$('#d-scroll').scrollTop=top?0:mainTop;
+ if(top||focus||atBottom)th2.scrollTop=th2.scrollHeight;
  if(focus)setTimeout(()=>$('#d-close')?.focus(),60);
 }
+const DL='<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 19.5h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 function fileHTML(x){
  const url=D.urls[x.path];
- const inner=`<span class="ext">${esc(ext(x.name))}</span><span>${esc(x.name)}<small>${size(x.size)} · ${esc(first(x.uploaded_by))}, ${when(x.created_at)}</small></span>`;
- return url?`<a class="file" href="${esc(url)}" target="_blank" rel="noopener">${inner}</a>`:`<div class="file">${inner}</div>`;
+ const inner=`<span class="ext">${esc(ext(x.name))}</span><span class="fname">${esc(x.name)}<small>${size(x.size)} · ${esc(first(x.uploaded_by))}, ${when(x.created_at)}</small></span>`;
+ return `<div class="file">${url?`<a class="fopen" href="${esc(url)}" target="_blank" rel="noopener" title="Ouvrir">${inner}</a>`:`<span class="fopen">${inner}</span>`}
+  <button type="button" class="icon dl" data-dl="${esc(x.path)}" data-name="${esc(x.name)}" aria-label="Télécharger ${esc(x.name)}" title="Télécharger">${DL}</button></div>`;
 }
+const DOTS='<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.9" fill="currentColor"/><circle cx="12" cy="12" r="1.9" fill="currentColor"/><circle cx="19" cy="12" r="1.9" fill="currentColor"/></svg>';
 function msgHTML(m){
  if(m.kind==='system')return `<div class="sys">${esc(m.body)} · ${when(m.created_at)}</div>`;
- const fs=D.files.filter(f=>f.message_id===m.id);
- return `<div class="msg">${face(m.author_id,34)}<div class="bub"><b>${esc(P(m.author_id).nom)}</b><time>${when(m.created_at)}</time>${m.body?`<p>${esc(m.body)}</p>`:''}
+ const fs=D.files.filter(f=>f.message_id===m.id),mine=m.author_id===D.me.id;
+ const q=m.reply_to?D.thread.find(x=>x.id===m.reply_to):null;
+ const body=editing===m.id?`<div class="m-edit"><label class="sr" for="e-msg">Modifier le message</label><textarea id="e-msg">${esc(m.body)}</textarea>
+   <div class="acts"><button type="button" class="btn ghost sm" data-edit-cancel>Annuler</button><button type="button" class="btn plum sm" data-edit-save="${m.id}">Enregistrer</button></div></div>`
+  :(m.body?`<p>${esc(m.body)}</p>`:'');
+ return `<div class="msg ${mine?'mine':''}" id="m-${m.id}">${face(m.author_id,34)}<div class="bub">
+  <div class="bh"><b>${esc(P(m.author_id).nom)}</b><time>${when(m.created_at)}${m.edited_at?' · modifié':''}</time>
+   <button type="button" class="more" data-menu="${m.id}" aria-label="Actions du message" aria-haspopup="menu">${DOTS}</button></div>
+  ${q?`<button type="button" class="quote" data-goto="${q.id}"><b>${esc(P(q.author_id).nom)}</b>${esc(excerpt(q.body))||'Pièce jointe'}</button>`:''}
+  ${body}
   ${fs.length?`<div class="files" style="margin:8px 0 0">${fs.map(fileHTML).join('')}</div>`:''}</div></div>`;
 }
-function closeDrawer(quiet){const Dr=$('#drawer');Dr.classList.remove('on');if($('#modal').hidden)$('#veil').classList.remove('on');ui.open=null;setTimeout(()=>{if(!ui.open)Dr.hidden=true},260);if(!quiet)lastFocus?.focus?.()}
+function openMenu(btn){
+ const id=btn.dataset.menu,m=D.thread.find(x=>x.id===id),menu=$('#msgmenu');if(!m)return;
+ const mine=m.author_id===D.me.id;
+ menu.innerHTML=`<button type="button" role="menuitem" data-act="reply" data-id="${id}">Répondre</button><button type="button" role="menuitem" data-act="copy" data-id="${id}">Copier le message</button>
+  ${mine?`<button type="button" role="menuitem" data-act="edit" data-id="${id}">Modifier</button><button type="button" role="menuitem" class="bad" data-act="del" data-id="${id}">Supprimer</button>`:''}`;
+ menu.hidden=false;const r=btn.getBoundingClientRect(),dr=$('#drawer').getBoundingClientRect();
+ const w=menu.offsetWidth,h=menu.offsetHeight;
+ let x=r.right-dr.left-w,y=r.bottom-dr.top+4;if(y+h>dr.height-8)y=r.top-dr.top-h-4;
+ menu.style.left=Math.max(8,x)+'px';menu.style.top=y+'px';menu.querySelector('button').focus();
+}
+const closeMenu=()=>{const m=$('#msgmenu');if(m)m.hidden=true};
+function copyText(t){
+ if(navigator.clipboard?.writeText)return navigator.clipboard.writeText(t);
+ const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();document.execCommand('copy');a.remove();return Promise.resolve();
+}
+function closeDrawer(quiet){const Dr=$('#drawer');Dr.classList.remove('on');if($('#modal').hidden)$('#veil').classList.remove('on');ui.open=null;editing=null;replyTo=null;setTimeout(()=>{if(!ui.open)Dr.hidden=true},260);if(!quiet)lastFocus?.focus?.()}
 
 /* =====================================================================
-   Fenêtres : nouvelle tâche, assignation, visibilité, détails, membres
+   Fenêtres : nouvelle tâche, assignation, visibilité, détails, membres, types
 ===================================================================== */
-function pickHTML(name,sel=[]){
- const act=active(),groups=D.poles.map(p=>({p,list:act.filter(m=>m.pole_id===p.id)})).filter(g=>g.list.length);
+function pickHTML(name,sel=[],noBureau=false){
+ const act=people().filter(m=>!(noBureau&&m.bureau)),groups=D.poles.map(p=>({p,list:act.filter(m=>m.pole_id===p.id)})).filter(g=>g.list.length);
  const none=act.filter(m=>!D.poles.some(p=>p.id===m.pole_id));if(none.length)groups.push({p:{id:'_',nom:'Sans pôle'},list:none});
+ if(!groups.length)return '<p class="note">Aucun autre membre à ajouter.</p>';
  return `<div class="pick">${groups.map(g=>`<fieldset><legend><span>${esc(g.p.nom)}</span><button type="button" class="link" data-all="${esc(g.p.id)}" data-name="${name}">Tout le pôle</button></legend>
   ${g.list.map(m=>`<label><input type="checkbox" name="${name}" value="${m.id}" data-pole="${esc(g.p.id)}" ${sel.includes(m.id)?'checked':''}>${esc(m.nom)} <span class="note">${esc(m.role)}</span></label>`).join('')}</fieldset>`).join('')}</div>`;
 }
-function polePick(sel=[]){return `<div class="pick">${D.poles.filter(p=>p.id!=='bureau').map(p=>`<label><input type="checkbox" name="apole" value="${esc(p.id)}" ${sel.includes(p.id)?'checked':''}>${esc(p.nom)}</label>`).join('')}</div>`}
+function polePick(sel=[]){return `<div class="pick"><label class="locked"><input type="checkbox" checked disabled>Bureau restreint <span class="note">a toujours accès</span></label>
+ ${D.poles.filter(p=>p.id!=='bureau').map(p=>`<label><input type="checkbox" name="apole" value="${esc(p.id)}" ${sel.includes(p.id)?'checked':''}>${esc(p.nom)}</label>`).join('')}</div>`}
 function confHTML(c=false,poles=[],members=[]){
- return `<label class="switch"><input type="checkbox" id="n-conf" ${c?'checked':''}><span><b>Tâche confidentielle</b><small>Visible seulement par le bureau restreint, le créateur, les personnes assignées et les pôles ou membres choisis ci-dessous. Elle n'apparaît pas dans la vue globale des autres.</small></span></label>
- <div id="n-access" class="two" ${c?'':'hidden'}><div class="fld"><span>Pôles qui peuvent la voir</span>${polePick(poles)}</div><div class="fld"><span>Membres qui peuvent la voir</span>${pickHTML('amem',members)}</div></div>`;
+ return `<label class="switch"><input type="checkbox" id="n-conf" ${c?'checked':''}><span><b>Visibilité masquée</b><small>La tâche n'est visible que par le bureau restreint, son créateur, les personnes assignées et les pôles ou membres choisis ci-dessous. Elle n'apparaît pas pour les autres.</small></span></label>
+ <div id="n-access" class="two" ${c?'':'hidden'}><div class="fld"><span>Pôles qui peuvent la voir</span>${polePick(poles)}</div><div class="fld"><span>Membres qui peuvent la voir</span>${pickHTML('amem',members,true)}</div></div>`;
 }
 function openModal(html,onSubmit){
  lastFocus=document.activeElement;const Mo=$('#modal');
@@ -673,7 +846,8 @@ function openModal(html,onSubmit){
   try{if(await onSubmit(new FormData(F),F)!==false)closeModal()}catch(x){if(er)er.textContent=x.message;else fail(x)}finally{b.disabled=false}});
  F.addEventListener('click',e=>{const b=e.target.closest('[data-all]');if(b){const boxes=[...F.querySelectorAll(`input[name="${b.dataset.name}"][data-pole="${b.dataset.all}"]`)];const on=!boxes.every(x=>x.checked);boxes.forEach(x=>x.checked=on)}
   if(e.target.closest('[data-cancel]'))closeModal()});
- F.addEventListener('change',e=>{if(e.target.id==='n-conf')$('#n-access').hidden=!e.target.checked;if(e.target.name==='prio')$('#n-hint').textContent=e.target.value==='4'?"Un mail d'alerte partira aux personnes assignées.":''});
+ F.addEventListener('change',e=>{if(e.target.id==='n-conf')$('#n-access').hidden=!e.target.checked;if(e.target.name==='prio')$('#n-hint').textContent=e.target.value==='4'?"Un mail d'alerte partira aux personnes assignées.":'';
+  if(e.target.id==='n-nodue'){$('#n-due').disabled=e.target.checked}});
  setTimeout(()=>F.querySelector('input:not([type=checkbox]):not([type=radio]),textarea,select')?.focus(),30);
 }
 function closeModal(){$('#modal').hidden=true;$('#modal').innerHTML='';if(!ui.open)$('#veil').classList.remove('on');lastFocus?.focus?.()}
@@ -682,8 +856,8 @@ const acts=label=>`<p class="err" id="m-err" role="alert"></p><div class="acts">
 function newTask(){
  openModal(`<h2 id="m-title">Nouvelle tâche</h2>
   <div class="fld"><label for="n-title">Que faut-il faire ?</label><input type="text" id="n-title" name="title" maxlength="200" placeholder="Ex. Signer le devis du traiteur"></div>
-  <div class="two"><div class="fld"><label for="n-type">Type</label><select id="n-type" name="type">${TYPES.map(x=>`<option>${x}</option>`).join('')}</select></div>
-  <div class="fld"><label for="n-due">Échéance</label><input type="date" id="n-due" name="due" value="${plusDays(7)}"></div></div>
+  <div class="two"><div class="fld"><label for="n-type">Type</label><select id="n-type" name="type">${typeNames().map(x=>`<option>${esc(x)}</option>`).join('')}</select></div>
+  <div class="fld"><label for="n-due">Échéance</label><input type="date" id="n-due" name="due" value="${plusDays(7)}"><label class="check"><input type="checkbox" id="n-nodue">Sans échéance</label></div></div>
   <div class="fld"><label for="n-desc">Détails</label><textarea id="n-desc" name="desc" placeholder="Contexte, liens, ce qu'il faut rendre…"></textarea></div>
   <div class="fld"><span>Assigner à</span>${pickHTML('to')}</div>
   <div class="fld"><span>Priorité</span><div class="prio">${PRIO.map(p=>`<label><input type="radio" name="prio" value="${p.v}" ${p.v===2?'checked':''}>${tri(p.v,24)}${p.name}</label>`).join('')}</div><p class="hint" id="n-hint"></p></div>
@@ -692,7 +866,8 @@ function newTask(){
  async(fd,F)=>{
   const title=String(fd.get('title')).trim();if(!title)throw new Error('Donne un titre à la tâche.');
   const to=fd.getAll('to');if(!to.length)throw new Error('Choisis au moins une personne à qui assigner la tâche.');
-  const id=await api.create({title,type:fd.get('type'),desc:String(fd.get('desc')).trim(),due:fd.get('due'),priority:+fd.get('prio'),assignees:to,
+  const due=F.querySelector('#n-nodue').checked?null:(F.querySelector('#n-due').value||null);
+  await api.create({title,type:fd.get('type'),desc:String(fd.get('desc')).trim(),due,priority:+fd.get('prio'),assignees:to,
    confidential:F.querySelector('#n-conf').checked,poles:fd.getAll('apole'),members:fd.getAll('amem')},[...F.querySelector('#n-files').files]);
   toast('Tâche créée');await loadTasks();render();
  });
@@ -708,15 +883,18 @@ function editConf(t){
 function editDetails(t){
  openModal(`<h2 id="m-title">Modifier la tâche</h2>
   <div class="fld"><label for="e-title">Titre</label><input type="text" id="e-title" name="title" maxlength="200" value="${esc(t.title)}"></div>
-  <div class="fld"><label for="e-type">Type</label><select id="e-type" name="type">${[...new Set([...TYPES,t.type])].map(x=>`<option ${x===t.type?'selected':''}>${esc(x)}</option>`).join('')}</select></div>
+  <div class="fld"><label for="e-type">Type</label><select id="e-type" name="type">${[...new Set([...typeNames(),t.type])].map(x=>`<option ${x===t.type?'selected':''}>${esc(x)}</option>`).join('')}</select></div>
   <div class="fld"><label for="e-desc">Détails</label><textarea id="e-desc" name="desc">${esc(t.description)}</textarea></div>${acts('Enregistrer')}`,
  async fd=>{const title=String(fd.get('title')).trim();if(!title)throw new Error('Le titre ne peut pas être vide.');
   await api.update(t,{title,type:fd.get('type'),description:String(fd.get('desc')).trim()});toast('Tâche modifiée');refresh()});
 }
+function confirmBox(title,text,label,action){
+ openModal(`<h2 id="m-title">${title}</h2><p style="margin:0">${text}</p>
+  <p class="err" id="m-err" role="alert"></p><div class="acts"><button type="button" class="btn ghost" data-cancel>Annuler</button><button class="btn danger" type="submit">${label}</button></div>`,action);
+}
 function confirmDelete(t){
- openModal(`<h2 id="m-title">Supprimer la tâche ?</h2><p style="margin:0">« ${esc(t.title)} » sera supprimée définitivement, avec sa discussion et ses pièces jointes. Ça ne peut pas être annulé.</p>
-  <p class="err" id="m-err" role="alert"></p><div class="acts"><button type="button" class="btn ghost" data-cancel>Garder la tâche</button><button class="btn danger" type="submit">Supprimer définitivement</button></div>`,
- async()=>{await api.remove(t);closeDrawer(true);toast('Tâche supprimée');await loadTasks();render()});
+ confirmBox('Supprimer la tâche ?',`« ${esc(t.title)} » sera supprimée définitivement, avec sa discussion et ses pièces jointes. Ça ne peut pas être annulé.`,'Supprimer définitivement',
+  async()=>{await api.remove(t);closeDrawer(true);toast('Tâche supprimée');await loadTasks();render()});
 }
 function inviteMember(){
  openModal(`<h2 id="m-title">Ajouter un membre</h2><p class="note" style="margin:0">La personne reçoit un mail pour choisir son mot de passe.</p>
@@ -725,27 +903,42 @@ function inviteMember(){
   <div class="two"><div class="fld"><label for="i-role">Rôle</label><input type="text" id="i-role" name="role" maxlength="120" placeholder="Ex. Responsable communication"></div>
   <div class="fld"><label for="i-campus">Campus</label><input type="text" id="i-campus" name="campus" maxlength="120" placeholder="Ex. Angers"></div></div>
   <div class="fld"><label for="i-pole">Pôle</label><select id="i-pole" name="pole"><option value="">Choisir un pôle</option>${D.poles.map(p=>`<option value="${esc(p.id)}">${esc(p.nom)}</option>`).join('')}</select></div>
-  <label class="check"><input type="checkbox" name="bureau" id="i-bureau">Membre du bureau restreint (voit toutes les tâches confidentielles et gère les membres)</label>
+  <label class="check"><input type="checkbox" name="bureau" id="i-bureau">Membre du bureau restreint (voit toutes les tâches masquées et gère les membres)</label>
   ${acts('Envoyer l\'invitation')}`,
  async fd=>{if(!String(fd.get('nom')).trim())throw new Error('Indique le nom du membre.');if(!fd.get('pole'))throw new Error('Choisis le pôle du membre.');
-  const r=await api.member('inviter',{nom:String(fd.get('nom')).trim(),email:String(fd.get('email')).trim(),role:fd.get('role'),campus:fd.get('campus'),pole_id:fd.get('pole'),bureau:fd.get('bureau')==='on'||fd.get('pole')==='bureau'});
+  await api.member('inviter',{nom:String(fd.get('nom')).trim(),email:String(fd.get('email')).trim(),role:fd.get('role'),campus:fd.get('campus'),pole_id:fd.get('pole'),bureau:fd.get('bureau')==='on'||fd.get('pole')==='bureau'});
   toast('Invitation envoyée');await loadRef();render()});
 }
 function editMember(id){
  const p=P(id),self=id===D.me.id;
- openModal(`<h2 id="m-title">${esc(p.nom)}</h2><p class="note" style="margin:0">${esc(p.email)}${p.actif?'':' · compte désactivé ou en attente'}</p>
+ openModal(`<h2 id="m-title">${esc(p.nom)}</h2><p class="note" style="margin:0">${esc(p.email)}${p.admin?' · administrateur du site':''}${p.actif?'':' · compte désactivé ou en attente'}</p>
   <div class="two"><div class="fld"><label for="u-nom">Prénom et nom</label><input type="text" id="u-nom" name="nom" maxlength="120" value="${esc(p.nom)}"></div>
   <div class="fld"><label for="u-role">Rôle</label><input type="text" id="u-role" name="role" maxlength="120" value="${esc(p.role)}"></div></div>
   <div class="two"><div class="fld"><label for="u-campus">Campus</label><input type="text" id="u-campus" name="campus" maxlength="120" value="${esc(p.campus)}"></div>
   <div class="fld"><label for="u-pole">Pôle</label><select id="u-pole" name="pole"><option value="">Sans pôle</option>${D.poles.map(x=>`<option value="${esc(x.id)}" ${x.id===p.pole_id?'selected':''}>${esc(x.nom)}</option>`).join('')}</select></div></div>
-  <label class="check"><input type="checkbox" name="bureau" ${p.bureau?'checked':''} ${self?'disabled':''}>Membre du bureau restreint${self?' (tu ne peux pas te retirer toi-même)':''}</label>
+  <label class="check"><input type="checkbox" name="bureau" ${p.bureau?'checked':''} ${self&&p.bureau?'disabled':''}>Membre du bureau restreint${self&&p.bureau?' (tu ne peux pas te retirer toi-même)':''}</label>
   ${self?'':`<div class="danger-zone"><button class="btn ghost" type="button" id="u-resend">Renvoyer un lien de connexion</button>
    <button class="btn danger" type="button" id="u-toggle">${p.actif?'Désactiver le compte':'Activer le compte'}</button></div>`}
   ${acts('Enregistrer')}`,
- async fd=>{const {error}=await sb.from('profiles').update({nom:String(fd.get('nom')).trim()||p.nom,role:fd.get('role'),campus:fd.get('campus'),pole_id:fd.get('pole')||null,bureau:self?p.bureau:fd.get('bureau')==='on'}).eq('id',id);
+ async fd=>{const bureau=self&&p.bureau?true:fd.get('bureau')==='on';
+  const {error}=await sb.from('profiles').update({nom:String(fd.get('nom')).trim()||p.nom,role:fd.get('role'),campus:fd.get('campus'),pole_id:fd.get('pole')||null,bureau}).eq('id',id);
   if(error)throw error;toast('Membre mis à jour');await loadRef();render()});
  $('#u-resend')?.addEventListener('click',async e=>{e.target.disabled=true;try{const r=await api.member('renvoyer',{id});toast(r.sent==='reset'?'Lien pour choisir un nouveau mot de passe envoyé':'Invitation renvoyée')}catch(x){$('#m-err').textContent=x.message}e.target.disabled=false});
  $('#u-toggle')?.addEventListener('click',async e=>{e.target.disabled=true;try{await api.member(p.actif?'desactiver':'reactiver',{id});toast(p.actif?'Compte désactivé':'Compte activé');closeModal();await loadRef();render()}catch(x){$('#m-err').textContent=x.message;e.target.disabled=false}});
+}
+function renameType(id){
+ const t=D.types.find(x=>x.id===id);if(!t)return;
+ openModal(`<h2 id="m-title">Renommer le type</h2><div class="fld"><label for="t-nom">Nom</label><input type="text" id="t-nom" name="nom" maxlength="60" value="${esc(t.nom)}"></div>
+  <p class="note" style="margin:0">Les tâches de type « ${esc(t.nom)} » prendront le nouveau nom.</p>${acts('Renommer')}`,
+ async fd=>{const nom=String(fd.get('nom')).trim();if(!nom)throw new Error('Le nom ne peut pas être vide.');
+  const {error}=await sb.from('types_tache').update({nom}).eq('id',id);if(error)throw new Error(error.code==='23505'?'Ce type existe déjà.':error.message);
+  toast('Type renommé');await loadRef();await loadTasks();render()});
+}
+function deleteType(id){
+ const t=D.types.find(x=>x.id===id);if(!t)return;
+ if(D.types.length<=1)return toast('Il faut garder au moins un type.',true);
+ confirmBox('Supprimer ce type ?',`« ${esc(t.nom)} » ne sera plus proposé à la création d'une tâche. Les tâches qui l'utilisent déjà le gardent.`,'Supprimer le type',
+  async()=>{const {error}=await sb.from('types_tache').delete().eq('id',id);if(error)throw error;toast('Type supprimé');await loadRef();render()});
 }
 
 /* =====================================================================
@@ -756,15 +949,20 @@ $('#logout').addEventListener('click',()=>sb.auth.signOut());
 $('#new').addEventListener('click',newTask);
 $('#invite').addEventListener('click',inviteMember);
 document.querySelector('.nav').addEventListener('click',run(async e=>{const b=e.target.closest('[data-v]');if(!b)return;ui.view=b.dataset.v;keepUi();if(ui.open)closeDrawer(true);render();
- if(ui.view==='membres'){await loadRef();render()}}));
+ if(ui.view==='membres'||ui.view==='aide'){await loadRef();render()}}));
 $('#q').addEventListener('input',e=>{ui.q=e.target.value;render()});
 for(const [id,k] of [['#f-status','status'],['#f-prio','prio'],['#f-pole','pole']])$(id).addEventListener('change',e=>{ui[k]=e.target.value;render()});
 $('#mine-seg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;ui.mine=b.dataset.m;keepUi();render()});
 $('#layout-seg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;ui.layout=b.dataset.l;keepUi();render()});
-$('#body').addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(b)return openTask(b.dataset.open);const m=e.target.closest('[data-edit-member]');if(m)editMember(m.dataset.editMember)});
-$('#body').addEventListener('submit',run(async e=>{if(e.target.id!=='pole-form')return;e.preventDefault();const nom=$('#pole-nom').value.trim();if(!nom)return;
- const id=nom.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40)||'pole';
- const {error}=await sb.from('poles').insert({id,nom});if(error)throw new Error(error.code==='23505'?'Ce pôle existe déjà.':error.message);toast('Pôle créé');await loadRef();fillFilters();render()}));
+$('#body').addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(b)return openTask(b.dataset.open);const m=e.target.closest('[data-edit-member]');if(m)return editMember(m.dataset.editMember);
+ const te=e.target.closest('[data-type-edit]');if(te)return renameType(te.dataset.typeEdit);const td=e.target.closest('[data-type-del]');if(td)return deleteType(td.dataset.typeDel)});
+$('#body').addEventListener('submit',run(async e=>{
+ if(e.target.id==='pole-form'){e.preventDefault();const nom=$('#pole-nom').value.trim();if(!nom)return;
+  const id=nom.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40)||'pole';
+  const {error}=await sb.from('poles').insert({id,nom,ordre:100});if(error)throw new Error(error.code==='23505'?'Ce pôle existe déjà.':error.message);toast('Pôle créé');await loadRef();fillFilters();render()}
+ if(e.target.id==='type-form'){e.preventDefault();const nom=$('#type-nom').value.trim();if(!nom)return;
+  const {error}=await sb.from('types_tache').insert({nom,ordre:80});if(error)throw new Error(error.code==='23505'?'Ce type existe déjà.':error.message);toast('Type ajouté');await loadRef();render()}
+}));
 let drag=null;
 $('#body').addEventListener('dragstart',e=>{const c=e.target.closest('.card');if(c){drag=c.dataset.id;e.dataTransfer.effectAllowed='move'}});
 $('#body').addEventListener('dragover',e=>{const c=e.target.closest('.col');if(c&&drag){e.preventDefault();document.querySelectorAll('.col.over').forEach(x=>x!==c&&x.classList.remove('over'));c.classList.add('over')}});
@@ -773,9 +971,29 @@ $('#body').addEventListener('drop',run(async e=>{const c=e.target.closest('.col'
  try{await api.update(t,{status:c.dataset.col});toast(`« ${t.title} » : ${st(t.status).name}`)}catch(x){t.status=old;render();throw x}}));
 $('#body').addEventListener('dragend',()=>{drag=null;document.querySelectorAll('.col.over').forEach(x=>x.classList.remove('over'))});
 const Dr=$('#drawer');
-Dr.addEventListener('click',e=>{const t=D.tasks.find(x=>x.id===ui.open);if(!t)return;
+Dr.addEventListener('click',run(async e=>{const t=D.tasks.find(x=>x.id===ui.open);if(!t)return;
+ const menuBtn=e.target.closest('[data-menu]');
+ if(!e.target.closest('#msgmenu')&&!menuBtn)closeMenu();
+ if(menuBtn){const m=$('#msgmenu');if(!m.hidden&&m.dataset.for===menuBtn.dataset.menu)return closeMenu();m.dataset.for=menuBtn.dataset.menu;return openMenu(menuBtn)}
+ const act=e.target.closest('[data-act]');
+ if(act){closeMenu();const m=D.thread.find(x=>x.id===act.dataset.id);if(!m)return;
+  if(act.dataset.act==='reply'){replyTo=m.id;drawTask();$('#d-msg').focus()}
+  if(act.dataset.act==='copy'){await copyText(m.body);toast('Message copié')}
+  if(act.dataset.act==='edit'){editing=m.id;editDraft=m.body;drawTask();const ta=$('#e-msg');ta.focus();ta.setSelectionRange(ta.value.length,ta.value.length)}
+  if(act.dataset.act==='del')confirmBox('Supprimer ce message ?','Le message et ses pièces jointes seront supprimés pour tout le monde.','Supprimer le message',async()=>{await api.deleteMessage(m);toast('Message supprimé');await reloadOpen();refresh()});
+  return}
+ if(e.target.closest('[data-edit-cancel]')){editing=null;return drawTask()}
+ const sv=e.target.closest('[data-edit-save]');
+ if(sv){const txt=$('#e-msg').value.trim();if(!txt)return toast('Le message ne peut pas être vide. Supprime-le plutôt.',true);sv.disabled=true;
+  await api.editMessage(sv.dataset.editSave,txt);editing=null;toast('Message modifié');return reloadOpen()}
+ const q=e.target.closest('[data-goto]');
+ if(q){const el=$('#m-'+q.dataset.goto);if(el){el.scrollIntoView({block:'center',behavior:'smooth'});el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),1400)}return}
+ const dl=e.target.closest('[data-dl]');if(dl){dl.disabled=true;try{await api.download(dl.dataset.dl,dl.dataset.name)}finally{dl.disabled=false}return}
+ if(e.target.closest('#d-noreply')){replyTo=null;return drawTask()}
  if(e.target.closest('#d-close'))closeDrawer();if(e.target.closest('#d-assign'))editAssign(t);if(e.target.closest('#d-conf'))editConf(t);
- if(e.target.closest('#d-edit'))editDetails(t);if(e.target.closest('#d-del'))confirmDelete(t)});
+ if(e.target.closest('#d-edit'))editDetails(t);if(e.target.closest('#d-del'))confirmDelete(t);
+ if(e.target.closest('#d-nodue')){await api.update(t,{due:null});await loadTasks();render();await reloadOpen()}
+}));
 Dr.addEventListener('change',run(async e=>{const t=D.tasks.find(x=>x.id===ui.open);const id=e.target.id;if(!t||!['d-status','d-prio','d-due','d-files','d-mfiles'].includes(id))return;
  if(id==='d-mfiles'){pending.push(...e.target.files);$('#d-pend').innerHTML=pending.map(x=>`<span class="chip">${clip}${esc(x.name)}</span>`).join('');return}
  e.target.disabled=true;
@@ -787,11 +1005,11 @@ Dr.addEventListener('change',run(async e=>{const t=D.tasks.find(x=>x.id===ui.ope
  }finally{e.target.disabled=false}
  await loadTasks();render();await reloadOpen();
 }));
-Dr.addEventListener('submit',run(async e=>{e.preventDefault();const t=D.tasks.find(x=>x.id===ui.open),txt=$('#d-msg').value.trim();if(!txt&&!pending.length)return;
- const b=e.submitter;b.disabled=true;try{await api.message(t,txt,pending);pending=[];$('#d-msg').value='';await reloadOpen();$('#d-scroll').scrollTop=1e9;$('#d-msg').focus()}finally{b.disabled=false}}));
-Dr.addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)&&e.target.id==='d-msg')Dr.querySelector('form').requestSubmit()});
+Dr.addEventListener('submit',run(async e=>{if(e.target.id!=='d-form')return;e.preventDefault();const t=D.tasks.find(x=>x.id===ui.open),txt=$('#d-msg').value.trim();if(!txt&&!pending.length)return;
+ const b=e.submitter;b.disabled=true;try{await api.message(t,txt,pending,replyTo);pending=[];replyTo=null;$('#d-msg').value='';await reloadOpen();const th=$('#d-thread');th.scrollTop=th.scrollHeight;$('#d-msg').focus()}finally{b.disabled=false}}));
+Dr.addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)&&e.target.id==='d-msg')$('#d-form').requestSubmit()});
 $('#veil').addEventListener('click',()=>{if(!$('#modal').hidden)closeModal();else closeDrawer()});
-addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('#modal').hidden)closeModal();else if(ui.open)closeDrawer()}});
+addEventListener('keydown',e=>{if(e.key==='Escape'){if($('#msgmenu')&&!$('#msgmenu').hidden){closeMenu();return}if(!$('#modal').hidden)closeModal();else if(ui.open)closeDrawer()}});
 }
 </script>
 </body>
